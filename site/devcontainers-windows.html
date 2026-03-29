@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dev Containers on Windows — GitHub Copilot CLI Training</title>
+  <script>/* Inline theme init — runs before first paint to prevent flash */
+  (function(){var t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.classList.add(t);})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- Skip link -->
+<a href="#main-content" class="skip-link">Skip to content</a>
+<!-- Reading progress -->
+<div class="reading-progress" id="reading-progress"></div>
+
+<!-- ── Top Nav ──────────────────────────────────────────── -->
+<header class="nav">
+  <button class="nav-menu-btn" id="menu-btn" aria-label="Toggle menu">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  <a href="index.html" class="nav-logo">
+    <img src="images/Rogers_logo-OG.png" alt="Rogers" />
+    <span class="nav-logo-divider" aria-hidden="true"></span>
+    <span class="nav-logo-title">Copilot CLI Guide</span>
+  </a>
+  <div class="nav-spacer"></div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="getting-started.html">Get Started</a></li>
+    <li><a href="mapping.html">Claude → Copilot</a></li>
+    <li><a href="cheatsheet.html">Cheatsheet</a></li>
+    <li><a href="https://docs.github.com/copilot" target="_blank" rel="noopener">Docs ↗</a></li>
+  </ul>
+  <button id="theme-btn" onclick="toggleTheme()" aria-label="Switch to light mode" title="Toggle light/dark mode">
+    <span class="theme-toggle-track" aria-hidden="true">
+      <span class="theme-toggle-thumb"></span>
+    </span>
+  </button>
+</header>
+
+<!-- Sidebar scrim for mobile -->
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+
+<div class="layout">
+
+  <!-- ── Sidebar ──────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Home</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4.5a.5.5 0 0 0 .5-.5v-4h2v4a.5.5 0 0 0 .5.5H14a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.354 1.146z"/></svg>
+          Home
+        </a></li>
+      </ul>
+    </div>
+
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Getting Started</div>
+      <ul class="sidebar-nav">
+        <li><a href="getting-started.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zM4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5H4.5z"/></svg>
+          Installation
+        </a></li>
+        <li><a href="instructions.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M14.5 3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h13zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2h-13z"/><path d="M3 5.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5zM3 8a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9A.5.5 0 0 1 3 8zm0 2.5a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5z"/></svg>
+          Instructions Files
+        </a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Core Features</div>
+      <ul class="sidebar-nav">
+        <li><a href="permissions.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2zm3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/></svg>
+          Permissions
+        </a></li>
+        <li><a href="plan-mode.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M1.5 0A1.5 1.5 0 0 0 0 1.5V13a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V1.5A1.5 1.5 0 0 0 14.5 0h-13zm1 2h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1 0-1zm0 3h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1 0-1zm0 3h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1 0-1z"/></svg>
+          Plan Mode
+        </a></li>
+        <li><a href="rewind.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 3a5 5 0 1 1-4.546 2.914.5.5 0 0 0-.908-.417A6 6 0 1 0 8 2v1z"/><path d="M8 4.466V.534a.25.25 0 0 0-.41-.192L5.23 2.308a.25.25 0 0 0 0 .384l2.36 1.966A.25.25 0 0 0 8 4.466z"/></svg>
+          Rewind & Undo
+        </a></li>
+        <li><a href="skills.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M9.405 1.05c-.413-1.4-2.397-1.4-2.81 0l-.1.34a1.464 1.464 0 0 1-2.105.872l-.31-.17c-1.283-.698-2.686.705-1.987 1.987l.169.311c.446.82.023 1.841-.872 2.105l-.34.1c-1.4.413-1.4 2.397 0 2.81l.34.1a1.464 1.464 0 0 1 .872 2.105l-.17.31c-.698 1.283.705 2.686 1.987 1.987l.311-.169a1.464 1.464 0 0 1 2.105.872l.1.34c.413 1.4 2.397 1.4 2.81 0l.1-.34a1.464 1.464 0 0 1 2.105-.872l.31.17c1.283.698 2.686-.705 1.987-1.987l-.169-.311a1.464 1.464 0 0 1 .872-2.105l.34-.1c1.4-.413 1.4-2.397 0-2.81l-.34-.1a1.464 1.464 0 0 1-.872-2.105l.17-.31c.698-1.283-.705-2.686-1.987-1.987l-.311.169a1.464 1.464 0 0 1-2.105-.872l-.1-.34zM8 10.93a2.929 2.929 0 1 1 0-5.86 2.929 2.929 0 0 1 0 5.858z"/></svg>
+          Skills
+        </a></li>
+        <li><a href="skills-by-use-case.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v13.5a.5.5 0 0 1-.777.416L8 13.101l-5.223 2.815A.5.5 0 0 1 2 15.5V2zm2-1a1 1 0 0 0-1 1v12.566l4.723-2.482a.5.5 0 0 1 .554 0L13 14.566V2a1 1 0 0 0-1-1H4z"/></svg>
+          Skills by Use Case
+        </a></li>
+        <li><a href="mcp.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-5 6s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H1zM11 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 1-.5-.5zm.5 2.5a.5.5 0 0 0 0 1h4a.5.5 0 0 0 0-1h-4zm2 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1h-2z"/></svg>
+          MCP Servers
+        </a></li>
+        <li><a href="plugins.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M6 0a.5.5 0 0 1 .5.5V3h3V.5a.5.5 0 0 1 1 0V3h1a.5.5 0 0 1 .5.5v3A3.5 3.5 0 0 1 8.5 10c-.002.434-.01.845-.04 1.22-.041.514-.126 1.003-.317 1.424a2.083 2.083 0 0 1-.97 1.028C6.725 13.9 6.169 14 5.5 14c-.998 0-1.61.33-1.960.67-.338.327-.54.77-.54 1.33a.5.5 0 0 1-1 0c0-.84.302-1.56.835-2.077.51-.496 1.247-.923 2.665-.923.498 0 .787-.07.988-.164.18-.084.305-.196.407-.42.14-.313.216-.766.253-1.253.028-.354.036-.742.038-1.163A2.5 2.5 0 0 1 4 6.5v-3a.5.5 0 0 1 .5-.5h1V.5A.5.5 0 0 1 6 0z"/></svg>
+          Plugins
+        </a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Context & Commands</div>
+      <ul class="sidebar-nav">
+        <li><a href="context.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M0 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2H2a2 2 0 0 1-2-2V2z"/></svg>
+          Context & Compact
+        </a></li>
+        <li><a href="slash-commands.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h12zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2z"/><path d="M6.854 4.646a.5.5 0 0 1 0 .708L4.207 8l2.647 2.646a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 0 1 .708 0zm2.292 0a.5.5 0 0 0 0 .708L11.793 8l-2.647 2.646a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708 0z"/></svg>
+          Slash Commands
+        </a></li>
+        <li><a href="subagents.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v12l-5-2.5L3 14V2z"/></svg>
+          Sub Agents &amp; Fleet
+        </a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Reference</div>
+      <ul class="sidebar-nav">
+        <li><a href="mapping.html">Claude → Copilot Map</a></li>
+        <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Dev Containers</div>
+      <ul class="sidebar-nav">
+        <li><a href="devcontainers.html">Overview</a></li>
+        <li><a href="devcontainers-windows.html" class="active">Windows</a></li>
+        <li><a href="devcontainers-mac.html">macOS</a></li>
+        <li><a href="devcontainers-linux.html">Linux</a></li>
+        <li><a href="devcontainers-isolation.html">Workload Isolation</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">VS Code Setup</div>
+      <ul class="sidebar-nav">
+        <li><a href="vscode-setup.html">Install &amp; Configure</a></li>
+        <li><a href="vscode-extensions.html">Recommended Extensions</a></li>
+      </ul>
+    </div>
+
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Tutorials</div>
+      <ul class="sidebar-nav">
+        <li><a href="tutorial-1/index.html">Tutorial 1: Hello World</a></li>
+        <li><a href="tutorial-2/index.html">Tutorial 2: Jupyter Finance</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">AI Impact</div>
+      <ul class="sidebar-nav">
+        <li><a href="ai-impact.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+          Impact of AI
+        </a></li>
+        <li><a href="ai-fatigue.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z"/><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0z"/></svg>
+          Avoiding AI Fatigue
+        </a></li>
+        <li><a href="jr-developers.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1H7zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path fill-rule="evenodd" d="M5.216 14A2.238 2.238 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.325 6.325 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1h4.216z"/><path d="M4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>
+          Impact on Jr Devs
+        </a></li>
+      </ul>
+    </div>
+
+  </aside>
+
+  <!-- ── Main Content ──────────────────────────────────────── -->
+  <main class="main" id="main-content">
+    <div class="content">
+
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <a href="devcontainers.html">Dev Containers</a>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-current">Windows</span>
+      </nav>
+
+      <!-- Page Header -->
+      <header class="page-header animate-in">
+        <div class="page-eyebrow">Dev Containers · Windows</div>
+        <h1 class="page-title">Dev Containers on Windows</h1>
+        <p class="page-subtitle">
+          Set up Podman Desktop with WSL2 and VS Code to run isolated Copilot CLI sessions on Windows — no license required.
+        </p>
+        <div class="badge-row">
+          <span class="badge badge-purple">Podman Desktop</span>
+          <span class="badge badge-cyan">WSL2</span>
+          <span class="badge badge-green">VS Code</span>
+          <span class="badge badge-orange">Windows 10/11</span>
+        </div>
+      </header>
+
+      <!-- ── License warning ─────────────────────────────────── -->
+      <div class="callout callout-warning animate-in">
+        <span class="callout-icon">⚠️</span>
+        <div class="callout-body">
+          <div class="callout-title">Docker Desktop requires a commercial license</div>
+          <p class="callout-text">
+            Docker Desktop is <strong>not free for commercial use</strong> at organisations with more than
+            250 employees or more than $10 M USD in annual revenue. It requires a paid subscription
+            (Docker Personal / Pro / Team / Business).<br><br>
+            Use <strong>Podman Desktop</strong> (open source, always free) or
+            <strong>Rancher Desktop</strong> (open source, always free) instead.
+            Both provide a Docker-compatible API — existing <code>docker</code> and
+            <code>docker compose</code> commands work unchanged.
+          </p>
+        </div>
+      </div>
+
+      <!-- ── Stack Diagram ───────────────────────────────────── -->
+      <div class="diagram-wrap animate-in animate-in-delay-1">
+        <div class="diagram-title">Windows Stack</div>
+        <div class="diagram-box">
+          <div class="mermaid">
+flowchart TD
+    WIN[Windows 10/11] --> WSL[WSL2\nUbuntu kernel]
+    WIN --> PD[Podman Desktop\nor Rancher Desktop]
+    PD --> WSL
+    WSL --> DC[Dev Container\n.devcontainer/]
+    DC --> CLI[GitHub Copilot CLI\ngh copilot]
+    WIN --> VS[VS Code\n+ Dev Containers ext]
+    VS -->|Attach| DC
+          </div>
+        </div>
+        <p class="diagram-caption">Podman Desktop uses WSL2 as its engine — VS Code attaches to the container via the Podman socket, identical to Docker.</p>
+      </div>
+
+      <!-- ── Prerequisites ──────────────────────────────────── -->
+      <h2 id="prerequisites">Prerequisites</h2>
+      <ul>
+        <li>Windows 10 version 2004+ or Windows 11</li>
+        <li>WSL2 enabled (Windows Subsystem for Linux v2)</li>
+        <li>Podman Desktop (free, open source) — or Rancher Desktop as an alternative</li>
+        <li>VS Code with the Dev Containers extension</li>
+        <li>A GitHub account with Copilot access</li>
+      </ul>
+
+      <!-- ── Step-by-Step ────────────────────────────────────── -->
+      <h2 id="step-by-step">Step-by-Step Setup</h2>
+      <ol class="steps">
+        <li>
+          <strong>Enable WSL2</strong>
+          Run in PowerShell as Administrator, then restart. Verify with <code>wsl --list --verbose</code>.
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">powershell</span><button class="copy-btn">Copy</button></div>
+            <pre><code>wsl --install</code></pre>
+          </div>
+        </li>
+        <li>
+          <strong>Install Podman Desktop</strong>
+          The fastest way is via <code>winget</code> (built into Windows 11 and updated Windows 10):
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">powershell</span><button class="copy-btn">Copy</button></div>
+            <pre><code>winget install RedHat.Podman-Desktop</code></pre>
+          </div>
+          Or download the installer from <a href="https://podman-desktop.io" target="_blank" rel="noopener">podman-desktop.io</a>.
+          After install, open Podman Desktop and follow the onboarding wizard to initialise the Podman machine.
+        </li>
+        <li>
+          <strong>Configure VS Code to use Podman</strong>
+          Add this to your VS Code <code>settings.json</code> (<kbd class="kbd">Ctrl+Shift+P</kbd> → <em>"Open User Settings (JSON)"</em>):
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">json</span><button class="copy-btn">Copy</button></div>
+            <pre><code>"dev.containers.dockerPath": "podman"</code></pre>
+          </div>
+          This tells the Dev Containers extension to invoke <code>podman</code> instead of <code>docker</code>.
+        </li>
+        <li>
+          <strong>Install VS Code</strong>
+          Download from <a href="https://code.visualstudio.com" target="_blank" rel="noopener">code.visualstudio.com</a>.
+          Install the <strong>Dev Containers</strong> extension (<code>ms-vscode-remote.remote-containers</code>).
+        </li>
+        <li>
+          <strong>Open your project in a container</strong>
+          Open VS Code in your project folder. Press <kbd class="kbd">F1</kbd> → <em>"Dev Containers: Reopen in Container"</em>.
+          VS Code will build and attach.
+        </li>
+        <li>
+          <strong>Install Copilot CLI inside the container</strong>
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">bash</span><button class="copy-btn">Copy</button></div>
+            <pre><code>gh extension install github/gh-copilot &amp;&amp; gh auth login</code></pre>
+          </div>
+        </li>
+        <li>
+          <strong>Start coding</strong>
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">bash</span><button class="copy-btn">Copy</button></div>
+            <pre><code>gh copilot "Explain the structure of this project"</code></pre>
+          </div>
+        </li>
+      </ol>
+
+      <!-- ── Rancher Desktop Alternative ───────────────────────── -->
+      <h2 id="rancher">Alternative: Rancher Desktop</h2>
+      <p>
+        <a href="https://rancherdesktop.io" target="_blank" rel="noopener">Rancher Desktop</a> is another
+        free, open source alternative that bundles containerd (with nerdctl) <em>and</em> a Docker-compatible
+        API (dockerd). It's a good choice if you prefer a more familiar Docker CLI experience.
+      </p>
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">powershell</span><button class="copy-btn">Copy</button></div>
+        <pre><code>winget install SUSE.RancherDesktop</code></pre>
+      </div>
+      <p>With Rancher Desktop, the Dev Containers extension works out-of-the-box without the
+      <code>dev.containers.dockerPath</code> setting since it exposes a standard Docker socket.</p>
+
+      <!-- ── Minikube ───────────────────────────────────────── -->
+      <h2 id="minikube">Alternative: Minikube</h2>
+      <p>
+        Minikube runs a local Kubernetes cluster with its own Docker daemon, backed by WSL2 on
+        Windows. It's a good option if you already use Minikube for Kubernetes development and
+        want dev containers to share the same environment.
+      </p>
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">powershell</span><button class="copy-btn">Copy</button></div>
+        <pre><code><span class="token-comment"># Install minikube</span>
+winget install Kubernetes.minikube
+
+<span class="token-comment"># Start the cluster (Hyper-V or WSL2 driver)</span>
+minikube start --driver=hyperv
+<span class="token-comment"># Or use the Docker driver if Podman Desktop / Rancher Desktop is already running:</span>
+<span class="token-comment"># minikube start --driver=docker</span>
+
+<span class="token-comment"># Point your PowerShell session at minikube's Docker daemon</span>
+minikube docker-env | Invoke-Expression</code></pre>
+      </div>
+      <p>
+        After running <code>minikube docker-env | Invoke-Expression</code>, the current PowerShell
+        session's <code>DOCKER_HOST</code> points to minikube's daemon. VS Code will use it when
+        you open a dev container from that terminal.
+      </p>
+      <div class="callout callout-tip">
+        <span class="callout-icon">☸️</span>
+        <div class="callout-body">
+          <div class="callout-title">Undo when done</div>
+          <p class="callout-text">
+            To restore your default Docker host:
+            <code>minikube docker-env --unset | Invoke-Expression</code>
+          </p>
+        </div>
+      </div>
+
+      <!-- ── Troubleshooting ─────────────────────────────────── -->
+      <h2 id="troubleshooting">Common Issues</h2>
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr><th>Issue</th><th>Solution</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Podman machine not starting</td><td>Open Podman Desktop and run the onboarding wizard; ensure WSL2 is enabled first</td></tr>
+            <tr><td>WSL2 not found</td><td>Run <code>wsl --install</code> and restart; check BIOS virtualization is enabled</td></tr>
+            <tr><td>VS Code can't find container runtime</td><td>Verify <code>"dev.containers.dockerPath": "podman"</code> is set in User Settings</td></tr>
+            <tr><td>gh auth fails in container</td><td>Re-run <code>gh auth login</code>; the container may not inherit host credentials</td></tr>
+            <tr><td>Slow file performance</td><td>Move project files into the WSL2 filesystem (<code>~/projects/</code>) not Windows NTFS (<code>/mnt/c/</code>)</td></tr>
+            <tr><td>Container build fails with Podman</td><td>Run <code>podman machine start</code> in PowerShell; check Podman Desktop is running</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-tip">
+        <span class="callout-icon">⚡</span>
+        <div class="callout-body">
+          <div class="callout-title">Performance tip</div>
+          <p class="callout-text">
+            For best performance on Windows, store your project files inside the WSL2 filesystem
+            (e.g. <code>~/projects/myapp</code>) and open from there, not from <code>/mnt/c/</code>.
+            File I/O is dramatically faster.
+          </p>
+        </div>
+      </div>
+
+      <!-- ── Page Nav ────────────────────────────────────────── -->
+      <nav class="page-nav">
+        <a href="devcontainers.html" class="page-nav-link">
+          <span class="page-nav-label">← Previous</span>
+          <span class="page-nav-title">Dev Containers Overview</span>
+        </a>
+        <a href="devcontainers-mac.html" class="page-nav-link page-nav-link--next">
+          <span class="page-nav-label">Next →</span>
+          <span class="page-nav-title">Dev Containers: macOS</span>
+        </a>
+      </nav>
+
+    </div><!-- /content -->
+
+    <footer class="footer">
+      <span>GitHub Copilot CLI Training Guide</span>
+      <span>Not affiliated with GitHub · <a href="https://docs.github.com/copilot" target="_blank">Official Docs</a></span>
+    </footer>
+  </main>
+
+</div><!-- /layout -->
+
+<!-- Mermaid.js -->
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  window.mermaid = mermaid;
+  window.dispatchEvent(new Event('mermaid-ready'));
+</script>
+<script src="js/site.js"></script>
+
+</body>
+</html>

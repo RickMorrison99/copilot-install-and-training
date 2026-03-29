@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Getting Started — GitHub Copilot CLI Training</title>
+  <script>/* Inline theme init — runs before first paint to prevent flash */
+  (function(){var t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.classList.add(t);})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- Skip link -->
+<a href="#main-content" class="skip-link">Skip to content</a>
+<!-- Reading progress -->
+<div class="reading-progress" id="reading-progress"></div>
+
+<!-- ── Top Nav ──────────────────────────────────────────── -->
+<header class="nav">
+  <button class="nav-menu-btn" id="menu-btn" aria-label="Toggle menu">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  <a href="index.html" class="nav-logo">
+    <img src="images/Rogers_logo-OG.png" alt="Rogers" />
+    <span class="nav-logo-divider" aria-hidden="true"></span>
+    <span class="nav-logo-title">Copilot CLI Guide</span>
+  </a>
+  <div class="nav-spacer"></div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="getting-started.html">Get Started</a></li>
+    <li><a href="mapping.html">Claude → Copilot</a></li>
+    <li><a href="cheatsheet.html">Cheatsheet</a></li>
+    <li><a href="https://docs.github.com/copilot" target="_blank" rel="noopener">Docs ↗</a></li>
+  </ul>
+  <button id="theme-btn" onclick="toggleTheme()" aria-label="Switch to light mode" title="Toggle light/dark mode">
+    <span class="theme-toggle-track" aria-hidden="true">
+      <span class="theme-toggle-thumb"></span>
+    </span>
+  </button>
+</header>
+
+<!-- Sidebar scrim for mobile -->
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+
+<div class="layout">
+
+  <!-- ── Sidebar ──────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Home</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4.5a.5.5 0 0 0 .5-.5v-4h2v4a.5.5 0 0 0 .5.5H14a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.354 1.146z"/></svg>
+          Home
+        </a></li>
+      </ul>
+    </div>
+
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Getting Started</div>
+      <ul class="sidebar-nav">
+        <li><a href="getting-started.html" class="active">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zM4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 1 0-.708.708L10.293 7.5H4.5z"/></svg>
+          Installation
+        </a></li>
+        <li><a href="instructions.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M14.5 3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h13zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2h-13z"/><path d="M3 5.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5zM3 8a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9A.5.5 0 0 1 3 8zm0 2.5a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5z"/></svg>
+          Instructions Files
+        </a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Core Features</div>
+      <ul class="sidebar-nav">
+        <li><a href="permissions.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2zm3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/></svg>
+          Permissions
+        </a></li>
+        <li><a href="plan-mode.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M1.5 0A1.5 1.5 0 0 0 0 1.5V13a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V1.5A1.5 1.5 0 0 0 14.5 0h-13zm1 2h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1 0-1zm0 3h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1 0-1zm0 3h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1 0-1z"/></svg>
+          Plan Mode
+        </a></li>
+        <li><a href="rewind.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 3a5 5 0 1 1-4.546 2.914.5.5 0 0 0-.908-.417A6 6 0 1 0 8 2v1z"/><path d="M8 4.466V.534a.25.25 0 0 0-.41-.192L5.23 2.308a.25.25 0 0 0 0 .384l2.36 1.966A.25.25 0 0 0 8 4.466z"/></svg>
+          Rewind &amp; Undo
+        </a></li>
+        <li><a href="skills.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M9.405 1.05c-.413-1.4-2.397-1.4-2.81 0l-.1.34a1.464 1.464 0 0 1-2.105.872l-.31-.17c-1.283-.698-2.686.705-1.987 1.987l.169.311c.446.82.023 1.841-.872 2.105l-.34.1c-1.4.413-1.4 2.397 0 2.81l.34.1a1.464 1.464 0 0 1 .872 2.105l-.17.31c-.698 1.283.705 2.686 1.987 1.987l.311-.169a1.464 1.464 0 0 1 2.105.872l.1.34c.413 1.4 2.397 1.4 2.81 0l.1-.34a1.464 1.464 0 0 1 2.105-.872l.31.17c1.283.698 2.686-.705 1.987-1.987l-.169-.311a1.464 1.464 0 0 1 .872-2.105l.34-.1c1.4-.413 1.4-2.397 0-2.81l-.34-.1a1.464 1.464 0 0 1-.872-2.105l.17-.31c.698-1.283-.705-2.686-1.987-1.987l-.311.169a1.464 1.464 0 0 1-2.105-.872l-.1-.34zM8 10.93a2.929 2.929 0 1 1 0-5.86 2.929 2.929 0 0 1 0 5.858z"/></svg>
+          Skills
+        </a></li>
+        <li><a href="skills-by-use-case.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v13.5a.5.5 0 0 1-.777.416L8 13.101l-5.223 2.815A.5.5 0 0 1 2 15.5V2zm2-1a1 1 0 0 0-1 1v12.566l4.723-2.482a.5.5 0 0 1 .554 0L13 14.566V2a1 1 0 0 0-1-1H4z"/></svg>
+          Skills by Use Case
+        </a></li>
+        <li><a href="mcp.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-5 6s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H1zM11 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 1-.5-.5zm.5 2.5a.5.5 0 0 0 0 1h4a.5.5 0 0 0 0-1h-4zm2 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1h-2z"/></svg>
+          MCP Servers
+        </a></li>
+        <li><a href="plugins.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M6 0a.5.5 0 0 1 .5.5V3h3V.5a.5.5 0 0 1 1 0V3h1a.5.5 0 0 1 .5.5v3A3.5 3.5 0 0 1 8.5 10c-.002.434-.01.845-.04 1.22-.041.514-.126 1.003-.317 1.424a2.083 2.083 0 0 1-.97 1.028C6.725 13.9 6.169 14 5.5 14c-.998 0-1.61.33-1.960.67-.338.327-.54.77-.54 1.33a.5.5 0 0 1-1 0c0-.84.302-1.56.835-2.077.51-.496 1.247-.923 2.665-.923.498 0 .787-.07.988-.164.18-.084.305-.196.407-.42.14-.313.216-.766.253-1.253.028-.354.036-.742.038-1.163A2.5 2.5 0 0 1 4 6.5v-3a.5.5 0 0 1 .5-.5h1V.5A.5.5 0 0 1 6 0z"/></svg>
+          Plugins
+        </a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Context &amp; Commands</div>
+      <ul class="sidebar-nav">
+        <li><a href="context.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M0 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2H2a2 2 0 0 1-2-2V2z"/></svg>
+          Context &amp; Compact
+        </a></li>
+        <li><a href="slash-commands.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h12zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2z"/><path d="M6.854 4.646a.5.5 0 0 1 0 .708L4.207 8l2.647 2.646a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 0 1 .708 0zm2.292 0a.5.5 0 0 0 0 .708L11.793 8l-2.647 2.646a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708 0z"/></svg>
+          Slash Commands
+        </a></li>
+        <li><a href="subagents.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v12l-5-2.5L3 14V2z"/></svg>
+          Sub Agents &amp; Fleet
+        </a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Dev Containers</div>
+      <ul class="sidebar-nav">
+        <li><a href="devcontainers.html">Overview</a></li>
+        <li><a href="devcontainers-windows.html">Windows</a></li>
+        <li><a href="devcontainers-mac.html">macOS</a></li>
+        <li><a href="devcontainers-linux.html">Linux</a></li>
+        <li><a href="devcontainers-isolation.html">Workload Isolation</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Reference</div>
+      <ul class="sidebar-nav">
+        <li><a href="mapping.html">Claude → Copilot Map</a></li>
+        <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">VS Code Setup</div>
+      <ul class="sidebar-nav">
+        <li><a href="vscode-setup.html">Install &amp; Configure</a></li>
+        <li><a href="vscode-extensions.html">Recommended Extensions</a></li>
+      </ul>
+    </div>
+
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Tutorials</div>
+      <ul class="sidebar-nav">
+        <li><a href="tutorial-1/index.html">Tutorial 1: Hello World</a></li>
+        <li><a href="tutorial-2/index.html">Tutorial 2: Jupyter Finance</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">AI Impact</div>
+      <ul class="sidebar-nav">
+        <li><a href="ai-impact.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+          Impact of AI
+        </a></li>
+        <li><a href="ai-fatigue.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z"/><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0z"/></svg>
+          Avoiding AI Fatigue
+        </a></li>
+        <li><a href="jr-developers.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1H7zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path fill-rule="evenodd" d="M5.216 14A2.238 2.238 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.325 6.325 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1h4.216z"/><path d="M4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>
+          Impact on Jr Devs
+        </a></li>
+      </ul>
+    </div>
+
+  
+  </aside>
+
+  <!-- ── Main Content ──────────────────────────────────────── -->
+  <main class="main" id="main-content">
+    <div class="content">
+        <div class="tab-panel">
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">powershell</span><button class="copy-btn">Copy</button></div>
+            <pre><code><span class="token-comment"># Install GitHub CLI</span>
+<span class="token-cmd">winget</span> install GitHub.cli
+
+<span class="token-comment"># Install Copilot CLI extension</span>
+<span class="token-cmd">gh</span> extension install github/gh-copilot
+
+<span class="token-comment"># Verify</span>
+<span class="token-cmd">gh</span> copilot --version</code></pre>
+          </div>
+        </div>
+        <div class="tab-panel">
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">bash</span><button class="copy-btn">Copy</button></div>
+            <pre><code><span class="token-comment"># Install GitHub CLI (Debian/Ubuntu)</span>
+<span class="token-cmd">curl</span> <span class="token-flag">-fsSL</span> https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg
+<span class="token-cmd">echo</span> <span class="token-string">"deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main"</span> | sudo tee /etc/apt/sources.list.d/github-cli.list &gt; /dev/null
+<span class="token-cmd">sudo</span> apt update &amp;&amp; sudo apt install gh
+
+<span class="token-comment"># Install Copilot CLI extension</span>
+<span class="token-cmd">gh</span> extension install github/gh-copilot</code></pre>
+          </div>
+        </div>
+        <div class="tab-panel">
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">bash</span><button class="copy-btn">Copy</button></div>
+            <pre><code><span class="token-comment"># Requires Node.js 18+</span>
+<span class="token-cmd">npm</span> install <span class="token-flag">-g</span> @github/copilot-cli
+
+<span class="token-comment"># Or via GitHub CLI extension (recommended)</span>
+<span class="token-cmd">gh</span> extension install github/gh-copilot</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Authentication -->
+      <h2 id="authentication">Authenticate with GitHub</h2>
+
+      <ol class="steps">
+        <li>
+          <strong>Log in to GitHub CLI</strong> — <span class="cmd">gh auth login</span>
+          <p>Follow prompts, choose GitHub.com, authenticate via browser.</p>
+        </li>
+        <li>
+          <strong>Verify authentication</strong> — <span class="cmd">gh auth status</span>
+          <p>Should show your username and Copilot scope.</p>
+        </li>
+        <li>
+          <strong>Confirm Copilot access</strong> — <span class="cmd">gh copilot --help</span>
+          <p>If you see the help text, you're ready.</p>
+        </li>
+      </ol>
+
+      <!-- First Session -->
+      <h2 id="first-session">Your First Session</h2>
+
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">bash</span><button class="copy-btn">Copy</button></div>
+        <pre><code><span class="token-comment"># Start an interactive Copilot CLI session</span>
+<span class="token-cmd">gh</span> copilot
+
+<span class="token-comment"># Or start with an initial prompt</span>
+<span class="token-cmd">gh</span> copilot <span class="token-string">"Explain the structure of this project"</span>
+
+<span class="token-comment"># Start in a specific directory</span>
+<span class="token-cmd">cd</span> <span class="token-path">/path/to/your/project</span>
+<span class="token-cmd">gh</span> copilot</code></pre>
+      </div>
+
+      <!-- Setup flow diagram -->
+      <div class="diagram-wrap animate-in">
+        <div class="diagram-title">Setup Flow</div>
+        <div class="diagram-box">
+          <div class="mermaid">
+flowchart LR
+    A([Start]) --> B[Install gh CLI]
+    B --> C[gh extension install\ngithub/gh-copilot]
+    C --> D[gh auth login]
+    D --> E{Auth OK?}
+    E -->|No| F[Check subscription\nor re-auth]
+    F --> D
+    E -->|Yes| G[gh copilot]
+    G --> H([🟢 Session started])
+          </div>
+        </div>
+        <p class="diagram-caption">Follow this flow to go from a fresh machine to a running Copilot CLI session.</p>
+      </div>
+
+      <!-- Model Selector -->
+      <h2 id="model-selector">Choosing a Model</h2>
+      <p>
+        Copilot CLI supports multiple underlying models. Type <span class="cmd">/model</span> inside a
+        session to see available models and switch between them.
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">cli</span><button class="copy-btn">Copy</button></div>
+        <pre><code><span class="token-comment"># Inside a Copilot CLI session, open the model picker</span>
+<span class="token-cmd">/model</span>
+
+<span class="token-comment"># A list of available models is displayed — use arrow keys to select</span>
+<span class="token-comment"># ❯ gpt-4.1              (GPT-4.1 — default)</span>
+<span class="token-comment">#   gpt-4o               (GPT-4o)</span>
+<span class="token-comment">#   claude-sonnet-4.6    (Claude Sonnet 4.6)</span></code></pre>
+      </div>
+
+      <div class="callout callout-tip">
+        <span class="callout-icon">💡</span>
+        <div class="callout-body">
+          <div class="callout-title">Pro Tip</div>
+          <p class="callout-text">
+            Use GPT-4.1 or Claude Sonnet for complex reasoning tasks; switch to GPT-4o for faster, lighter work.
+            The model selector persists per session.
+          </p>
+        </div>
+      </div>
+
+      <!-- Page nav -->
+      <nav class="page-nav">
+        <a href="instructions.html" class="page-nav-link page-nav-link--next">
+          <span class="page-nav-label">Next →</span>
+          <span class="page-nav-title">Instructions Files</span>
+        </a>
+      </nav>
+
+    </div><!-- /content -->
+
+    <footer class="footer">
+      <span>GitHub Copilot CLI Training Guide</span>
+      <span>Not affiliated with GitHub · <a href="https://docs.github.com/copilot" target="_blank">Official Docs ↗</a></span>
+    </footer>
+  </main>
+
+</div><!-- /layout -->
+
+<!-- Mermaid.js -->
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  window.mermaid = mermaid;
+  window.dispatchEvent(new Event('mermaid-ready'));
+</script>
+<script src="js/site.js"></script>
+
+</body>
+</html>

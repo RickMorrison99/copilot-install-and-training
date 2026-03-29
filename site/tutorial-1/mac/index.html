@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>macOS Setup Guide — Tutorial 1 — GitHub Copilot CLI Training</title>
+  <script>(function(){var t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.classList.add(t);})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/style.css" />
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to content</a>
+<div class="reading-progress" id="reading-progress"></div>
+<header class="nav">
+  <button class="nav-menu-btn" id="menu-btn" aria-label="Toggle menu">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  <a href="../../index.html" class="nav-logo">
+    <img src="../../images/Rogers_logo-OG.png" alt="Rogers" />
+    <span class="nav-logo-divider" aria-hidden="true"></span>
+    <span class="nav-logo-title">Copilot CLI Guide</span>
+  </a>
+  <div class="nav-spacer"></div>
+  <ul class="nav-links">
+    <li><a href="../../index.html">Home</a></li>
+    <li><a href="../../getting-started.html">Get Started</a></li>
+    <li><a href="../../mapping.html">Claude → Copilot</a></li>
+    <li><a href="../../cheatsheet.html">Cheatsheet</a></li>
+    <li><a href="https://docs.github.com/copilot" target="_blank" rel="noopener">Docs ↗</a></li>
+  </ul>
+  <button id="theme-btn" onclick="toggleTheme()" aria-label="Switch to light mode" title="Toggle light/dark mode">
+    <span class="theme-toggle-track" aria-hidden="true">
+      <span class="theme-toggle-thumb"></span>
+    </span>
+  </button>
+</header>
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <nav>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Home</div>
+        <ul class="sidebar-nav">
+          <li><a href="../../index.html">← Main Site</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Tutorial 1</div>
+        <ul class="sidebar-nav">
+          <li><a href="../index.html">Overview</a></li>
+          <li><a href="../architecture.html">Architecture</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">🪟 Windows Guide</div>
+        <ul class="sidebar-nav">
+          <li><a href="../windows/index.html">Hub</a></li>
+          <li><a href="../windows/1-prerequisites.html">1. Prerequisites</a></li>
+          <li><a href="../windows/2-minikube.html">2. Minikube Setup</a></li>
+          <li><a href="../windows/3-database.html">3. Database Layer</a></li>
+          <li><a href="../windows/4-logic.html">4. Logic Layer</a></li>
+          <li><a href="../windows/5-ui.html">5. UI Layer</a></li>
+          <li><a href="../windows/6-observability.html">6. Observability</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">🍎 macOS Guide</div>
+        <ul class="sidebar-nav">
+          <li><a href="../mac/index.html" class="active">Hub</a></li>
+          <li><a href="../mac/1-prerequisites.html">1. Prerequisites</a></li>
+          <li><a href="../mac/2-minikube.html">2. Minikube Setup</a></li>
+          <li><a href="../mac/3-database.html">3. Database Layer</a></li>
+          <li><a href="../mac/4-logic.html">4. Logic Layer</a></li>
+          <li><a href="../mac/5-ui.html">5. UI Layer</a></li>
+          <li><a href="../mac/6-observability.html">6. Observability</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">🐧 Linux Guide</div>
+        <ul class="sidebar-nav">
+          <li><a href="../linux/index.html">Hub</a></li>
+          <li><a href="../linux/1-prerequisites.html">1. Prerequisites</a></li>
+          <li><a href="../linux/2-minikube.html">2. Minikube Setup</a></li>
+          <li><a href="../linux/3-database.html">3. Database Layer</a></li>
+          <li><a href="../linux/4-logic.html">4. Logic Layer</a></li>
+          <li><a href="../linux/5-ui.html">5. UI Layer</a></li>
+          <li><a href="../linux/6-observability.html">6. Observability</a></li>
+        </ul>
+      </div>
+    </nav>
+  </aside>
+  <main class="main" id="main-content">
+    <div class="content">
+
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <a href="../index.html">Tutorial 1</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span>macOS</span>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span class="breadcrumb-current">Hub</span>
+      </nav>
+
+      <div class="page-header animate-in">
+        <div class="page-eyebrow">Tutorial 1 · macOS</div>
+        <h1 class="page-title">macOS Setup Guide</h1>
+        <p class="page-subtitle">Step-by-step tutorial for macOS using Homebrew, Podman Desktop, and VS Code</p>
+        <div class="badge-row">
+          <span class="badge badge-purple">macOS</span>
+          <span class="badge badge-cyan">Homebrew</span>
+          <span class="badge badge-green">6 Steps</span>
+        </div>
+      </div>
+
+      <div class="callout callout-copilot animate-in">
+        <span class="callout-icon">🤖</span>
+        <div class="callout-body">
+          <div class="callout-title">macOS Guide</div>
+          <p class="callout-text">This guide uses Homebrew for installs. Commands work on both Intel Macs and Apple Silicon (M1/M2/M3/M4). The Podman driver is recommended for Apple Silicon.</p>
+        </div>
+      </div>
+
+      <h2 class="animate-in">What You'll Build</h2>
+      <p class="animate-in">Build a full 3-tier application on Kubernetes: a React frontend, FastAPI backend, and PostgreSQL database. Add OpenTelemetry instrumentation with Jaeger tracing and Kiali service mesh visualization — all running locally on Minikube.</p>
+
+      <div class="card-grid animate-in">
+        <div class="card">
+          <h3>1. Prerequisites</h3>
+          <p>Install VS Code, minikube, kubectl, Helm, Python 3.11, Node.js 20, and Podman Desktop via Homebrew.</p>
+          <a href="1-prerequisites.html" class="btn">Start →</a>
+        </div>
+        <div class="card">
+          <h3>2. Minikube Setup</h3>
+          <p>Start a local Kubernetes cluster using the Podman driver (recommended for Apple Silicon) or Docker driver for Intel Macs.</p>
+          <a href="2-minikube.html" class="btn">Start →</a>
+        </div>
+        <div class="card">
+          <h3>3. Database Layer</h3>
+          <p>Deploy PostgreSQL via Helm, create the schema, and seed sample data using a Kubernetes Job.</p>
+          <a href="3-database.html" class="btn">Start →</a>
+        </div>
+        <div class="card">
+          <h3>4. Logic Layer</h3>
+          <p>Build and deploy the FastAPI backend with OpenTelemetry auto-instrumentation.</p>
+          <a href="4-logic.html" class="btn">Start →</a>
+        </div>
+        <div class="card">
+          <h3>5. UI Layer</h3>
+          <p>Build the React frontend, configure Ingress, and update /etc/hosts to access tutorial.local.</p>
+          <a href="5-ui.html" class="btn">Start →</a>
+        </div>
+        <div class="card">
+          <h3>6. Observability</h3>
+          <p>Deploy Jaeger and Kiali, generate traces, and explore the service mesh topology.</p>
+          <a href="6-observability.html" class="btn">Start →</a>
+        </div>
+      </div>
+
+      <div class="diagram-wrap animate-in">
+        <div class="diagram-title">Tutorial Progress</div>
+        <div class="diagram-box">
+          <div class="mermaid">
+flowchart LR
+    PRE["1. Prerequisites\nHomebrew installs"] --> MK["2. Minikube\nPodman driver"]
+    MK --> DB["3. Database\nPostgreSQL + Helm"]
+    DB --> API["4. Logic Layer\nFastAPI + OTEL"]
+    API --> UI["5. UI Layer\nReact + Ingress"]
+    UI --> OBS["6. Observability\nJaeger + Kiali"]
+          </div>
+        </div>
+        <p class="diagram-caption">Six steps from zero to a fully observable 3-tier app on Kubernetes.</p>
+      </div>
+
+      <h2 class="animate-in">Namespace Setup</h2>
+      <p class="animate-in">Before starting, create the tutorial namespace:</p>
+      <div class="code-block animate-in">
+        <div class="code-block-header">
+          <span class="lang-badge">bash</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code>kubectl create namespace tutorial-1</code></pre>
+      </div>
+
+      <nav class="page-nav animate-in" aria-label="Page navigation">
+        <a href="../architecture.html" class="page-nav-link">← Architecture</a>
+        <a href="1-prerequisites.html" class="page-nav-link page-nav-link--next">Prerequisites →</a>
+      </nav>
+
+    </div>
+    <footer class="footer">
+      <span>GitHub Copilot CLI Training Guide</span>
+      <span>Not affiliated with GitHub · <a href="https://docs.github.com/copilot" target="_blank">Official Docs</a></span>
+    </footer>
+  </main>
+</div>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  window.mermaid = mermaid;
+  window.dispatchEvent(new Event('mermaid-ready'));
+</script>
+<script src="../../js/site.js"></script>
+</body>
+</html>

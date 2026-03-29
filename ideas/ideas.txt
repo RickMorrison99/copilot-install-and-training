@@ -1,0 +1,11 @@
+Visualizer for plan, stories, PRS and then what agent is currently working on what, what is waiting for a code review, time remaining (aprox), list of bugs/changes as new PRs down below
+Logger can switch between syslog, splunk, ELK and vary the log level using alert manager dynamically make it abstracted/modular
+ - Dynatrace Log Ingestion API
+- HTTP Event Collector (Splunk)
+- Use Fluentd for everything
+- OTLP for everything??
+OpenTracing, Zabbix, or dynatrace can switch between all of them, or use all of them at the same time for tracing - make it abstracted/modular
+
+
+Use OpenObserve or SigNoz
+

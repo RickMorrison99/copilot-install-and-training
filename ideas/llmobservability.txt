@@ -1,0 +1,9 @@
+Traditional Monitoring 	LLM Observability
+Tracks uptime, latency, error rates 	Tracks hallucinations, prompt quality, output relevance
+Alerts on crashes or timeouts 	Alerts on silent quality regressions
+Measures infrastructure health 	Measures model behavior and output correctness
+Query languages: PromQL, SQL 	Evaluation frameworks: LLM-as-judge, semantic similarity
+Dashboards for SREs 	Dashboards for ML engineers and product teams
+
+
+OpenObserve <- Langfuse or Opik

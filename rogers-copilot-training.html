@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GitHub Copilot CLI — Rogers Training Guide</title>
+<style>
+  /* ─── Reset & Base ─────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --rogers-red: #DA291C;
+    --rogers-red-dark: #B01E13;
+    --rogers-red-light: #F5E5E3;
+    --black: #111111;
+    --near-black: #1A1A1A;
+    --gray-900: #1F1F1F;
+    --gray-800: #2D2D2D;
+    --gray-700: #444444;
+    --gray-500: #767676;
+    --gray-300: #C8C8C8;
+    --gray-100: #F4F4F4;
+    --white: #FFFFFF;
+    --accent-blue: #005B9A;
+    --accent-green: #1E7B45;
+    --accent-orange: #C85A00;
+    --accent-purple: #5A3D8A;
+    --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --mono: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+    --radius: 6px;
+    --shadow: 0 1px 4px rgba(0,0,0,.12), 0 4px 16px rgba(0,0,0,.08);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,.16);
+  }
+  html { font-size: 15px; scroll-behavior: smooth; }
+  body { font-family: var(--font); background: var(--gray-100); color: var(--near-black); line-height: 1.6; }
+
+  /* ─── Header ────────────────────────────────────────────────── */
+  .site-header {
+    background: var(--near-black);
+    border-bottom: 3px solid var(--rogers-red);
+    padding: 0;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .header-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; gap: 20px;
+    padding: 14px 24px;
+  }
+  .logo-block { display: flex; align-items: center; gap: 12px; }
+  .logo-r {
+    width: 38px; height: 38px;
+    background: var(--rogers-red);
+    border-radius: 4px;
+    display: grid; place-items: center;
+    font-size: 22px; font-weight: 900; color: white;
+    letter-spacing: -1px;
+    flex-shrink: 0;
+  }
+  .logo-text { color: white; }
+  .logo-text strong { display: block; font-size: 1.1rem; font-weight: 700; letter-spacing: .3px; }
+  .logo-text span { font-size: .75rem; color: var(--gray-300); letter-spacing: .4px; }
+  .header-divider { width: 1px; height: 32px; background: var(--gray-700); }
+  .header-badge {
+    background: var(--rogers-red);
+    color: white; font-size: .7rem; font-weight: 700;
+    padding: 3px 9px; border-radius: 3px;
+    letter-spacing: .6px; text-transform: uppercase;
+  }
+  .header-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+  .header-pill {
+    background: var(--gray-800); color: var(--gray-300);
+    font-size: .72rem; padding: 4px 10px; border-radius: 20px;
+    border: 1px solid var(--gray-700);
+  }
+
+  /* ─── Hero ───────────────────────────────────────────────────── */
+  .hero {
+    background: linear-gradient(135deg, var(--near-black) 0%, var(--gray-900) 60%, #2a0a07 100%);
+    padding: 52px 24px 44px;
+    border-bottom: 1px solid var(--gray-800);
+  }
+  .hero-inner { max-width: 1200px; margin: 0 auto; }
+  .hero h1 {
+    font-size: 2.2rem; font-weight: 800; color: white;
+    letter-spacing: -.5px; line-height: 1.2;
+    max-width: 680px;
+  }
+  .hero h1 span { color: var(--rogers-red); }
+  .hero p {
+    color: var(--gray-300); margin-top: 12px;
+    max-width: 600px; font-size: 1.05rem;
+  }
+  .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+  .hero-tag {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.12);
+    color: var(--gray-300); font-size: .78rem;
+    padding: 5px 12px; border-radius: 20px;
+  }
+
+  /* ─── Role Nav Tabs ──────────────────────────────────────────── */
+  .role-nav {
+    background: white;
+    border-bottom: 1px solid var(--gray-300);
+    position: sticky; top: 67px; z-index: 90;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  }
+  .role-nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; overflow-x: auto;
+    scrollbar-width: none; -ms-overflow-style: none;
+    padding: 0 16px;
+  }
+  .role-nav-inner::-webkit-scrollbar { display: none; }
+  .role-tab {
+    flex-shrink: 0;
+    padding: 14px 22px; cursor: pointer;
+    font-size: .9rem; font-weight: 600;
+    color: var(--gray-500);
+    border-bottom: 3px solid transparent;
+    transition: color .15s, border-color .15s;
+    white-space: nowrap;
+    background: none; border-top: none; border-left: none; border-right: none;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .role-tab:hover { color: var(--near-black); }
+  .role-tab.active { color: var(--rogers-red); border-bottom-color: var(--rogers-red); }
+  .role-icon { font-size: 1rem; }
+
+  /* ─── Main Content ───────────────────────────────────────────── */
+  .main { max-width: 1200px; margin: 0 auto; padding: 32px 24px 64px; }
+  .role-section { display: none; }
+  .role-section.active { display: block; }
+
+  .section-intro {
+    background: white;
+    border: 1px solid var(--gray-300);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-bottom: 28px;
+    display: flex; gap: 20px; align-items: flex-start;
+    box-shadow: var(--shadow);
+  }
+  .section-intro-icon {
+    font-size: 2.2rem; flex-shrink: 0; margin-top: 2px;
+  }
+  .section-intro h2 { font-size: 1.4rem; font-weight: 800; letter-spacing: -.2px; }
+  .section-intro p { color: var(--gray-700); margin-top: 6px; font-size: .95rem; }
+
+  /* ─── Persona Grid ───────────────────────────────────────────── */
+  .persona-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 20px;
+  }
+  .persona-card {
+    background: white;
+    border: 1px solid var(--gray-300);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .persona-header {
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid var(--gray-100);
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .persona-emoji { font-size: 1.8rem; flex-shrink: 0; line-height: 1; }
+  .persona-title { font-size: 1.05rem; font-weight: 700; letter-spacing: -.1px; }
+  .persona-subtitle { font-size: .8rem; color: var(--gray-500); margin-top: 2px; }
+
+  /* ─── Badge Levels ───────────────────────────────────────────── */
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: .68rem; font-weight: 700; letter-spacing: .5px;
+    text-transform: uppercase; padding: 3px 9px; border-radius: 3px;
+    margin-top: 6px;
+  }
+  .badge-essential { background: #FFF3CD; color: #7A5200; border: 1px solid #F5C842; }
+  .badge-recommended { background: #D4EDDA; color: #155724; border: 1px solid #6AAB78; }
+  .badge-specialized { background: #D1ECF1; color: #0C5460; border: 1px solid #5AAFBA; }
+  .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+  /* ─── Card Body ──────────────────────────────────────────────── */
+  .persona-body { padding: 18px 20px; }
+
+  .section-label {
+    font-size: .7rem; font-weight: 700; letter-spacing: .8px;
+    text-transform: uppercase; color: var(--gray-500);
+    margin-bottom: 8px; margin-top: 16px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .section-label:first-child { margin-top: 0; }
+  .section-label::after {
+    content: ''; flex: 1; height: 1px; background: var(--gray-100);
+  }
+
+  /* Skills Chips */
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font-size: .75rem; padding: 4px 10px; border-radius: 4px;
+    font-weight: 500; display: inline-flex; align-items: center; gap: 5px;
+    border: 1px solid;
+  }
+  .chip-skill {
+    background: #EDF2FF; color: #1A3A8A;
+    border-color: #B3C5F5;
+  }
+  .chip-mcp {
+    background: #FFF8F0; color: #7A3800;
+    border-color: #F5CEAA;
+  }
+  .chip-custom {
+    background: #F3F0FF; color: #4A2A7A;
+    border-color: #C8B8F0;
+  }
+
+  /* Prompts */
+  .prompt-list { display: flex; flex-direction: column; gap: 8px; }
+  .prompt-item {
+    background: var(--near-black);
+    border-radius: 5px;
+    padding: 10px 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .prompt-item::before {
+    content: '$';
+    position: absolute; left: 14px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--rogers-red);
+    font-family: var(--mono);
+    font-size: .85rem; font-weight: 700;
+    opacity: .7;
+  }
+  .prompt-text {
+    font-family: var(--mono);
+    font-size: .77rem; color: #E8E8E8;
+    padding-left: 18px;
+    white-space: pre-wrap; line-height: 1.5;
+  }
+  .prompt-label {
+    font-family: var(--mono);
+    font-size: .67rem; color: #888;
+    margin-bottom: 4px; padding-left: 18px;
+  }
+
+  /* Custom Skill Box */
+  .custom-skill-box {
+    background: linear-gradient(135deg, #F3F0FF, #EDF2FF);
+    border: 1px solid #C8B8F0;
+    border-radius: 5px;
+    padding: 12px 14px;
+  }
+  .custom-skill-name {
+    font-family: var(--mono); font-size: .8rem; font-weight: 700;
+    color: #4A2A7A; background: #E8E0FF;
+    padding: 2px 8px; border-radius: 3px; display: inline-block;
+    margin-bottom: 6px;
+  }
+  .custom-skill-desc { font-size: .82rem; color: var(--gray-700); line-height: 1.5; }
+
+  /* ─── Single-column cards (Architect/API) ───────────────────── */
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 20px;
+  }
+  .topic-card {
+    background: white;
+    border: 1px solid var(--gray-300);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .topic-header {
+    padding: 16px 20px;
+    border-left: 4px solid var(--rogers-red);
+    background: var(--gray-100);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .topic-header-left h3 { font-size: 1rem; font-weight: 700; }
+  .topic-header-left p { font-size: .8rem; color: var(--gray-500); margin-top: 2px; }
+  .topic-body { padding: 18px 20px; }
+
+  /* ─── Summary Table ──────────────────────────────────────────── */
+  .summary-section {
+    margin-top: 40px;
+  }
+  .summary-section h2 {
+    font-size: 1.2rem; font-weight: 800;
+    margin-bottom: 14px; color: var(--near-black);
+  }
+  table {
+    width: 100%; border-collapse: collapse;
+    background: white; border-radius: var(--radius);
+    overflow: hidden; box-shadow: var(--shadow);
+    font-size: .85rem;
+  }
+  thead { background: var(--near-black); color: white; }
+  thead th {
+    padding: 12px 16px; text-align: left;
+    font-weight: 700; font-size: .78rem; letter-spacing: .4px;
+  }
+  tbody tr { border-bottom: 1px solid var(--gray-100); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody td { padding: 11px 16px; vertical-align: top; }
+  tbody tr:nth-child(even) { background: var(--gray-100); }
+  .td-role { font-weight: 600; font-size: .82rem; }
+  .td-mono { font-family: var(--mono); font-size: .78rem; color: #4A2A7A; }
+  .td-mcp { font-family: var(--mono); font-size: .78rem; color: #7A3800; }
+
+  /* ─── Footer ────────────────────────────────────────────────── */
+  .site-footer {
+    background: var(--near-black);
+    border-top: 2px solid var(--rogers-red);
+    padding: 28px 24px;
+    color: var(--gray-500);
+    font-size: .8rem;
+    margin-top: 40px;
+  }
+  .site-footer-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  .footer-logo { color: white; font-weight: 700; font-size: .95rem; }
+  .footer-logo span { color: var(--rogers-red); }
+
+  /* ─── Responsive ─────────────────────────────────────────────── */
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 1.6rem; }
+    .persona-grid, .topic-grid { grid-template-columns: 1fr; }
+    .header-right { display: none; }
+  }
+
+  /* ─── Misc utils ─────────────────────────────────────────────── */
+  .divider { height: 1px; background: var(--gray-300); margin: 28px 0; }
+  .mt-6 { margin-top: 6px; }
+  .mt-10 { margin-top: 10px; }
+  strong { font-weight: 700; }
+  a { color: var(--rogers-red); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .callout {
+    background: var(--rogers-red-light);
+    border-left: 3px solid var(--rogers-red);
+    padding: 10px 14px; border-radius: 0 4px 4px 0;
+    font-size: .85rem; color: #6B1A12;
+    margin-bottom: 14px;
+  }
+  .info-callout {
+    background: #EDF2FF;
+    border-left: 3px solid var(--accent-blue);
+    padding: 10px 14px; border-radius: 0 4px 4px 0;
+    font-size: .85rem; color: #1A3A8A;
+    margin-bottom: 14px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── SITE HEADER ─────────────────────────────────────────────── -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo-block">
+      <div class="logo-r">R</div>
+      <div class="logo-text">
+        <strong>Rogers Communications</strong>
+        <span>Developer Enablement Program</span>
+      </div>
+    </div>
+    <div class="header-divider"></div>
+    <div>
+      <span class="header-badge">Training Resource</span>
+    </div>
+    <div class="header-right">
+      <span class="header-pill">🤖 GitHub Copilot CLI</span>
+      <span class="header-pill">v2025</span>
+    </div>
+  </div>
+</header>
+
+<!-- ─── HERO ────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-inner">
+    <h1>GitHub Copilot CLI<br><span>Skills &amp; Workflow Guide</span></h1>
+    <p>Role-based recommendations for Rogers engineers — from Backend Developers to Software Architects and API Specification Builders.</p>
+    <div class="hero-tags">
+      <span class="hero-tag">🛠 Software Developers</span>
+      <span class="hero-tag">🏛 Software Architects</span>
+      <span class="hero-tag">📡 API Specification Builders</span>
+      <span class="hero-tag">⚡ MCP Integrations</span>
+      <span class="hero-tag">🎯 Custom Skills</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ROLE NAV TABS ──────────────────────────────────────────── -->
+<nav class="role-nav">
+  <div class="role-nav-inner">
+    <button class="role-tab active" data-tab="developers">
+      <span class="role-icon">🛠</span> Software Developers
+    </button>
+    <button class="role-tab" data-tab="architects">
+      <span class="role-icon">🏛</span> Software Architects
+    </button>
+    <button class="role-tab" data-tab="api-builders">
+      <span class="role-icon">📡</span> API Specification Builders
+    </button>
+    <button class="role-tab" data-tab="summary">
+      <span class="role-icon">📋</span> Quick Reference
+    </button>
+  </div>
+</nav>
+
+<!-- ─── MAIN ─────────────────────────────────────────────────────── -->
+<main class="main">
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SECTION 1 — SOFTWARE DEVELOPERS
+  ═══════════════════════════════════════════════════════════════════ -->
+  <section id="tab-developers" class="role-section active">
+    <div class="section-intro">
+      <div class="section-intro-icon">🛠</div>
+      <div>
+        <h2>Software Developers</h2>
+        <p>Covers five personas common at Rogers: Backend/API, Frontend, Full-Stack, Java/Quarkus, and DevOps/Platform Engineers. Each persona gets a badge level, curated skill pack, MCP integrations, example Copilot CLI prompts, and a custom skill idea.</p>
+      </div>
+    </div>
+
+    <div class="persona-grid">
+
+      <!-- ── Backend / API Developer ───────────────────────── -->
+      <div class="persona-card">
+        <div class="persona-header">
+          <div class="persona-emoji">⚙️</div>
+          <div>
+            <div class="persona-title">Backend / API Developer</div>
+            <div class="persona-subtitle">REST · gRPC · service design · unit tests · code review</div>
+            <span class="badge badge-essential"><span class="badge-dot"></span>Essential</span>
+          </div>
+        </div>
+        <div class="persona-body">
+          <div class="section-label">Recommended Skills</div>
+          <div class="chip-row">
+            <span class="chip chip-skill">🔌 claude-api</span>
+            <span class="chip chip-skill">📄 doc-coauthoring</span>
+            <span class="chip chip-skill">📊 xlsx</span>
+            <span class="chip chip-skill">🧪 webapp-testing</span>
+          </div>
+
+          <div class="section-label">Key MCP Servers</div>
+          <div class="chip-row">
+            <span class="chip chip-mcp">github-mcp</span>
+            <span class="chip chip-mcp">jira-mcp</span>
+            <span class="chip chip-mcp">postgres-mcp</span>
+          </div>
+
+          <div class="section-label">Example Prompts</div>
+          <div class="prompt-list">
+            <div class="prompt-item">
+              <div class="prompt-label"># REST service scaffolding</div>
+              <div class="prompt-text">Generate a Spring Boot REST controller for a Rogers subscriber billing endpoint with proper error handling, input validation, and JUnit 5 tests covering edge cases</div>
+            </div>
+            <div class="prompt-item">
+              <div class="prompt-label"># gRPC proto & stub</div>
+              <div class="prompt-text">Create a gRPC protobuf definition for a telecom service activation API, generate the Java stub classes, and write integration tests using Testcontainers</div>
+            </div>
+            <div class="prompt-item">
+              <div class="prompt-label"># Code review checklist</div>
+              <div class="prompt-text">Review this PR diff for security vulnerabilities, missing null checks, and API contract violations against our OpenAPI spec in @api/subscriber.yaml</div>
+            </div>
+          </div>
+
+          <div class="section-label">Custom Skill Idea</div>
+          <div class="custom-skill-box">
+            <div class="custom-skill-name">rogers-backend</div>
+            <div class="custom-skill-desc">Scaffolds Rogers-standard microservices with pre-configured logging (Splunk), distributed tracing (Jaeger), health endpoints, and corporate security headers. Enforces 12-factor app patterns and Rogers internal naming conventions.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Frontend Developer ────────────────────────────── -->
+      <div class="persona-card">
+        <div class="persona-header">
+          <div class="persona-emoji">🎨</div>
+          <div>
+            <div class="persona-title">Frontend Developer</div>
+            <div class="persona-subtitle">React · TypeScript · CSS · accessibility · WCAG</div>
+            <span class="badge badge-essential"><span class="badge-dot"></span>Essential</span>
+          </div>
+        </div>
+        <div class="persona-body">
+          <div class="section-label">Recommended Skills</div>
+          <div class="chip-row">
+            <span class="chip chip-skill">🎨 frontend-design</span>
+            <span class="chip chip-skill">🖼 canvas-design</span>
+            <span class="chip chip-skill">🌐 web-artifacts-builder</span>
+            <span class="chip chip-skill">🧪 webapp-testing</span>
+            <span class="chip chip-skill">🏷 brand-guidelines</span>
+          </div>
+
+          <div class="section-label">Key MCP Servers</div>
+          <div class="chip-row">
+            <span class="chip chip-mcp">github-mcp</span>
+            <span class="chip chip-mcp">figma-mcp</span>
+            <span class="chip chip-mcp">storybook-mcp</span>
+          </div>
+
+          <div class="section-label">Example Prompts</div>
+          <div class="prompt-list">
+            <div class="prompt-item">
+              <div class="prompt-label"># Component with a11y</div>
+              <div class="prompt-text">Build a React TypeScript data table component for subscriber plan management with WCAG 2.1 AA compliance, keyboard navigation, and aria-live regions for async updates</div>
+            </div>
+            <div class="prompt-item">
+              <div class="prompt-label"># CSS design system token</div>
+              <div class="prompt-text">Generate a CSS custom properties design token file matching Rogers brand colours (#DA291C red, dark greys) with light/dark mode variants and Tailwind CSS config</div>
+            </div>
+            <div class="prompt-item">
+              <div class="prompt-label"># E2E accessibility audit</div>
+              <div class="prompt-text">Use webapp-testing skill to run Playwright on our checkout flow, capture all accessibility violations, and produce a prioritised remediation report as a docx</div>
+            </div>
+          </div>
+
+          <div class="section-label">Custom Skill Idea</div>
+          <div class="custom-skill-box">
+            <div class="custom-skill-name">rogers-ui</div>
+            <div class="custom-skill-desc">Generates React components pre-styled with the Rogers Design System tokens, auto-imports from the internal @rogers/ui package, and validates WCAG contrast ratios against brand colours.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Full-Stack Developer ──────────────────────────── -->
+      <div class="persona-card">
+        <div class="persona-header">
+          <div class="persona-emoji">🔄</div>
+          <div>
+            <div class="persona-title">Full-Stack Developer</div>
+            <div class="persona-subtitle">End-to-end features · API + UI integration · feature flags</div>
+            <span class="badge badge-recommended"><span class="badge-dot"></span>Recommended</span>
+          </div>
+        </div>
+        <div class="persona-body">
+          <div class="section-label">Recommended Skills</div>
+          <div class="chip-row">
+            <span class="chip chip-skill">🎨 frontend-design</span>
+            <span class="chip chip-skill">🔌 claude-api</span>
+            <span class="chip chip-skill">🌐 web-artifacts-builder</span>
+            <span class="chip chip-skill">🧪 webapp-testing</span>
+            <span class="chip chip-skill">📄 doc-coauthoring</span>
+          </div>
+
+          <div class="section-label">Key MCP Servers</div>
+          <div class="chip-row">
+            <span class="chip chip-mcp">github-mcp</span>
+            <span class="chip chip-mcp">jira-mcp</span>
+            <span class="chip chip-mcp">launchdarkly-mcp</span>
+          </div>
+
+          <div class="section-label">Example Prompts</div>
+          <div class="prompt-list">
+            <div class="prompt-item">
+              <div class="prompt-label"># Full feature slice</div>
+              <div class="prompt-text">Implement the complete "plan upgrade" feature: React UI wizard, TypeScript API client from @api/plans.yaml, Express route handler, DB migration, and Jest tests with MSW mocks</div>
+            </div>
+            <div class="prompt-item">
+              <div class="prompt-label"># Feature flag integration</div>
+              <div class="prompt-text">Wrap our new billing dashboard component with LaunchDarkly feature flags; create A/B variants, add analytics events, and write Cypress tests for both variants</div>
+            </div>
+            <div class="prompt-item">
+              <div class="prompt-label"># Story to PR</div>
+              <div class="prompt-text">Read Jira story ROG-4421 and implement the acceptance criteria end-to-end, then open a draft PR with a checklist against the story requirements</div>
+            </div>
+          </div>
+
+          <div class="section-label">Custom Skill Idea</div>
+          <div class="custom-skill-box">
+            <div class="custom-skill-name">rogers-fullstack</div>
+            <div class="custom-skill-desc">Generates end-to-end feature slices using the Rogers tech stack (React + Node/Express + PostgreSQL), auto-wires feature flags via LaunchDarkly SDK, and creates Jira sub-tasks from acceptance criteria.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Java / Quarkus Developer ──────────────────────── -->
+      <div class="persona-card">
+        <div class="persona-header">
+          <div class="persona-emoji">☕</div>
+          <div>
+            <div class="persona-title">Java / Quarkus Developer</div>
+            <div class="persona-subtitle">OpenShift-native Java · Quarkus · Panache · Kafka</div>
+            <span class="badge badge-recommended"><span class="badge-dot"></span>Recommended</span>
+          </div>
+        </div>
+        <div class="persona-body">
+          <div class="section-label">Recommended Skills</div>
+          <div class="chip-row">
+            <span class="chip chip-skill">🔌 claude-api</span>
+            <span class="chip chip-skill">📄 doc-coauthoring</span>
+            <span class="chip chip-skill">📊 xlsx</span>
+          </div>
+
+          <div class="section-label">Key MCP Servers</div>
+          <div class="chip-row">
+            <span class="chip chip-mcp">github-mcp</span>
+            <span class="chip chip-mcp">openshift-mcp</span>
+            <span class="chip chip-mcp">kafka-mcp</span>
+            <span class="chip chip-mcp">sonarqube-mcp</span>
+          </div>
+
+          <div class="section-label">Example Prompts</div>
+          <div class="prompt-list">
+            <div class="prompt-item">
+              <div class="prompt-label"># Quarkus REST resource</div>
+              <div class="prompt-text">Create a Quarkus 3 reactive REST resource for telecom number portability with Panache ORM, RESTEasy Reactive, MicroProfile OpenAPI annotations, and @QuarkusTest integration tests</div>
+            </div>
+            <div class="prompt-item">
+              <div class="prompt-label"># Kafka consumer service</div>
+              <div class="prompt-text">Build a Quarkus SmallRye Reactive Messaging consumer for the rogers.provisioning.events Kafka topic with dead-letter queue handling, idempotency guards, and OpenShift health probes</div>
+            </div>
+            <div class="prompt-item">
+              <div class="prompt-label"># Native image optimisation</div>
+              <div class="prompt-text">Analyse our Quarkus application for GraalVM native image incompatibilities, suggest @RegisterForReflection fixes, and generate the updated Dockerfile.native for OpenShift S2I</div>
+            </div>
+          </div>
+
+          <div class="section-label">Custom Skill Idea</div>
+          <div class="custom-skill-box">
+            <div class="custom-skill-name">rogers-quarkus</div>
+            <div class="custom-skill-desc">Scaffolds Quarkus microservices with Rogers-standard OpenShift manifests, ConfigMaps for environment-specific settings, Kafka topic bindings, and SonarQube quality gate configuration pre-applied.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── DevOps / Platform Engineer ───────────────────── -->
+      <div class="persona-card">
+        <div class="persona-header">
+          <div class="persona-emoji">🚀</div>
+          <div>
+            <div class="persona-title">DevOps / Platform Engineer</div>
+            <div class="persona-subtitle">IaC · CI/CD pipelines · runbooks · OpenShift · Terraform</div>
+            <span class="badge badge-specialized"><span class="badge-dot"></span>Specialized</span>
+          </div>
+        </div>
+        <div class="persona-body">
+          <div class="section-label">Recommended Skills</div>
+          <div class="chip-row">
+            <span class="chip chip-skill">📄 doc-coauthoring</span>
+            <span class="chip chip-skill">📝 docx</span>
+            <span class="chip chip-skill">📊 xlsx</span>
+            <span class="chip chip-skill">🔌 mcp-builder</span>
+          </div>
+
+          <div class="section-label">Key MCP Servers</div>
+          <div class="chip-row">
+            <span class="chip chip-mcp">github-mcp</span>
+            <span class="chip chip-mcp">terraform-mcp</span>
+            <span class="chip chip-mcp">openshift-mcp</span>
+            <span class="chip chip-mcp">pagerduty-mcp</span>
+            <span class="chip chip-mcp">prometheus-mcp</span>
+          </div>
+
+          <div class="section-label">Example Prompts</div>
+          <div class="prompt-list">
+            <div class="prompt-item">
+              <div class="prompt-label"># GitHub Actions pipeline</div>
+              <div class="prompt-text">Generate a GitHub Actions CI/CD pipeline for our Quarkus service: Maven build, SonarQube scan, Trivy container scan, push to Rogers Artifactory, and deploy to OpenShift dev/staging via Helm</div>
+            </div>
+            <div class="prompt-item">
+              <div class="prompt-label"># Terraform module</div>
+              <div class="prompt-text">Write a Terraform module for Rogers Azure landing zone — VNet peering, private DNS zones, Key Vault, and RBAC assignments — with automated tfplan validation and Infracost estimate</div>
+            </div>
+            <div class="prompt-item">
+              <div class="prompt-label"># Incident runbook</div>
+              <div class="prompt-text">Create a detailed operational runbook in docx format for our billing-service high-latency PagerDuty alert: triage steps, Prometheus query snippets, rollback procedure, and escalation matrix</div>
+            </div>
+          </div>
+
+          <div class="section-label">Custom Skill Idea</div>
+          <div class="custom-skill-box">
+            <div class="custom-skill-name">rogers-platform</div>
+            <div class="custom-skill-desc">Generates Rogers-compliant IaC templates (Terraform + Helm), GitHub Actions pipeline templates with mandatory security scanning gates, and structured SRE runbooks linked to PagerDuty services.</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /persona-grid -->
+
+    <!-- Developer LSP Tip -->
+    <div class="info-callout mt-10" style="margin-top:24px;">
+      <strong>💡 LSP Tip for Developers:</strong> Configure language servers in <code>~/.copilot/lsp-config.json</code> for your primary language (TypeScript, Java via eclipse.jdt.ls, Python). Copilot CLI uses LSP for go-to-definition and hover context — this dramatically improves code generation accuracy.
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SECTION 2 — SOFTWARE ARCHITECTS
+  ═══════════════════════════════════════════════════════════════════ -->
+  <section id="tab-architects" class="role-section">
+    <div class="section-intro">
+      <div class="section-intro-icon">🏛</div>
+      <div>
+        <h2>Software Architects</h2>
+        <p>Covers architecture documentation, decision records, C4 modelling, technical design documents, ARB presentation decks, NFR catalogues, and technology radar. Architecting at Rogers means satisfying telecom-grade NFRs (five-nines availability, carrier-grade security) and governance gates like the Architecture Review Board.</p>
+      </div>
+    </div>
+
+    <div class="topic-grid">
+
+      <!-- ADRs -->
+      <div class="topic-card">
+        <div class="topic-header">
+          <div class="topic-header-left">
+            <h3>📝 Architecture Decision Records (ADRs)</h3>
+            <p>Capture and communicate architectural decisions with context and consequences</p>
+          </div>
+          <span class="badge badge-essential"><span class="badge-dot"></span>Essential</span>
+        </div>
+        <div class="topic-body">
+          <div class="section-label">Skills</div>
+          <div class="chip-row">
+            <span class="chip chip-skill">📄 doc-coauthoring</span>
+            <span class="chip chip-skill">📝 docx</span>
+          </div>
+          <div class="section-label">MCP Servers</div>
+          <div class="chip-row">
+            <span class="chip chip-mcp">github-mcp</span>
+            <span class="chip chip-mcp">confluence-mcp</span>
+          </div>
+          <div class="section-label">Example Prompts</div>
+          <div class="prompt-list">
+            <div class="prompt-item">
+              <div class="prompt-text">Draft ADR-0042 for choosing Kafka over RabbitMQ for our telecom event streaming platform. Cover context, decision, status, consequences, and rejected alternatives with Rogers-specific rationale (volume: 500K msgs/sec, 99.999% SLA)</div>
+            </div>
+            <div class="prompt-item">
+              <div class="prompt-text">Generate an ADR index page from all *.md files in docs/adr/ and publish to Confluence under Rogers Architecture space via the confluence-mcp</div>
+            </div>
+            <div class="prompt-item">
+              <div class="prompt-text">Review ADR-0038 (service mesh selection) and flag any decisions that conflict with our updated Rogers NFR catalogue in @docs/nfr-catalogue.yaml</div>
+            </div>
+          </div>
+          <div class="section-label">Custom Skill Idea</div>
+          <div class="custom-skill-box">
+            <div class="custom-skill-name">rogers-architecture</div>
+            <div class="custom-skill-desc">Rogers-specific ADR + C4 template skill. Enforces Rogers ADR numbering (ROG-ADR-NNNN), includes telecom-specific NFR sections (carrier-grade availability, CRTC compliance, network security zones), and auto-publishes to Confluence Architecture space.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- C4 Diagrams -->
+      <div class="topic-card">
+        <div class="topic-header">
+          <div class="topic-header-left">
+            <h3>📐 C4 Architecture Diagrams</h3>
+            <p>Context · Container · Component · Code — visual architecture communication</p>
+          </div>
+          <span class="badge badge-essential"><span class="badge-dot"></span>Essential</span>
+        </div>
+        <div class="topic-body">
+          <div class="section-label">Skills</div>
+          <div class="chip-row">
+            <span class="chip chip-skill">🌐 web-artifacts-builder</span>
+            <span class="chip chip-skill">🖼 canvas-design</span>
+            <span class="chip chip-skill">📄 doc-coauthoring</span>
+          </div>
+          <div class="section-label">MCP Servers</div>
+          <div class="chip-row">
+            <span class="chip chip-mcp">github-mcp</span>
+            <span class="chip chip-mcp">structurizr-mcp</span>
+          </div>
+          <div class="section-label">Example Prompts</div>
+          <div class="prompt-list">
+            <div class="prompt-item">
+              <div class="prompt-text">Generate a C4 Level 1 (Context) diagram as a Structurizr DSL for our subscriber self-serve portal, showing Rogers BSS/OSS systems, external payment gateways (Stripe, Moneris), and Salesforce CRM</div>
+            </div>
+            <div class="prompt-item">
+              <div class="prompt-text">Create a C4 Level 2 (Container) diagram for our 5G network provisioning platform using web-artifacts-builder as an interactive HTML artifact with zoom and tooltip capabilities</div>
+            </div>
+            <div class="prompt-item">
+              <div class="prompt-text">Convert our existing Visio BPMN diagram @docs/provisioning-flow.vsdx description into Mermaid C4 syntax and embed it in our Architecture wiki page</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Technical Design Docs -->
+      <div class="topic-card">
+        <div class="topic-header">
+          <div class="topic-header-left">
+            <h3>📋 Technical Design Documents (TDD/HLD)</h3>
+            <p>High-level and low-level design documentation for Rogers engineering teams</p>
+          </div>
+          <span class="badge badge-essential"><span class="badge-dot"></span>Essential</span>
+        </div>
+        <div class="topic-body">
+          <div class="section-label">Skills</div>
+          <div class="chip-row">
+            <span class="chip chip-skill">📄 doc-coauthoring</span>
+            <span class="chip chip-skill">📝 docx</span>
+            <span class="chip chip-skill">📊 xlsx</span>
+          </div>
+          <div class="section-label">MCP Servers</div>
+          <div class="chip-row">
+            <span class="chip chip-mcp">confluence-mcp</span>
+            <span class="chip chip-mcp">jira-mcp</span>
+          </div>
+          <div class="section-label">Example Prompts</div>
+          <div class="prompt-list">
+            <div class="prompt-item">
+              <div class="prompt-text">Create a High-Level Design document in docx format for migrating Rogers IPTV billing to a microservices architecture. Include: current state, target state, migration phases, risk register, and dependency map</div>
+            </div>
+            <div class="prompt-item">
+              <div class="prompt-text">Generate a Low-Level Design for the data model changes required by Jira Epic ROG-EPC-112 — include ER diagrams as mermaid, migration scripts outline, and rollback plan</div>
+            </div>
+            <div class="prompt-item">
+              <div class="prompt-text">Review @docs/hld-5g-core.docx for completeness against our Rogers TDD template checklist, flag missing sections, and suggest NFR additions for carrier-grade requirements</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ARB Decks -->
+      <div class="topic-card">
+        <div class="topic-header">
+          <div class="topic-header-left">
+            <h3>📊 ARB Solution Architecture Decks</h3>
+            <p>Architecture Review Board presentation decks for governance approval</p>
+          </div>
+          <span class="badge badge-specialized"><span class="badge-dot"></span>Specialized</span>
+        </div>
+        <div class="topic-body">
+          <div class="section-label">Skills</div>
+          <div class="chip-row">
+            <span class="chip chip-skill">📊 pptx</span>
+            <span class="chip chip-skill">🏷 brand-guidelines</span>
+            <span class="chip chip-skill">📄 doc-coauthoring</span>
+          </div>
+          <div class="section-label">MCP Servers</div>
+          <div class="chip-row">
+            <span class="chip chip-mcp">github-mcp</span>
+            <span class="chip chip-mcp">confluence-mcp</span>
+          </div>
+          <div class="section-label">Example Prompts</div>
+          <div class="prompt-list">
+            <div class="prompt-item">
+              <div class="prompt-text">Using pptx skill, create a Rogers ARB deck for our cloud-native BSS migration: exec summary, current architecture pain points, proposed target state, C4 diagrams, risk assessment, cost model, and approval ask — Rogers brand colours and fonts</div>
+            </div>
+            <div class="prompt-item">
+              <div class="prompt-text">Generate the ARB pre-read document (docx) for our API gateway consolidation initiative. Include: problem statement, options considered, recommendation with TCO, and NFR compliance matrix</div>
+            </div>
+            <div class="prompt-item">
+              <div class="prompt-text">Create a Rogers-branded one-pager slide summarising our ADR backlog status — colour-coded by impact and status — for the CTO quarterly architecture review</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NFR Catalogue -->
+      <div class="topic-card">
+        <div class="topic-header">
+          <div class="topic-header-left">
+            <h3>⚖️ Non-Functional Requirements (NFR) Catalogue</h3>
+            <p>Availability · Performance · Security · Compliance — telecom-grade standards</p>
+          </div>
+          <span class="badge badge-recommended"><span class="badge-dot"></span>Recommended</span>
+        </div>
+        <div class="topic-body">
+          <div class="section-label">Skills</div>
+          <div class="chip-row">
+            <span class="chip chip-skill">📝 docx</span>
+            <span class="chip chip-skill">📊 xlsx</span>
+            <span class="chip chip-skill">🌐 web-artifacts-builder</span>
+          </div>
+          <div class="section-label">MCP Servers</div>
+          <div class="chip-row">
+            <span class="chip chip-mcp">confluence-mcp</span>
+            <span class="chip chip-mcp">jira-mcp</span>
+          </div>
+          <div class="section-label">Example Prompts</div>
+          <div class="prompt-list">
+            <div class="prompt-item">
+              <div class="prompt-text">Create a comprehensive NFR catalogue xlsx for Rogers network services covering: availability tiers (99.9/99.99/99.999%), latency SLOs by service class, security classification levels, PIPEDA/CRTC compliance requirements, and RTO/RPO targets</div>
+            </div>
+            <div class="prompt-item">
+              <div class="prompt-text">Build an interactive web artifact (web-artifacts-builder) NFR browser that lets architects filter requirements by service tier, technology domain, and compliance framework with exportable reports</div>
+            </div>
+            <div class="prompt-item">
+              <div class="prompt-text">Analyse @services/billing-api against our NFR catalogue and produce a gap analysis report with risk ratings and remediation recommendations</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tech Radar -->
+      <div class="topic-card">
+        <div class="topic-header">
+          <div class="topic-header-left">
+            <h3>🎯 Technology Radar</h3>
+            <p>Adopt · Trial · Assess · Hold — Rogers engineering technology landscape</p>
+          </div>
+          <span class="badge badge-specialized"><span class="badge-dot"></span>Specialized</span>
+        </div>
+        <div class="topic-body">
+          <div class="section-label">Skills</div>
+          <div class="chip-row">
+            <span class="chip chip-skill">🌐 web-artifacts-builder</span>
+            <span class="chip chip-skill">📊 pptx</span>
+            <span class="chip chip-skill">📄 doc-coauthoring</span>
+          </div>
+          <div class="section-label">MCP Servers</div>
+          <div class="chip-row">
+            <span class="chip chip-mcp">github-mcp</span>
+            <span class="chip chip-mcp">confluence-mcp</span>
+          </div>
+          <div class="section-label">Example Prompts</div>
+          <div class="prompt-list">
+            <div class="prompt-item">
+              <div class="prompt-text">Using web-artifacts-builder, create an interactive Rogers Technology Radar HTML artifact with Thoughtworks-style quadrant visualization, blip tooltips, movement indicators, and filter by tech domain (telecom, cloud, data, security)</div>
+            </div>
+            <div class="prompt-item">
+              <div class="prompt-text">Generate a technology evaluation brief in docx for adopting Rust at Rogers: performance benchmarks vs Java/Go, telecom use-cases (network packet processing), OSS ecosystem, skills availability in Canada, and recommendation</div>
+            </div>
+            <div class="prompt-item">
+              <div class="prompt-text">Compare Istio vs Linkerd vs Cilium service mesh options for Rogers OpenShift platform — produce a scored decision matrix xlsx covering Rogers NFRs, operational complexity, and vendor support</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /topic-grid -->
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SECTION 3 — API SPECIFICATION BUILDERS
+  ═══════════════════════════════════════════════════════════════════ -->
+  <section id="tab-api-builders" class="role-section">
+    <div class="section-intro">
+      <div class="section-intro-icon">📡</div>
+      <div>
+        <h2>API Specification Builders</h2>
+        <p>Rogers operates extensive APIs aligned to TM Forum Open APIs (TMF630, TMF641, TMF666 etc.) and internal REST/AsyncAPI standards. This role covers spec generation, design governance, mock servers, API changelogs, and event-driven API documentation.</p>
+      </div>
+    </div>
+
+    <div class="topic-grid">
+
+      <!-- OpenAPI 3.x -->
+      <div class="topic-card">
+        <div class="topic-header">
+          <div class="topic-header-left">
+            <h3>📖 OpenAPI 3.x / Swagger Specification</h3>
+            <p>REST API contract design · Rogers API standards · TMF alignment</p>
+          </div>
+          <span class="badge badge-essential"><span class="badge-dot"></span>Essential</span>
+        </div>
+        <div class="topic-body">
+          <div class="section-label">Skills</div>
+          <div class="chip-row">
+            <span class="chip chip-skill">📄 doc-coauthoring</span>
+            <span class="chip chip-skill">📝 docx</span>
+            <span class="chip chip-skill">🌐 web-artifacts-builder</span>
+          </div>
+          <div class="section-label">MCP Servers</div>
+          <div class="chip-row">
+            <span class="chip chip-mcp">github-mcp</span>
+            <span class="chip chip-mcp">jira-mcp</span>
+            <span class="chip chip-mcp">apigee-mcp</span>
+          </div>
+          <div class="section-label">Example Prompts</div>
+          <div class="prompt-list">
+            <div class="prompt-item">
+              <div class="prompt-label"># Spec from description</div>
+              <div class="prompt-text">Generate a complete OpenAPI 3.1 spec for a Rogers subscriber profile API: CRUD operations, TMF630 Party Management alignment, Rogers standard error model, JWT/OAuth2 security schemes, and example request/response payloads for Canadian address formats</div>
+            </div>
+            <div class="prompt-item">
+              <div class="prompt-label"># Spec review</div>
+              <div class="prompt-text">Review @api/service-activation.yaml against Rogers API design guidelines — check naming conventions (camelCase fields, kebab-case paths), pagination patterns, versioning strategy, and TMF641 Service Ordering compliance</div>
+            </div>
+            <div class="prompt-item">
+              <div class="prompt-label"># SDK generation</div>
+              <div class="prompt-text">From @api/billing.yaml, generate a TypeScript SDK using openapi-typescript-codegen, add Rogers-specific retry logic (exponential backoff), distributed tracing headers, and publish the package scaffold to our internal npm registry</div>
+            </div>
+          </div>
+          <div class="section-label">Custom Skill Idea</div>
+          <div class="custom-skill-box">
+            <div class="custom-skill-name">rogers-openapi</div>
+            <div class="custom-skill-desc">Enforces Rogers API standards: Canadian locale conventions, TMF Open API alignment checker, Rogers standard error object (RFC 7807), mandatory correlation-id / x-b3-traceid headers, Apigee proxy scaffolding, and auto-commit to the Rogers API catalogue in GitHub.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AsyncAPI -->
+      <div class="topic-card">
+        <div class="topic-header">
+          <div class="topic-header-left">
+            <h3>⚡ AsyncAPI — Event-Driven APIs</h3>
+            <p>Kafka · SNS/SQS · WebSocket · event schema design</p>
+          </div>
+          <span class="badge badge-recommended"><span class="badge-dot"></span>Recommended</span>
+        </div>
+        <div class="topic-body">
+          <div class="section-label">Skills</div>
+          <div class="chip-row">
+            <span class="chip chip-skill">📄 doc-coauthoring</span>
+            <span class="chip chip-skill">🌐 web-artifacts-builder</span>
+            <span class="chip chip-skill">📝 docx</span>
+          </div>
+          <div class="section-label">MCP Servers</div>
+          <div class="chip-row">
+            <span class="chip chip-mcp">github-mcp</span>
+            <span class="chip chip-mcp">schema-registry-mcp</span>
+            <span class="chip chip-mcp">kafka-mcp</span>
+          </div>
+          <div class="section-label">Example Prompts</div>
+          <div class="prompt-list">
+            <div class="prompt-item">
+              <div class="prompt-text">Generate an AsyncAPI 3.0 spec for Rogers network provisioning events — topics: subscriber.activated, plan.changed, service.suspended — with Avro schemas, Confluent Schema Registry $ref, and correlation to TMF641 event model</div>
+            </div>
+            <div class="prompt-item">
+              <div class="prompt-text">Create an AsyncAPI spec for our WebSocket real-time network status feed consumed by the Rogers MyRogers app, including authentication via JWT Bearer and event filtering by subscription tier</div>
+            </div>
+            <div class="prompt-item">
+              <div class="prompt-text">Build an interactive AsyncAPI documentation portal as an HTML artifact using web-artifacts-builder — include message flow diagrams, payload examples, and a live event simulator for developer onboarding</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- API Design Guidelines -->
+      <div class="topic-card">
+        <div class="topic-header">
+          <div class="topic-header-left">
+            <h3>📏 API Design Guidelines Document</h3>
+            <p>Rogers API governance · style guide · versioning · security standards</p>
+          </div>
+          <span class="badge badge-essential"><span class="badge-dot"></span>Essential</span>
+        </div>
+        <div class="topic-body">
+          <div class="section-label">Skills</div>
+          <div class="chip-row">
+            <span class="chip chip-skill">📄 doc-coauthoring</span>
+            <span class="chip chip-skill">📝 docx</span>
+            <span class="chip chip-skill">🌐 web-artifacts-builder</span>
+          </div>
+          <div class="section-label">MCP Servers</div>
+          <div class="chip-row">
+            <span class="chip chip-mcp">github-mcp</span>
+            <span class="chip chip-mcp">confluence-mcp</span>
+          </div>
+          <div class="section-label">Example Prompts</div>
+          <div class="prompt-list">
+            <div class="prompt-item">
+              <div class="prompt-text">Co-author the Rogers REST API Design Guidelines v2.0 using doc-coauthoring skill — cover: URI design, HTTP method semantics, response codes, pagination (cursor + offset), versioning (URL path v1/ v2/), error handling RFC 7807, and PIPEDA-compliant PII handling in API payloads</div>
+            </div>
+            <div class="prompt-item">
+              <div class="prompt-text">Generate a Rogers API Security Standards document covering: OAuth 2.0 / OIDC flows for internal vs partner vs public APIs, mTLS requirements for carrier interconnects, rate limiting tiers by subscriber class, and API key rotation policies</div>
+            </div>
+            <div class="prompt-item">
+              <div class="prompt-text">Create an interactive API Design Guidelines portal as a searchable web artifact — with filterable rules by category (security, naming, versioning), examples with ✅/❌ patterns, and a linting rule export for Spectral</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mock Servers -->
+      <div class="topic-card">
+        <div class="topic-header">
+          <div class="topic-header-left">
+            <h3>🧪 Mock Server Generation</h3>
+            <p>Prism · WireMock · contract testing · developer sandbox</p>
+          </div>
+          <span class="badge badge-recommended"><span class="badge-dot"></span>Recommended</span>
+        </div>
+        <div class="topic-body">
+          <div class="section-label">Skills</div>
+          <div class="chip-row">
+            <span class="chip chip-skill">🧪 webapp-testing</span>
+            <span class="chip chip-skill">🔌 claude-api</span>
+            <span class="chip chip-skill">📄 doc-coauthoring</span>
+          </div>
+          <div class="section-label">MCP Servers</div>
+          <div class="chip-row">
+            <span class="chip chip-mcp">github-mcp</span>
+            <span class="chip chip-mcp">docker-mcp</span>
+            <span class="chip chip-mcp">apigee-mcp</span>
+          </div>
+          <div class="section-label">Example Prompts</div>
+          <div class="prompt-list">
+            <div class="prompt-item">
+              <div class="prompt-text">Generate a WireMock stub configuration from @api/billing.yaml with stateful scenario support — simulate payment success, decline, timeout, and retry scenarios for our developer sandbox environment</div>
+            </div>
+            <div class="prompt-item">
+              <div class="prompt-text">Create a Docker Compose dev environment with Prism mock server for @api/subscriber.yaml, Kafka (via Redpanda) for AsyncAPI events, and a React dev portal showing live API explorer — package as docker-compose.dev.yml</div>
+            </div>
+            <div class="prompt-item">
+              <div class="prompt-text">Write Pact consumer-driven contract tests for our mobile app's subscriber API integration — generate provider verification tests and a GitHub Actions workflow that runs Pact Broker checks on every PR</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- API Changelog -->
+      <div class="topic-card">
+        <div class="topic-header">
+          <div class="topic-header-left">
+            <h3>📋 API Changelog &amp; Release Notes</h3>
+            <p>Semantic versioning · breaking change detection · partner communications</p>
+          </div>
+          <span class="badge badge-recommended"><span class="badge-dot"></span>Recommended</span>
+        </div>
+        <div class="topic-body">
+          <div class="section-label">Skills</div>
+          <div class="chip-row">
+            <span class="chip chip-skill">📄 doc-coauthoring</span>
+            <span class="chip chip-skill">📝 docx</span>
+            <span class="chip chip-skill">📊 xlsx</span>
+          </div>
+          <div class="section-label">MCP Servers</div>
+          <div class="chip-row">
+            <span class="chip chip-mcp">github-mcp</span>
+            <span class="chip chip-mcp">jira-mcp</span>
+            <span class="chip chip-mcp">apigee-mcp</span>
+          </div>
+          <div class="section-label">Example Prompts</div>
+          <div class="prompt-list">
+            <div class="prompt-item">
+              <div class="prompt-text">Diff @api/subscriber-v1.yaml vs @api/subscriber-v2.yaml, classify all changes as breaking/non-breaking (oasdiff standard), and generate a partner-facing migration guide docx with code examples for each breaking change</div>
+            </div>
+            <div class="prompt-item">
+              <div class="prompt-text">Generate the API release notes for our Q1 2025 platform release — pull Jira stories from ROG-API-SPRINT-42, group by API domain (Billing, Provisioning, Identity), and publish as a Confluence page via confluence-mcp</div>
+            </div>
+            <div class="prompt-item">
+              <div class="prompt-text">Create a deprecation timeline xlsx for all Rogers APIs currently on v1 with sunset dates, consumer impact counts from Apigee analytics, migration effort estimates, and communication plan milestones</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TM Forum -->
+      <div class="topic-card">
+        <div class="topic-header">
+          <div class="topic-header-left">
+            <h3>📡 TM Forum Open APIs</h3>
+            <p>TMF630 · TMF641 · TMF666 · telecom industry standards at Rogers</p>
+          </div>
+          <span class="badge badge-specialized"><span class="badge-dot"></span>Specialized</span>
+        </div>
+        <div class="topic-body">
+          <div class="section-label">Skills</div>
+          <div class="chip-row">
+            <span class="chip chip-skill">📄 doc-coauthoring</span>
+            <span class="chip chip-skill">📝 docx</span>
+            <span class="chip chip-skill">🌐 web-artifacts-builder</span>
+          </div>
+          <div class="section-label">Key TMF APIs at Rogers</div>
+          <div class="chip-row">
+            <span class="chip chip-mcp">TMF630 REST Design</span>
+            <span class="chip chip-mcp">TMF641 Service Order</span>
+            <span class="chip chip-mcp">TMF666 Account Mgmt</span>
+            <span class="chip chip-mcp">TMF683 Party Role</span>
+          </div>
+          <div class="section-label">Example Prompts</div>
+          <div class="prompt-list">
+            <div class="prompt-item">
+              <div class="prompt-text">Generate a Rogers implementation of TM Forum TMF641 Service Ordering API v4.1 — extend the standard schema with Rogers-specific fields (wirelessPlanCode, networkProvisioningRegion), add Canadian address validation, and document deviations from the TMF standard</div>
+            </div>
+            <div class="prompt-item">
+              <div class="prompt-text">Create a TMF API compliance checklist xlsx covering all TMF design guidelines (TMF630) — evaluate our @api/account-management.yaml against each rule and produce a conformance score with remediation backlog</div>
+            </div>
+            <div class="prompt-item">
+              <div class="prompt-text">Build a Rogers TMF API catalogue web artifact showing all implemented TMF APIs, conformance levels (Platinum/Gold/Silver), team ownership, SLA, and links to API portal — interactive filterable table with export</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /topic-grid -->
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SECTION 4 — QUICK REFERENCE TABLE
+  ═══════════════════════════════════════════════════════════════════ -->
+  <section id="tab-summary" class="role-section">
+    <div class="section-intro">
+      <div class="section-intro-icon">📋</div>
+      <div>
+        <h2>Quick Reference</h2>
+        <p>Consolidated skills, MCP servers, and custom skill recommendations across all Rogers engineering roles. Use this as a cheat sheet for onboarding or workshop facilitation.</p>
+      </div>
+    </div>
+
+    <div class="summary-section">
+      <h2>Developer Personas — Skills &amp; MCP Matrix</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Persona</th>
+            <th>Badge</th>
+            <th>Key Skills</th>
+            <th>MCP Servers</th>
+            <th>Custom Skill</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-role">⚙️ Backend / API Dev</td>
+            <td><span class="badge badge-essential">Essential</span></td>
+            <td class="td-mono">claude-api · doc-coauthoring · webapp-testing</td>
+            <td class="td-mcp">github · jira · postgres</td>
+            <td class="td-mono">rogers-backend</td>
+          </tr>
+          <tr>
+            <td class="td-role">🎨 Frontend Dev</td>
+            <td><span class="badge badge-essential">Essential</span></td>
+            <td class="td-mono">frontend-design · canvas-design · web-artifacts-builder · webapp-testing</td>
+            <td class="td-mcp">github · figma · storybook</td>
+            <td class="td-mono">rogers-ui</td>
+          </tr>
+          <tr>
+            <td class="td-role">🔄 Full-Stack Dev</td>
+            <td><span class="badge badge-recommended">Recommended</span></td>
+            <td class="td-mono">frontend-design · claude-api · web-artifacts-builder · webapp-testing</td>
+            <td class="td-mcp">github · jira · launchdarkly</td>
+            <td class="td-mono">rogers-fullstack</td>
+          </tr>
+          <tr>
+            <td class="td-role">☕ Java / Quarkus Dev</td>
+            <td><span class="badge badge-recommended">Recommended</span></td>
+            <td class="td-mono">claude-api · doc-coauthoring · xlsx</td>
+            <td class="td-mcp">github · openshift · kafka · sonarqube</td>
+            <td class="td-mono">rogers-quarkus</td>
+          </tr>
+          <tr>
+            <td class="td-role">🚀 DevOps / Platform</td>
+            <td><span class="badge badge-specialized">Specialized</span></td>
+            <td class="td-mono">doc-coauthoring · docx · mcp-builder</td>
+            <td class="td-mcp">github · terraform · openshift · pagerduty</td>
+            <td class="td-mono">rogers-platform</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="summary-section">
+      <h2>Architect &amp; API Builder — Skills &amp; MCP Matrix</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Topic</th>
+            <th>Badge</th>
+            <th>Key Skills</th>
+            <th>MCP Servers</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-role">📝 ADRs</td>
+            <td><span class="badge badge-essential">Essential</span></td>
+            <td class="td-mono">doc-coauthoring · docx</td>
+            <td class="td-mcp">github · confluence</td>
+          </tr>
+          <tr>
+            <td class="td-role">📐 C4 Diagrams</td>
+            <td><span class="badge badge-essential">Essential</span></td>
+            <td class="td-mono">web-artifacts-builder · canvas-design</td>
+            <td class="td-mcp">github · structurizr</td>
+          </tr>
+          <tr>
+            <td class="td-role">📋 TDD / HLD Docs</td>
+            <td><span class="badge badge-essential">Essential</span></td>
+            <td class="td-mono">doc-coauthoring · docx · xlsx</td>
+            <td class="td-mcp">confluence · jira</td>
+          </tr>
+          <tr>
+            <td class="td-role">📊 ARB Decks</td>
+            <td><span class="badge badge-specialized">Specialized</span></td>
+            <td class="td-mono">pptx · brand-guidelines</td>
+            <td class="td-mcp">github · confluence</td>
+          </tr>
+          <tr>
+            <td class="td-role">⚖️ NFR Catalogue</td>
+            <td><span class="badge badge-recommended">Recommended</span></td>
+            <td class="td-mono">docx · xlsx · web-artifacts-builder</td>
+            <td class="td-mcp">confluence · jira</td>
+          </tr>
+          <tr>
+            <td class="td-role">🎯 Tech Radar</td>
+            <td><span class="badge badge-specialized">Specialized</span></td>
+            <td class="td-mono">web-artifacts-builder · pptx</td>
+            <td class="td-mcp">github · confluence</td>
+          </tr>
+          <tr>
+            <td class="td-role">📖 OpenAPI 3.x</td>
+            <td><span class="badge badge-essential">Essential</span></td>
+            <td class="td-mono">doc-coauthoring · docx · web-artifacts-builder</td>
+            <td class="td-mcp">github · jira · apigee</td>
+          </tr>
+          <tr>
+            <td class="td-role">⚡ AsyncAPI</td>
+            <td><span class="badge badge-recommended">Recommended</span></td>
+            <td class="td-mono">doc-coauthoring · web-artifacts-builder</td>
+            <td class="td-mcp">github · schema-registry · kafka</td>
+          </tr>
+          <tr>
+            <td class="td-role">📏 API Design Guidelines</td>
+            <td><span class="badge badge-essential">Essential</span></td>
+            <td class="td-mono">doc-coauthoring · docx · web-artifacts-builder</td>
+            <td class="td-mcp">github · confluence</td>
+          </tr>
+          <tr>
+            <td class="td-role">🧪 Mock Servers</td>
+            <td><span class="badge badge-recommended">Recommended</span></td>
+            <td class="td-mono">webapp-testing · claude-api</td>
+            <td class="td-mcp">github · docker · apigee</td>
+          </tr>
+          <tr>
+            <td class="td-role">📋 API Changelog</td>
+            <td><span class="badge badge-recommended">Recommended</span></td>
+            <td class="td-mono">doc-coauthoring · docx · xlsx</td>
+            <td class="td-mcp">github · jira · apigee</td>
+          </tr>
+          <tr>
+            <td class="td-role">📡 TM Forum APIs</td>
+            <td><span class="badge badge-specialized">Specialized</span></td>
+            <td class="td-mono">doc-coauthoring · docx · web-artifacts-builder</td>
+            <td class="td-mcp">github · confluence</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="summary-section">
+      <h2>Proposed Custom Skills for Rogers</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Skill Name</th>
+            <th>Role(s)</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-mono">rogers-backend</td>
+            <td class="td-role">Backend/API Dev</td>
+            <td>Scaffolds Rogers microservices with Splunk logging, Jaeger tracing, security headers, and 12-factor patterns</td>
+          </tr>
+          <tr>
+            <td class="td-mono">rogers-ui</td>
+            <td class="td-role">Frontend Dev</td>
+            <td>Generates React components from Rogers Design System tokens; validates WCAG contrast against brand colours</td>
+          </tr>
+          <tr>
+            <td class="td-mono">rogers-fullstack</td>
+            <td class="td-role">Full-Stack Dev</td>
+            <td>End-to-end feature slices (React + Node + PostgreSQL) with LaunchDarkly feature flags and Jira task creation</td>
+          </tr>
+          <tr>
+            <td class="td-mono">rogers-quarkus</td>
+            <td class="td-role">Java/Quarkus Dev</td>
+            <td>Quarkus microservices with Rogers OpenShift manifests, Kafka topic bindings, and SonarQube quality gates</td>
+          </tr>
+          <tr>
+            <td class="td-mono">rogers-platform</td>
+            <td class="td-role">DevOps/Platform</td>
+            <td>IaC templates (Terraform + Helm), GitHub Actions pipelines with security gates, SRE runbooks linked to PagerDuty</td>
+          </tr>
+          <tr>
+            <td class="td-mono">rogers-architecture</td>
+            <td class="td-role">Architect</td>
+            <td>ADR + C4 templates (ROG-ADR-NNNN numbering), telecom NFR sections, CRTC compliance, auto-publishes to Confluence</td>
+          </tr>
+          <tr>
+            <td class="td-mono">rogers-openapi</td>
+            <td class="td-role">API Builder</td>
+            <td>Enforces Rogers API standards: TMF alignment, RFC 7807 errors, correlation headers, Apigee proxy scaffolding, API catalogue commits</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Badge Legend -->
+    <div class="summary-section">
+      <h2>Badge Level Legend</h2>
+      <div style="display:flex; gap:16px; flex-wrap:wrap; margin-top:8px;">
+        <div style="background:white;border:1px solid var(--gray-300);border-radius:var(--radius);padding:16px 20px;flex:1;min-width:200px;">
+          <span class="badge badge-essential"><span class="badge-dot"></span>Essential</span>
+          <p style="font-size:.85rem;color:var(--gray-700);margin-top:8px;">Core daily-use skills and workflows. All engineers in this role should be proficient. Covered in foundational training modules.</p>
+        </div>
+        <div style="background:white;border:1px solid var(--gray-300);border-radius:var(--radius);padding:16px 20px;flex:1;min-width:200px;">
+          <span class="badge badge-recommended"><span class="badge-dot"></span>Recommended</span>
+          <p style="font-size:.85rem;color:var(--gray-700);margin-top:8px;">High-value workflows for most practitioners. Included in intermediate training. Increases productivity significantly when adopted.</p>
+        </div>
+        <div style="background:white;border:1px solid var(--gray-300);border-radius:var(--radius);padding:16px 20px;flex:1;min-width:200px;">
+          <span class="badge badge-specialized"><span class="badge-dot"></span>Specialized</span>
+          <p style="font-size:.85rem;color:var(--gray-700);margin-top:8px;">Advanced capabilities for specific roles or contexts. Part of advanced training track. Often involves custom MCP integration or bespoke skill creation.</p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<!-- ─── FOOTER ────────────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div>
+      <div class="footer-logo"><span>Rogers</span> Developer Enablement</div>
+      <div style="margin-top:4px;">GitHub Copilot CLI Training Guide · Internal Use Only</div>
+    </div>
+    <div>
+      <div>Built with GitHub Copilot CLI · Skills: web-artifacts-builder</div>
+      <div style="margin-top:4px;">Covers: Developers · Architects · API Specification Builders</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Tab switching logic
+  const tabs = document.querySelectorAll('.role-tab');
+  const sections = document.querySelectorAll('.role-section');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const targetId = 'tab-' + tab.dataset.tab;
+
+      tabs.forEach(t => t.classList.remove('active'));
+      sections.forEach(s => s.classList.remove('active'));
+
+      tab.classList.add('active');
+      const target = document.getElementById(targetId);
+      if (target) target.classList.add('active');
+
+      // Scroll to top of main content smoothly
+      document.querySelector('.main').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+</body>
+</html>

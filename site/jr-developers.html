@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI's Impact on Junior Developers — GitHub Copilot CLI Training</title>
+  <script>/* Inline theme init — runs before first paint to prevent flash */
+  (function(){var t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.classList.add(t);})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    .finding-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .finding-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      text-align: center;
+    }
+    .finding-stat {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+    .finding-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+    .finding-desc {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin: 0;
+    }
+    .chart-container {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .chart-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    #headcount-chart {
+      max-height: 400px;
+    }
+    .chart-caption {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 0.75rem;
+      font-style: italic;
+      line-height: 1.5;
+    }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .why-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+    .why-card-icon {
+      font-size: 1.75rem;
+      margin-bottom: 0.5rem;
+    }
+    .why-card-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      margin-bottom: 0.4rem;
+    }
+    .why-card-body {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin: 0;
+    }
+    .preceptorship-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .preceptorship-step {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+    }
+    .step-badge {
+      flex-shrink: 0;
+      background: var(--surface-2, #21262d);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.25rem 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .step-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+    .step-body {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin: 0;
+    }
+    .manager-tips {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin: 1.5rem 0;
+    }
+    .manager-tips li {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    .manager-tips li::before {
+      content: "→";
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 0.05rem;
+    }
+    .sources-section ol {
+      padding-left: 1.25rem;
+    }
+    .sources-section li {
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    .sources-section a {
+      color: var(--accent);
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Skip link -->
+<a href="#main-content" class="skip-link">Skip to content</a>
+<!-- Reading progress -->
+<div class="reading-progress" id="reading-progress"></div>
+
+<!-- ── Top Nav ──────────────────────────────────────────── -->
+<header class="nav">
+  <button class="nav-menu-btn" id="menu-btn" aria-label="Toggle menu">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  <a href="index.html" class="nav-logo">
+    <img src="images/Rogers_logo-OG.png" alt="Rogers" />
+    <span class="nav-logo-divider" aria-hidden="true"></span>
+    <span class="nav-logo-title">Copilot CLI Guide</span>
+  </a>
+  <div class="nav-spacer"></div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="getting-started.html">Get Started</a></li>
+    <li><a href="mapping.html">Claude → Copilot</a></li>
+    <li><a href="cheatsheet.html">Cheatsheet</a></li>
+    <li><a href="https://docs.github.com/copilot" target="_blank" rel="noopener">Docs ↗</a></li>
+  </ul>
+  <button id="theme-btn" onclick="toggleTheme()" aria-label="Switch to light mode" title="Toggle light/dark mode">
+    <span class="theme-toggle-track" aria-hidden="true">
+      <span class="theme-toggle-thumb"></span>
+    </span>
+  </button>
+</header>
+
+<!-- Sidebar scrim for mobile -->
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+
+<div class="layout">
+
+
+
+  <!-- ── Sidebar ──────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Home</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4.5a.5.5 0 0 0 .5-.5v-4h2v4a.5.5 0 0 0 .5.5H14a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.354 1.146z"/></svg>
+          Home
+        </a></li>
+      </ul>
+    </div>
+
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Getting Started</div>
+      <ul class="sidebar-nav">
+        <li><a href="getting-started.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zM4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 1 0-.708.708L10.293 7.5H4.5z"/></svg>
+          Installation
+        </a></li>
+        <li><a href="instructions.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M14.5 3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h13zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2h-13z"/><path d="M3 5.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5zM3 8a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9A.5.5 0 0 1 3 8zm0 2.5a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5z"/></svg>
+          Instructions Files
+        </a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Core Features</div>
+      <ul class="sidebar-nav">
+        <li><a href="permissions.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2zm3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/></svg>
+          Permissions
+        </a></li>
+        <li><a href="plan-mode.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M1.5 0A1.5 1.5 0 0 0 0 1.5V13a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V1.5A1.5 1.5 0 0 0 14.5 0h-13zm1 2h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1 0-1zm0 3h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1 0-1zm0 3h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1 0-1z"/></svg>
+          Plan Mode
+        </a></li>
+        <li><a href="rewind.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 3a5 5 0 1 1-4.546 2.914.5.5 0 0 0-.908-.417A6 6 0 1 0 8 2v1z"/><path d="M8 4.466V.534a.25.25 0 0 0-.41-.192L5.23 2.308a.25.25 0 0 0 0 .384l2.36 1.966A.25.25 0 0 0 8 4.466z"/></svg>
+          Rewind &amp; Undo
+        </a></li>
+        <li><a href="skills.html" class="active">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M9.405 1.05c-.413-1.4-2.397-1.4-2.81 0l-.1.34a1.464 1.464 0 0 1-2.105.872l-.31-.17c-1.283-.698-2.686.705-1.987 1.987l.169.311c.446.82.023 1.841-.872 2.105l-.34.1c-1.4.413-1.4 2.397 0 2.81l.34.1a1.464 1.464 0 0 1 .872 2.105l-.17.31c-.698 1.283.705 2.686 1.987 1.987l.311-.169a1.464 1.464 0 0 1 2.105.872l.1.34c.413 1.4 2.397 1.4 2.81 0l.1-.34a1.464 1.464 0 0 1 2.105-.872l.31.17c1.283.698 2.686-.705 1.987-1.987l-.169-.311a1.464 1.464 0 0 1 .872-2.105l.34-.1c1.4-.413 1.4-2.397 0-2.81l-.34-.1a1.464 1.464 0 0 1-.872-2.105l.17-.31c.698-1.283-.705-2.686-1.987-1.987l-.311.169a1.464 1.464 0 0 1-2.105-.872l-.1-.34zM8 10.93a2.929 2.929 0 1 1 0-5.86 2.929 2.929 0 0 1 0 5.858z"/></svg>
+          Skills
+        </a></li>
+        <li><a href="skills-by-use-case.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v13.5a.5.5 0 0 1-.777.416L8 13.101l-5.223 2.815A.5.5 0 0 1 2 15.5V2zm2-1a1 1 0 0 0-1 1v12.566l4.723-2.482a.5.5 0 0 1 .554 0L13 14.566V2a1 1 0 0 0-1-1H4z"/></svg>
+          Skills by Use Case
+        </a></li>
+        <li><a href="mcp.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-5 6s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H1zM11 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 1-.5-.5zm.5 2.5a.5.5 0 0 0 0 1h4a.5.5 0 0 0 0-1h-4zm2 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1h-2z"/></svg>
+          MCP Servers
+        </a></li>
+        <li><a href="plugins.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M6 0a.5.5 0 0 1 .5.5V3h3V.5a.5.5 0 0 1 1 0V3h1a.5.5 0 0 1 .5.5v3A3.5 3.5 0 0 1 8.5 10c-.002.434-.01.845-.04 1.22-.041.514-.126 1.003-.317 1.424a2.083 2.083 0 0 1-.97 1.028C6.725 13.9 6.169 14 5.5 14c-.998 0-1.61.33-1.960.67-.338.327-.54.77-.54 1.33a.5.5 0 0 1-1 0c0-.84.302-1.56.835-2.077.51-.496 1.247-.923 2.665-.923.498 0 .787-.07.988-.164.18-.084.305-.196.407-.42.14-.313.216-.766.253-1.253.028-.354.036-.742.038-1.163A2.5 2.5 0 0 1 4 6.5v-3a.5.5 0 0 1 .5-.5h1V.5A.5.5 0 0 1 6 0z"/></svg>
+          Plugins
+        </a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Context &amp; Commands</div>
+      <ul class="sidebar-nav">
+        <li><a href="context.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M0 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2H2a2 2 0 0 1-2-2V2z"/></svg>
+          Context &amp; Compact
+        </a></li>
+        <li><a href="slash-commands.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h12zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2z"/><path d="M6.854 4.646a.5.5 0 0 1 0 .708L4.207 8l2.647 2.646a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 0 1 .708 0zm2.292 0a.5.5 0 0 0 0 .708L11.793 8l-2.647 2.646a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708 0z"/></svg>
+          Slash Commands
+        </a></li>
+        <li><a href="subagents.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v12l-5-2.5L3 14V2z"/></svg>
+          Sub Agents &amp; Fleet
+        </a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Dev Containers</div>
+      <ul class="sidebar-nav">
+        <li><a href="devcontainers.html">Overview</a></li>
+        <li><a href="devcontainers-windows.html">Windows</a></li>
+        <li><a href="devcontainers-mac.html">macOS</a></li>
+        <li><a href="devcontainers-linux.html">Linux</a></li>
+        <li><a href="devcontainers-isolation.html">Workload Isolation</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Reference</div>
+      <ul class="sidebar-nav">
+        <li><a href="mapping.html">Claude → Copilot Map</a></li>
+        <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">VS Code Setup</div>
+      <ul class="sidebar-nav">
+        <li><a href="vscode-setup.html">Install &amp; Configure</a></li>
+        <li><a href="vscode-extensions.html">Recommended Extensions</a></li>
+      </ul>
+    </div>
+
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Tutorials</div>
+      <ul class="sidebar-nav">
+        <li><a href="tutorial-1/index.html">Tutorial 1: Hello World</a></li>
+        <li><a href="tutorial-2/index.html">Tutorial 2: Jupyter Finance</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">AI Impact</div>
+      <ul class="sidebar-nav">
+        <li><a href="ai-impact.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+          Impact of AI
+        </a></li>
+        <li><a href="ai-fatigue.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z"/><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0z"/></svg>
+          Avoiding AI Fatigue
+        </a></li>
+        <li><a href="jr-developers.html" class="active">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1H7zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path fill-rule="evenodd" d="M5.216 14A2.238 2.238 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.325 6.325 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1h4.216z"/><path d="M4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>
+          Impact on Jr Devs
+        </a></li>
+      </ul>
+    </div>
+
+  
+    <div class="sidebar-section">
+      <div class="sidebar-label">Tutorials</div>
+      <ul class="sidebar-nav">
+        <li><a href="tutorial-1/index.html">Tutorial 1: Hello World</a></li>
+        <li><a href="tutorial-2/index.html">Tutorial 2: Jupyter Finance</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">AI Impact</div>
+      <ul class="sidebar-nav">
+        <li><a href="ai-impact.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+          Impact of AI
+        </a></li>
+        <li><a href="ai-fatigue.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z"/><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0z"/></svg>
+          Avoiding AI Fatigue
+        </a></li>
+        <li><a href="jr-developers.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1H7zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path fill-rule="evenodd" d="M5.216 14A2.238 2.238 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.325 6.325 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1h4.216z"/><path d="M4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>
+          Impact on Jr Devs
+        </a></li>
+      </ul>
+    </div>
+
+  </aside>
+
+  <!-- ── Main Content ──────────────────────────────────────── -->
+  <main class="main" id="main-content">
+    <div class="content">
+
+
+      <!-- Key Findings -->
+      <h2 id="findings" style="margin-top: 2.5rem;">Key Findings</h2>
+
+      <div class="finding-grid">
+        <div class="finding-card animate-in">
+          <div class="finding-stat">−25–30%</div>
+          <div class="finding-label">Under-25 developer headcount</div>
+          <p class="finding-desc">Decline at companies using AI coding tools heavily, measured from 2022–2024 relative to 2020 baseline.</p>
+        </div>
+        <div class="finding-card animate-in animate-in-delay-1">
+          <div class="finding-stat">~0%</div>
+          <div class="finding-label">Senior developer (35+) headcount change</div>
+          <p class="finding-desc">Senior developers remained stable or slightly increased over the same period, indicating AI is a substitute — not complement — for entry-level work.</p>
+        </div>
+        <div class="finding-card animate-in animate-in-delay-2">
+          <div class="finding-stat">Q1 2022</div>
+          <div class="finding-label">Inflection point</div>
+          <p class="finding-desc">The decline in young developer headcount accelerates starting in early 2022, correlating precisely with the mainstream adoption of AI coding tools.</p>
+        </div>
+        <div class="finding-card animate-in">
+          <div class="finding-stat">Sub &gt; Sr</div>
+          <div class="finding-label">AI is substitutive, not complementary</div>
+          <p class="finding-desc">When AI handles entry-level tasks, junior roles are eliminated rather than transformed. Senior engineers, who direct and evaluate AI output, are unaffected or in higher demand.</p>
+        </div>
+      </div>
+
+      <!-- Chart -->
+      <h2 id="chart" style="margin-top: 2.5rem;">Developer Headcount Over Time by Age Group</h2>
+      <p>
+        The chart below illustrates the diverging trajectories of developer headcount by age group from Q1 2020 to Q3 2024,
+        normalized to an index of 1.0 at the start. The vertical dashed line marks the approximate point at which AI coding tools
+        (GitHub Copilot, ChatGPT, and similar) became widely adopted.
+      </p>
+
+      <div class="chart-container animate-in">
+        <div class="chart-title">Software Developer Headcount — Normalized Index by Age Group</div>
+        <canvas id="headcount-chart" aria-label="Line chart showing diverging developer headcount by age group, 2020-2024" role="img"></canvas>
+        <p class="chart-caption">
+          Source: Brynjolfsson, Li, Raymond (2025). "Canaries in the Coal Mine." Stanford Digital Economy Lab.<br>
+          Note: Chart is a representative illustration based on paper findings. Index normalized to 1.0 at Q1 2020.
+        </p>
+      </div>
+
+      <!-- Why This Happens -->
+      <h2 id="why" style="margin-top: 2.5rem;">Why This Happens</h2>
+      <p>
+        AI coding tools are highly effective at exactly the types of tasks that junior developers have historically been hired to do.
+        The traditional on-ramp into software engineering is closing.
+      </p>
+
+      <div class="why-grid">
+        <div class="why-card animate-in">
+          <div class="why-card-icon">📝</div>
+          <div class="why-card-title">Boilerplate & Scaffolding</div>
+          <p class="why-card-body">
+            Setting up new files, creating CRUD endpoints, writing standard tests — work that used to occupy
+            a significant portion of a junior dev's first year is now handled in seconds by AI.
+          </p>
+        </div>
+        <div class="why-card animate-in animate-in-delay-1">
+          <div class="why-card-icon">📚</div>
+          <div class="why-card-title">Documentation</div>
+          <p class="why-card-body">
+            Writing docstrings, READMEs, inline comments, and API docs. AI tools produce consistent,
+            high-quality documentation instantly — a task that previously employed and developed junior engineers.
+          </p>
+        </div>
+        <div class="why-card animate-in animate-in-delay-2">
+          <div class="why-card-icon">🔍</div>
+          <div class="why-card-title">Bug Investigation</div>
+          <p class="why-card-body">
+            Triaging simple bugs, reproducing issues, and writing minimal reproducers. AI debuggers and
+            explain-this-error tools handle much of this work, eliminating a key learning pathway.
+          </p>
+        </div>
+        <div class="why-card animate-in">
+          <div class="why-card-icon">🎓</div>
+          <div class="why-card-title">Learning by Doing — Removed</div>
+          <p class="why-card-body">
+            Junior developers traditionally learned by doing these repetitive tasks — building fluency, intuition,
+            and pattern recognition. When AI does the tasks, the learning pathway disappears with them.
+          </p>
+        </div>
+      </div>
+
+      <div class="callout callout-warn animate-in" style="margin-top: 1.5rem;">
+        <span class="callout-icon">⚠️</span>
+        <div class="callout-body">
+          <div class="callout-title">The Pipeline Risk</div>
+          <p class="callout-text">
+            If junior developers are not hired and developed today, there will be fewer experienced senior developers in 5–10 years.
+            The "canaries in the coal mine" metaphor points to a longer-term pipeline problem that teams must actively counter.
+          </p>
+        </div>
+      </div>
+
+      <!-- The Preceptorship Response -->
+      <h2 id="preceptorship" style="margin-top: 2.5rem;">The Preceptorship Response</h2>
+      <p>
+        In response to this dynamic, Microsoft engineers <strong>Scott Hanselman</strong> and <strong>Mark Russinovich</strong>
+        proposed a structured preceptorship model — adapted from medical residency training — as a deliberate countermeasure.
+        The program was published in the <em>ACM</em> and represents a concrete organizational response to the junior developer crisis.
+      </p>
+
+      <div class="preceptorship-steps">
+        <div class="preceptorship-step animate-in">
+          <div class="step-badge">Principle 1</div>
+          <div>
+            <div class="step-title">Deliberate Exposure to Real Systems</div>
+            <p class="step-body">
+              Junior engineers are intentionally assigned to observe and participate in real architectural decisions,
+              production incidents, and design reviews — even when their contribution is small.
+              The exposure itself is the education, not just the outcome.
+            </p>
+          </div>
+        </div>
+        <div class="preceptorship-step animate-in animate-in-delay-1">
+          <div class="step-badge">Principle 2</div>
+          <div>
+            <div class="step-title">Explicit Senior Mentorship Contracts</div>
+            <p class="step-body">
+              Preceptors (senior engineers) formally commit to a specific number of hours per week with their
+              mentee — not ad-hoc "ask me if you have questions," but structured, scheduled, accountable time.
+              Mentorship becomes a first-class work responsibility.
+            </p>
+          </div>
+        </div>
+        <div class="preceptorship-step animate-in animate-in-delay-2">
+          <div class="step-badge">Principle 3</div>
+          <div>
+            <div class="step-title">Keep Juniors Engaged Even When AI Could Handle It</div>
+            <p class="step-body">
+              Deliberately reserve some AI-substitutable work for junior developers as a learning mechanism —
+              not because AI can't do it faster, but because humans doing it builds the mental models that
+              enable future judgment. Speed is not the only value.
+            </p>
+          </div>
+        </div>
+        <div class="preceptorship-step animate-in">
+          <div class="step-badge">Principle 4</div>
+          <div>
+            <div class="step-title">Teach AI Tool Judgment, Not Just Usage</div>
+            <p class="step-body">
+              The goal isn't to train juniors to avoid AI — it's to develop the expertise to know <em>when</em> AI output
+              is trustworthy and <em>when</em> it needs skepticism. That judgment requires having done the work manually first.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-tip animate-in">
+        <span class="callout-icon">📖</span>
+        <div class="callout-body">
+          <div class="callout-title">Read the Full Preceptorship Proposal</div>
+          <p class="callout-text">
+            Hanselman &amp; Russinovich's program is documented in the ACM Digital Library:
+            <a href="https://dl.acm.org/doi/abs/10.1145/3779312" target="_blank" rel="noopener">dl.acm.org/doi/abs/10.1145/3779312 ↗</a>
+          </p>
+        </div>
+      </div>
+
+      <!-- What This Means for Teams -->
+      <h2 id="for-teams" style="margin-top: 2.5rem;">What This Means for Engineering Managers</h2>
+      <p>
+        The research has clear implications for how engineering teams should think about hiring, development, and AI adoption:
+      </p>
+
+      <ul class="manager-tips">
+        <li><strong>Don't eliminate junior roles because AI is available.</strong> The short-term productivity gain trades away your long-term talent pipeline.</li>
+        <li><strong>Design explicit learning pathways</strong> that account for AI handling the traditional "starter tasks." Junior engineers need new on-ramps — pair programming on architecture decisions, shadowing production debugging, etc.</li>
+        <li><strong>Measure growth, not just output.</strong> Juniors using AI to produce senior-level output aren't developing senior-level judgment. Track whether engineers are building real understanding, not just shipping code faster.</li>
+        <li><strong>Institute preceptorship contracts.</strong> Formalize mentorship so it doesn't get squeezed out by delivery pressure. Senior engineers need protected time for it.</li>
+        <li><strong>Be cautious about AI-only workflows for juniors.</strong> Let junior engineers write some code from scratch — even if AI could do it — to build muscle memory and intuition.</li>
+        <li><strong>Watch your team age distribution.</strong> If you're seeing your under-30 headcount decline while senior headcount stays flat, you may already be in the pattern the Stanford paper describes.</li>
+      </ul>
+
+      <!-- Cross-link -->
+      <div class="callout callout-tip" style="margin-top: 2rem;">
+        <span class="callout-icon">🔗</span>
+        <div class="callout-body">
+          <div class="callout-title">Related Pages in This Series</div>
+          <p class="callout-text">
+            See the broader context: <a href="ai-impact.html">Impact of AI on Software Development</a> — full research overview,
+            and <a href="ai-fatigue.html">Avoiding AI Fatigue</a> — sustainable practices for individual engineers.
+          </p>
+        </div>
+      </div>
+
+      <!-- Sources -->
+      <section class="sources-section" style="margin-top: 3rem;">
+        <h2>Sources</h2>
+        <ol>
+          <li>Brynjolfsson, Li, Raymond — Canaries in the Coal Mine (Stanford Digital Economy Lab, Nov 2025) — <a href="https://digitaleconomy.stanford.edu/app/uploads/2025/11/CanariesintheCoalMine_Nov25.pdf" target="_blank" rel="noopener">https://digitaleconomy.stanford.edu/app/uploads/2025/11/CanariesintheCoalMine_Nov25.pdf</a></li>
+          <li>Hanselman &amp; Russinovich — Preceptorship for the AI Era (ACM Digital Library) — <a href="https://dl.acm.org/doi/abs/10.1145/3779312" target="_blank" rel="noopener">https://dl.acm.org/doi/abs/10.1145/3779312</a></li>
+          <li>Chart.js — <a href="https://cdn.jsdelivr.net/npm/chart.js" target="_blank" rel="noopener">https://cdn.jsdelivr.net/npm/chart.js</a></li>
+        </ol>
+      </section>
+
+    </div><!-- /content -->
+
+    <footer class="footer">
+      <span>GitHub Copilot CLI Training Guide</span>
+      <span>Not affiliated with GitHub · <a href="https://docs.github.com/copilot" target="_blank">Official Docs</a></span>
+    </footer>
+    </div><!-- /content -->
+
+  </main>
+
+</div><!-- /layout -->
+
+<script>
+(function() {
+  /* Build the headcount chart after the DOM is ready */
+  function buildChart() {
+    const canvas = document.getElementById('headcount-chart');
+    if (!canvas) return;
+
+    /* Detect current theme for colours */
+    const isDark = document.documentElement.classList.contains('dark');
+    const gridColor  = isDark ? 'rgba(48,54,61,0.8)'  : 'rgba(200,200,200,0.6)';
+    const textColor  = isDark ? '#8b949e' : '#57606a';
+    const titleColor = isDark ? '#e6edf3' : '#24292f';
+    const bgColor    = isDark ? '#0d1117' : '#ffffff';
+
+    /* Quarter labels Q1 2020 → Q3 2024 */
+    const labels = [
+      'Q1 2020','Q2 2020','Q3 2020','Q4 2020',
+      'Q1 2021','Q2 2021','Q3 2021','Q4 2021',
+      'Q1 2022','Q2 2022','Q3 2022','Q4 2022',
+      'Q1 2023','Q2 2023','Q3 2023','Q4 2023',
+      'Q1 2024','Q2 2024','Q3 2024'
+    ];
+
+    /* 35+ developers — stable, slight rise */
+    const senior = [1.00,1.01,1.02,1.03,1.04,1.04,1.05,1.05,1.05,1.05,1.05,1.05,1.05,1.05,1.05,1.05,1.05,1.05,1.05];
+    /* 25–34 — moderate decline starting Q1 2022 */
+    const mid    = [1.00,1.01,1.01,1.02,1.02,1.02,1.02,1.02,1.01,0.99,0.97,0.95,0.93,0.91,0.89,0.87,0.86,0.85,0.85];
+    /* Under 25 — steep decline starting Q1 2022 */
+    const junior = [1.00,1.01,1.01,1.02,1.02,1.03,1.03,1.02,1.01,0.97,0.92,0.87,0.82,0.77,0.73,0.68,0.65,0.63,0.62];
+
+    /* Index of Q1 2022 = index 8 */
+    const aiLineIndex = 8;
+
+    const chart = new Chart(canvas, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [
+          {
+            label: '35+ years',
+            data: senior,
+            borderColor: '#3fb950',
+            backgroundColor: 'rgba(63,185,80,0.08)',
+            borderWidth: 2.5,
+            pointRadius: 3,
+            pointHoverRadius: 5,
+            tension: 0.3
+          },
+          {
+            label: '25–34 years',
+            data: mid,
+            borderColor: '#d29922',
+            backgroundColor: 'rgba(210,153,34,0.08)',
+            borderWidth: 2.5,
+            pointRadius: 3,
+            pointHoverRadius: 5,
+            tension: 0.3
+          },
+          {
+            label: 'Under 25 years',
+            data: junior,
+            borderColor: '#f85149',
+            backgroundColor: 'rgba(248,81,73,0.08)',
+            borderWidth: 2.5,
+            pointRadius: 3,
+            pointHoverRadius: 5,
+            tension: 0.3
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: {
+            display: true,
+            position: 'top',
+            labels: { color: textColor, font: { family: 'Inter', size: 12 }, padding: 16 }
+          },
+          tooltip: {
+            backgroundColor: isDark ? '#161b22' : '#fff',
+            titleColor: titleColor,
+            bodyColor: textColor,
+            borderColor: isDark ? '#30363d' : '#d0d7de',
+            borderWidth: 1,
+            callbacks: {
+              label: function(ctx) {
+                return ' ' + ctx.dataset.label + ': ' + ctx.parsed.y.toFixed(2);
+              }
+            }
+          },
+          annotation: undefined
+        },
+        scales: {
+          x: {
+            grid: { color: gridColor },
+            ticks: {
+              color: textColor,
+              font: { family: 'Inter', size: 11 },
+              maxRotation: 45,
+              minRotation: 30
+            }
+          },
+          y: {
+            min: 0.55,
+            max: 1.15,
+            grid: { color: gridColor },
+            ticks: {
+              color: textColor,
+              font: { family: 'Inter', size: 11 },
+              callback: function(val) { return val.toFixed(2); }
+            },
+            title: {
+              display: true,
+              text: 'Normalized Headcount Index (1.0 = Q1 2020)',
+              color: textColor,
+              font: { family: 'Inter', size: 11 }
+            }
+          }
+        }
+      },
+      plugins: [{
+        /* Draw vertical dashed annotation line for "AI Coding Tools Proliferate" */
+        id: 'aiAnnotation',
+        afterDraw(chart) {
+          const { ctx, chartArea, scales } = chart;
+          const xScale = scales.x;
+          const x = xScale.getPixelForValue(aiLineIndex);
+          ctx.save();
+          ctx.beginPath();
+          ctx.setLineDash([6, 4]);
+          ctx.strokeStyle = '#f85149';
+          ctx.lineWidth = 1.5;
+          ctx.moveTo(x, chartArea.top);
+          ctx.lineTo(x, chartArea.bottom);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#f85149';
+          ctx.font = '11px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('AI Coding Tools', x, chartArea.top - 18);
+          ctx.fillText('Proliferate', x, chartArea.top - 6);
+          ctx.restore();
+        }
+      }]
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', buildChart);
+  } else {
+    buildChart();
+  }
+})();
+</script>
+<script src="js/site.js"></script>
+
+</body>
+</html>

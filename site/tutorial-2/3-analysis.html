@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analyze &amp; Transform — Tutorial 2 — GitHub Copilot CLI Training</title>
+  <script>/* Inline theme init — runs before first paint to prevent flash */
+  (function(){var t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.classList.add(t);})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<!-- Skip link -->
+<a href="#main-content" class="skip-link">Skip to content</a>
+<!-- Reading progress -->
+<div class="reading-progress" id="reading-progress"></div>
+
+<!-- ── Top Nav ──────────────────────────────────────────── -->
+<header class="nav">
+  <button class="nav-menu-btn" id="menu-btn" aria-label="Toggle menu">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  <a href="../index.html" class="nav-logo">
+    <img src="../images/Rogers_logo-OG.png" alt="Rogers" />
+    <span class="nav-logo-divider" aria-hidden="true"></span>
+    <span class="nav-logo-title">Copilot CLI Guide</span>
+  </a>
+  <div class="nav-spacer"></div>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../getting-started.html">Get Started</a></li>
+    <li><a href="../mapping.html">Claude → Copilot</a></li>
+    <li><a href="../cheatsheet.html">Cheatsheet</a></li>
+    <li><a href="https://docs.github.com/copilot" target="_blank" rel="noopener">Docs ↗</a></li>
+  </ul>
+  <button id="theme-btn" onclick="toggleTheme()" aria-label="Switch to light mode" title="Toggle light/dark mode">
+    <span class="theme-toggle-track" aria-hidden="true">
+      <span class="theme-toggle-thumb"></span>
+    </span>
+  </button>
+</header>
+
+<!-- Sidebar scrim for mobile -->
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+
+<div class="layout">
+
+  <!-- ── Sidebar ──────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <nav>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Home</div>
+        <ul class="sidebar-nav">
+          <li><a href="../index.html">← Main Site</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Tutorial 2</div>
+        <ul class="sidebar-nav">
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="1-setup.html">1. Setup &amp; Install</a></li>
+          <li><a href="2-load-data.html">2. Load Financial Data</a></li>
+          <li><a href="3-analysis.html" class="active">3. Analyze &amp; Transform</a></li>
+          <li><a href="4-visualization.html">4. Visualize &amp; Chart</a></li>
+        </ul>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- ── Main Content ──────────────────────────────────────── -->
+  <main class="main" id="main-content">
+    <div class="content">
+
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <a href="index.html">Tutorial 2</a>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-current">Analyze &amp; Transform</span>
+      </nav>
+
+      <!-- Page Header -->
+      <header class="page-header animate-in">
+        <div class="page-eyebrow">Tutorial 2 · Step 3 of 4</div>
+        <h1 class="page-title">Analyze &amp; Transform</h1>
+        <p class="page-subtitle">
+          Summarize, aggregate, and surface financial insights from your data using pandas and Copilot
+        </p>
+        <div class="badge-row">
+          <span class="badge badge-purple">Step 3 of 4</span>
+          <span class="badge badge-cyan">pandas</span>
+          <span class="badge badge-green">groupby</span>
+        </div>
+      </header>
+
+      <!-- Summary Statistics -->
+      <h2 id="summary-statistics">Summary Statistics</h2>
+      <div class="code-block animate-in">
+        <div class="code-block-header">
+          <span class="lang-badge">python</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code># Overall financial summary
+summary = df[['Revenue', 'Expenses', 'Profit']].agg(['sum', 'mean', 'min', 'max'])
+print(summary.round(2))</code></pre>
+      </div>
+
+      <div class="callout callout-tip animate-in">
+        <span class="callout-icon">💡</span>
+        <div class="callout-body">
+          <div class="callout-title">Copilot Prompt</div>
+          <p class="callout-text">
+            Copilot prompt → <code># calculate total and average revenue, expenses, and profit</code>
+          </p>
+        </div>
+      </div>
+
+      <!-- Group by Category -->
+      <h2 id="group-by-category">Group by Category</h2>
+      <div class="code-block animate-in">
+        <div class="code-block-header">
+          <span class="lang-badge">python</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code># Revenue, Expenses, Profit by Category
+by_category = df.groupby('Category')[['Revenue', 'Expenses', 'Profit']].sum().reset_index()
+by_category = by_category.sort_values('Revenue', ascending=False)
+print(by_category.round(2))</code></pre>
+      </div>
+
+      <!-- Group by Month -->
+      <h2 id="group-by-month">Group by Month</h2>
+      <div class="code-block animate-in">
+        <div class="code-block-header">
+          <span class="lang-badge">python</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code># Add YearMonth column for time-series grouping
+df['YearMonth'] = df['Date'].dt.to_period('M')
+
+monthly = df.groupby('YearMonth')[['Revenue', 'Expenses', 'Profit']].sum().reset_index()
+monthly['YearMonth'] = monthly['YearMonth'].astype(str)
+print(monthly.tail(6))</code></pre>
+      </div>
+
+      <!-- Group by Region -->
+      <h2 id="group-by-region">Group by Region</h2>
+      <div class="code-block animate-in">
+        <div class="code-block-header">
+          <span class="lang-badge">python</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code># Revenue by Region
+by_region = df.groupby('Region')[['Revenue', 'Profit']].sum().reset_index()
+by_region['Margin %'] = (by_region['Profit'] / by_region['Revenue'] * 100).round(1)
+print(by_region)</code></pre>
+      </div>
+
+      <!-- Rolling Averages -->
+      <h2 id="rolling-averages">Rolling Averages (Trends)</h2>
+      <div class="code-block animate-in">
+        <div class="code-block-header">
+          <span class="lang-badge">python</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code># 3-month rolling average of total monthly revenue
+monthly_total = df.groupby('YearMonth')['Revenue'].sum().reset_index()
+monthly_total['Rolling_3M'] = monthly_total['Revenue'].rolling(window=3).mean()
+print(monthly_total.tail(8))</code></pre>
+      </div>
+
+      <div class="callout callout-tip animate-in">
+        <span class="callout-icon">💡</span>
+        <div class="callout-body">
+          <div class="callout-title">Copilot Prompt</div>
+          <p class="callout-text">
+            Copilot prompt → <code># calculate a 3-month rolling average of monthly revenue and highlight months above average</code>
+          </p>
+        </div>
+      </div>
+
+      <!-- Profit Margin Analysis -->
+      <h2 id="profit-margin">Profit Margin Analysis</h2>
+      <div class="code-block animate-in">
+        <div class="code-block-header">
+          <span class="lang-badge">python</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code># Profit margin by category and month
+df['Margin'] = df['Profit'] / df['Revenue']
+
+margin_by_cat = df.groupby('Category')['Margin'].mean().reset_index()
+margin_by_cat['Margin %'] = (margin_by_cat['Margin'] * 100).round(1)
+print(margin_by_cat.sort_values('Margin %', ascending=False))</code></pre>
+      </div>
+
+      <!-- Top Performing Rows -->
+      <h2 id="top-performing">Top Performing Rows</h2>
+      <div class="code-block animate-in">
+        <div class="code-block-header">
+          <span class="lang-badge">python</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code># Top 10 highest-revenue months by category
+top10 = df.nlargest(10, 'Revenue')[['Date', 'Category', 'Region', 'Revenue', 'Profit']]
+print(top10.to_string(index=False))</code></pre>
+      </div>
+
+      <!-- Page Nav -->
+      <nav class="page-nav animate-in" aria-label="Page navigation">
+        <a href="2-load-data.html" class="page-nav-link">← 2. Load Financial Data</a>
+        <a href="4-visualization.html" class="page-nav-link page-nav-link--next">4. Visualize &amp; Chart →</a>
+      </nav>
+
+    </div><!-- /content -->
+
+    <footer class="footer">
+      <span>GitHub Copilot CLI Training Guide</span>
+      <span>Not affiliated with GitHub · <a href="https://docs.github.com/copilot" target="_blank">Official Docs</a></span>
+    </footer>
+  </main>
+
+</div><!-- /layout -->
+
+<!-- Mermaid.js -->
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  window.mermaid = mermaid;
+  window.dispatchEvent(new Event('mermaid-ready'));
+</script>
+<script src="../js/site.js"></script>
+
+</body>
+</html>

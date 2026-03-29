@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tutorial 2 — Jupyter Finance · GitHub Copilot CLI Training</title>
+  <script>/* Inline theme init — runs before first paint to prevent flash */
+  (function(){var t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.classList.add(t);})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<!-- Skip link -->
+<a href="#main-content" class="skip-link">Skip to content</a>
+<!-- Reading progress -->
+<div class="reading-progress" id="reading-progress"></div>
+
+<!-- ── Top Nav ──────────────────────────────────────────── -->
+<header class="nav">
+  <button class="nav-menu-btn" id="menu-btn" aria-label="Toggle menu">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  <a href="../index.html" class="nav-logo">
+    <img src="../images/Rogers_logo-OG.png" alt="Rogers" />
+    <span class="nav-logo-divider" aria-hidden="true"></span>
+    <span class="nav-logo-title">Copilot CLI Guide</span>
+  </a>
+  <div class="nav-spacer"></div>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../getting-started.html">Get Started</a></li>
+    <li><a href="../mapping.html">Claude → Copilot</a></li>
+    <li><a href="../cheatsheet.html">Cheatsheet</a></li>
+    <li><a href="https://docs.github.com/copilot" target="_blank" rel="noopener">Docs ↗</a></li>
+  </ul>
+  <button id="theme-btn" onclick="toggleTheme()" aria-label="Switch to light mode" title="Toggle light/dark mode">
+    <span class="theme-toggle-track" aria-hidden="true">
+      <span class="theme-toggle-thumb"></span>
+    </span>
+  </button>
+</header>
+
+<!-- Sidebar scrim for mobile -->
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+
+<div class="layout">
+
+  <!-- ── Sidebar ──────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <nav>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Home</div>
+        <ul class="sidebar-nav">
+          <li><a href="../index.html">← Main Site</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Tutorial 2</div>
+        <ul class="sidebar-nav">
+          <li><a href="index.html" class="active">Overview</a></li>
+          <li><a href="1-setup.html">1. Setup &amp; Install</a></li>
+          <li><a href="2-load-data.html">2. Load Financial Data</a></li>
+          <li><a href="3-analysis.html">3. Analyze &amp; Transform</a></li>
+          <li><a href="4-visualization.html">4. Visualize &amp; Chart</a></li>
+        </ul>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- ── Main Content ──────────────────────────────────────── -->
+  <main class="main" id="main-content">
+    <div class="content">
+
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <span>Tutorial 2</span>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-current">Overview</span>
+      </nav>
+
+      <!-- Page Header -->
+      <header class="page-header animate-in">
+        <div class="page-eyebrow">Tutorial 2</div>
+        <h1 class="page-title">Financial Analysis with Jupyter Notebooks, VSCode &amp; Copilot</h1>
+        <p class="page-subtitle">
+          Load Excel/CSV spreadsheets, run financial analysis with pandas, and build interactive charts — all inside VSCode with Copilot as your co-pilot
+        </p>
+        <div class="badge-row">
+          <span class="badge badge-purple">Tutorial 2</span>
+          <span class="badge badge-cyan">Jupyter</span>
+          <span class="badge badge-green">pandas</span>
+          <span class="badge badge-orange">matplotlib</span>
+        </div>
+      </header>
+
+      <!-- What You'll Build -->
+      <div class="callout callout-tip animate-in animate-in-delay-1">
+        <span class="callout-icon">💡</span>
+        <div class="callout-body">
+          <div class="callout-title">What You&apos;ll Build</div>
+          <p class="callout-text">
+            Learn to set up Jupyter in VSCode, load real financial data from Excel or CSV files, perform analysis
+            (summaries, aggregations, trends), and create polished charts — guided by Copilot at every step.
+          </p>
+        </div>
+      </div>
+
+      <!-- What You'll Learn -->
+      <h2 id="what-youll-learn">What You&apos;ll Learn</h2>
+      <ul class="animate-in animate-in-delay-1">
+        <li>Install Python, Jupyter extension, and data libraries in VSCode</li>
+        <li>Open and run <code>.ipynb</code> notebooks with Copilot inline suggestions</li>
+        <li>Load financial spreadsheets (Excel/CSV) using pandas</li>
+        <li>Clean and transform data (missing values, date parsing, aggregation)</li>
+        <li>Build line, bar, and pie charts using matplotlib and plotly</li>
+        <li>Use Copilot prompts to generate analysis and visualization code instantly</li>
+      </ul>
+
+      <!-- Prerequisites -->
+      <div class="callout callout-info animate-in animate-in-delay-2">
+        <span class="callout-icon">ℹ️</span>
+        <div class="callout-body">
+          <div class="callout-title">Prerequisites</div>
+          <p class="callout-text">
+            VSCode installed, Python 3.9+, GitHub Copilot extension, basic Python familiarity
+          </p>
+        </div>
+      </div>
+
+      <!-- Workflow Diagram -->
+      <h2 id="workflow">Workflow Overview</h2>
+      <div class="diagram-wrap animate-in animate-in-delay-2">
+        <div class="diagram-title">End-to-End Financial Analysis Pipeline</div>
+        <div class="diagram-box">
+          <div class="mermaid">
+flowchart LR
+    A["📊 Excel / CSV\nFinancial Data"] --> B["pandas\nDataFrame"]
+    B --> C["Clean &amp; Transform\nFilter · Aggregate"]
+    C --> D["matplotlib\nplotly charts"]
+    D --> E["📈 Interactive\nVisualizations"]
+    F["🤖 Copilot"] -.->|generates code| B
+    F -.->|generates code| C
+    F -.->|generates code| D
+          </div>
+        </div>
+        <p class="diagram-caption">Copilot accelerates every stage — from loading data to writing chart code — so you can focus on the analysis, not the syntax.</p>
+      </div>
+
+      <!-- Tutorial Steps -->
+      <h2 id="tutorial-steps">Tutorial Steps</h2>
+      <div class="compare-table-wrap animate-in">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Step</th>
+              <th>Topic</th>
+              <th>What You Do</th>
+              <th>Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1</strong></td>
+              <td>Setup &amp; Install</td>
+              <td>Install Jupyter extension, Python packages</td>
+              <td><a href="1-setup.html">1-setup.html →</a></td>
+            </tr>
+            <tr>
+              <td><strong>2</strong></td>
+              <td>Load Financial Data</td>
+              <td>Import Excel/CSV into a DataFrame</td>
+              <td><a href="2-load-data.html">2-load-data.html →</a></td>
+            </tr>
+            <tr>
+              <td><strong>3</strong></td>
+              <td>Analyze &amp; Transform</td>
+              <td>Summaries, groupby, rolling averages</td>
+              <td><a href="3-analysis.html">3-analysis.html →</a></td>
+            </tr>
+            <tr>
+              <td><strong>4</strong></td>
+              <td>Visualize &amp; Chart</td>
+              <td>Line charts, bar charts, pie charts</td>
+              <td><a href="4-visualization.html">4-visualization.html →</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Page Nav -->
+      <nav class="page-nav animate-in" aria-label="Page navigation">
+        <a href="1-setup.html" class="page-nav-link page-nav-link--next">
+          <span class="page-nav-label">Next →</span>
+          <span class="page-nav-title">1. Setup &amp; Install</span>
+        </a>
+      </nav>
+
+    </div><!-- /content -->
+
+    <footer class="footer">
+      <span>GitHub Copilot CLI Training Guide</span>
+      <span>Not affiliated with GitHub · <a href="https://docs.github.com/copilot" target="_blank">Official Docs</a></span>
+    </footer>
+  </main>
+
+</div><!-- /layout -->
+
+<!-- Mermaid.js -->
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  window.mermaid = mermaid;
+  window.dispatchEvent(new Event('mermaid-ready'));
+</script>
+<script src="../js/site.js"></script>
+
+</body>
+</html>

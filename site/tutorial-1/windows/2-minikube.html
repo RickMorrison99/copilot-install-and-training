@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minikube Setup — Windows · Tutorial 1 · GitHub Copilot CLI Training</title>
+  <script>/* Inline theme init — runs before first paint to prevent flash */
+  (function(){var t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.classList.add(t);})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/style.css" />
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to content</a>
+<div class="reading-progress" id="reading-progress"></div>
+
+<header class="nav">
+  <button class="nav-menu-btn" id="menu-btn" aria-label="Toggle menu">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  <a href="../../index.html" class="nav-logo">
+    <img src="../../images/Rogers_logo-OG.png" alt="Rogers" />
+    <span class="nav-logo-divider" aria-hidden="true"></span>
+    <span class="nav-logo-title">Copilot CLI Guide</span>
+  </a>
+  <div class="nav-spacer"></div>
+  <ul class="nav-links">
+    <li><a href="../../index.html">Home</a></li>
+    <li><a href="../../getting-started.html">Get Started</a></li>
+    <li><a href="../../mapping.html">Claude → Copilot</a></li>
+    <li><a href="../../cheatsheet.html">Cheatsheet</a></li>
+    <li><a href="https://docs.github.com/copilot" target="_blank" rel="noopener">Docs ↗</a></li>
+  </ul>
+  <button id="theme-btn" onclick="toggleTheme()" aria-label="Switch to light mode" title="Toggle light/dark mode">
+    <span class="theme-toggle-track" aria-hidden="true">
+      <span class="theme-toggle-thumb"></span>
+    </span>
+  </button>
+</header>
+
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+
+<div class="layout">
+
+  <aside class="sidebar" id="sidebar">
+    <nav>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Home</div>
+        <ul class="sidebar-nav">
+          <li><a href="../../index.html">← Main Site</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Tutorial 1</div>
+        <ul class="sidebar-nav">
+          <li><a href="../index.html">Overview</a></li>
+          <li><a href="../architecture.html">Architecture</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">🪟 Windows Guide</div>
+        <ul class="sidebar-nav">
+          <li><a href="../windows/index.html">Hub</a></li>
+          <li><a href="../windows/1-prerequisites.html">1. Prerequisites</a></li>
+          <li><a href="../windows/2-minikube.html" class="active">2. Minikube Setup</a></li>
+          <li><a href="../windows/3-database.html">3. Database Layer</a></li>
+          <li><a href="../windows/4-logic.html">4. Logic Layer</a></li>
+          <li><a href="../windows/5-ui.html">5. UI Layer</a></li>
+          <li><a href="../windows/6-observability.html">6. Observability</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">🍎 macOS Guide</div>
+        <ul class="sidebar-nav">
+          <li><a href="../mac/index.html">Hub</a></li>
+          <li><a href="../mac/1-prerequisites.html">1. Prerequisites</a></li>
+          <li><a href="../mac/2-minikube.html">2. Minikube Setup</a></li>
+          <li><a href="../mac/3-database.html">3. Database Layer</a></li>
+          <li><a href="../mac/4-logic.html">4. Logic Layer</a></li>
+          <li><a href="../mac/5-ui.html">5. UI Layer</a></li>
+          <li><a href="../mac/6-observability.html">6. Observability</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">🐧 Linux Guide</div>
+        <ul class="sidebar-nav">
+          <li><a href="../linux/index.html">Hub</a></li>
+          <li><a href="../linux/1-prerequisites.html">1. Prerequisites</a></li>
+          <li><a href="../linux/2-minikube.html">2. Minikube Setup</a></li>
+          <li><a href="../linux/3-database.html">3. Database Layer</a></li>
+          <li><a href="../linux/4-logic.html">4. Logic Layer</a></li>
+          <li><a href="../linux/5-ui.html">5. UI Layer</a></li>
+          <li><a href="../linux/6-observability.html">6. Observability</a></li>
+        </ul>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="main" id="main-content">
+    <div class="content">
+
+      <nav class="breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <a href="../index.html">Tutorial 1</a>
+        <span class="breadcrumb-sep">›</span>
+        <span>Windows</span>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-current">Minikube Setup</span>
+      </nav>
+
+      <header class="page-header animate-in">
+        <div class="page-eyebrow">Tutorial 1 · Windows · Step 2</div>
+        <h1 class="page-title">Minikube Setup</h1>
+        <p class="page-subtitle">
+          Start a local Kubernetes cluster and connect VS Code
+        </p>
+        <div class="badge-row">
+          <span class="badge badge-purple">Step 2 of 6</span>
+          <span class="badge badge-cyan">Kubernetes</span>
+          <span class="badge badge-green">~10 min</span>
+        </div>
+      </header>
+
+      <!-- Start the Cluster -->
+      <h2 id="start-cluster">Start the Cluster</h2>
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">powershell</span><button class="copy-btn">Copy</button></div>
+        <pre><code># Start minikube with Hyper-V driver (recommended on Windows Pro/Enterprise)
+minikube start --driver=hyperv --cpus=4 --memory=8192 --disk-size=20g
+
+# OR: Docker Desktop driver (Windows Home or if Hyper-V is unavailable)
+minikube start --driver=docker --cpus=4 --memory=8192 --disk-size=20g</code></pre>
+      </div>
+
+      <!-- Enable Add-ons -->
+      <h2 id="addons">Enable Add-ons</h2>
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">powershell</span><button class="copy-btn">Copy</button></div>
+        <pre><code>minikube addons enable ingress
+minikube addons enable metrics-server
+minikube addons enable dashboard
+
+# Verify add-ons are running
+minikube addons list | Select-String "enabled"</code></pre>
+      </div>
+
+      <!-- Create the Namespace -->
+      <h2 id="namespace">Create the Namespace</h2>
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">powershell</span><button class="copy-btn">Copy</button></div>
+        <pre><code>kubectl create namespace tutorial-1
+kubectl config set-context --current --namespace=tutorial-1
+# Verify
+kubectl get ns tutorial-1</code></pre>
+      </div>
+
+      <!-- VS Code Kubernetes Extension -->
+      <h2 id="vscode-k8s">VS Code Kubernetes Extension Setup</h2>
+      <ol class="steps">
+        <li>
+          <strong>Open VS Code</strong> → Extensions → install <code>ms-kubernetes-tools.vscode-kubernetes-tools</code>
+        </li>
+        <li>
+          <strong>Open the Kubernetes panel</strong> (left sidebar icon — looks like a helm wheel)
+        </li>
+        <li>
+          The minikube cluster appears automatically as <code>minikube</code>
+        </li>
+        <li>
+          <strong>Right-click</strong> → "Set as Current Cluster"
+        </li>
+        <li>
+          You can now browse pods, services, deployments, and logs directly from VS Code
+        </li>
+      </ol>
+
+      <!-- What Got Created -->
+      <h2 id="what-got-created">What Got Created</h2>
+      <div class="diagram-wrap animate-in animate-in-delay-1">
+        <div class="diagram-title">Cluster Structure</div>
+        <div class="diagram-box">
+          <div class="mermaid">
+flowchart LR
+    subgraph minikube ["minikube cluster"]
+        CP[Control Plane\nkube-apiserver\nkube-scheduler]
+        N[Worker Node\nkubelet + containerd]
+        subgraph system ["kube-system namespace"]
+            ING[nginx-ingress\ncontroller]
+            MS[metrics-server]
+            DASH[kubernetes-dashboard]
+        end
+        subgraph t1 ["tutorial-1 namespace"]
+            EMPTY[empty — ready for\nyour workloads]
+        end
+    end
+    K[kubectl\nVS Code] --> CP
+          </div>
+        </div>
+        <p class="diagram-caption">minikube creates a single-node cluster with control plane and worker in one VM. The kube-system namespace holds infrastructure components.</p>
+      </div>
+
+      <!-- Verify -->
+      <h2 id="verify">Verify the Cluster</h2>
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">powershell</span><button class="copy-btn">Copy</button></div>
+        <pre><code>kubectl get nodes
+# NAME       STATUS   ROLES           AGE   VERSION
+# minikube   Ready    control-plane   1m    v1.29.x
+
+kubectl get pods -A  # shows system pods running</code></pre>
+      </div>
+
+      <div class="callout callout-tip">
+        <span class="callout-icon">🖥️</span>
+        <div class="callout-body">
+          <div class="callout-title">Kubernetes Dashboard</div>
+          <p class="callout-text">
+            Run <code>minikube dashboard</code> anytime to open the Kubernetes Dashboard in your browser —
+            it shows all pods, services, deployments, and resource usage in a web UI.
+          </p>
+        </div>
+      </div>
+
+      <!-- Page Nav -->
+      <nav class="page-nav">
+        <a href="1-prerequisites.html" class="page-nav-link">
+          <span class="page-nav-label">← Previous</span>
+          <span class="page-nav-title">Prerequisites</span>
+        </a>
+        <a href="3-database.html" class="page-nav-link page-nav-link--next">
+          <span class="page-nav-label">Next →</span>
+          <span class="page-nav-title">Database Layer</span>
+        </a>
+      </nav>
+
+    </div><!-- /content -->
+
+    <footer class="footer">
+      <span>GitHub Copilot CLI Training Guide</span>
+      <span>Not affiliated with GitHub · <a href="https://docs.github.com/copilot" target="_blank">Official Docs</a></span>
+    </footer>
+  </main>
+
+</div><!-- /layout -->
+
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  window.mermaid = mermaid;
+  window.dispatchEvent(new Event('mermaid-ready'));
+</script>
+<script src="../../js/site.js"></script>
+
+</body>
+</html>

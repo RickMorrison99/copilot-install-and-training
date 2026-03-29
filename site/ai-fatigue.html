@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avoiding AI Fatigue — GitHub Copilot CLI Training</title>
+  <script>/* Inline theme init — runs before first paint to prevent flash */
+  (function(){var t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.classList.add(t);})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .problem-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      border-left: 4px solid var(--accent);
+    }
+    .problem-card-icon {
+      font-size: 1.75rem;
+      margin-bottom: 0.5rem;
+    }
+    .problem-card-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+    .problem-card-body {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin: 0;
+    }
+    .tip-list {
+      list-style: none;
+      padding: 0;
+      margin: 1.5rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .tip-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+    }
+    .tip-number {
+      flex-shrink: 0;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.875rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tip-content-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+    .tip-content-body {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin: 0;
+    }
+    blockquote {
+      border-left: 4px solid var(--accent);
+      margin: 1.5rem 0;
+      padding: 1rem 1.5rem;
+      background: var(--surface-1);
+      border-radius: 0 8px 8px 0;
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--text-primary);
+      line-height: 1.7;
+    }
+    blockquote cite {
+      display: block;
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      font-style: normal;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .author-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+    }
+    .author-avatar {
+      font-size: 3rem;
+      flex-shrink: 0;
+      width: 3.5rem;
+      text-align: center;
+    }
+    .author-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+    .author-role {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+    }
+    .author-bio {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin: 0 0 0.75rem 0;
+    }
+    .author-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .sources-section ol {
+      padding-left: 1.25rem;
+    }
+    .sources-section li {
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    .sources-section a {
+      color: var(--accent);
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Skip link -->
+<a href="#main-content" class="skip-link">Skip to content</a>
+<!-- Reading progress -->
+<div class="reading-progress" id="reading-progress"></div>
+
+<!-- ── Top Nav ──────────────────────────────────────────── -->
+<header class="nav">
+  <button class="nav-menu-btn" id="menu-btn" aria-label="Toggle menu">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  <a href="index.html" class="nav-logo">
+    <img src="images/Rogers_logo-OG.png" alt="Rogers" />
+    <span class="nav-logo-divider" aria-hidden="true"></span>
+    <span class="nav-logo-title">Copilot CLI Guide</span>
+  </a>
+  <div class="nav-spacer"></div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="getting-started.html">Get Started</a></li>
+    <li><a href="mapping.html">Claude → Copilot</a></li>
+    <li><a href="cheatsheet.html">Cheatsheet</a></li>
+    <li><a href="https://docs.github.com/copilot" target="_blank" rel="noopener">Docs ↗</a></li>
+  </ul>
+  <button id="theme-btn" onclick="toggleTheme()" aria-label="Switch to light mode" title="Toggle light/dark mode">
+    <span class="theme-toggle-track" aria-hidden="true">
+      <span class="theme-toggle-thumb"></span>
+    </span>
+  </button>
+</header>
+
+<!-- Sidebar scrim for mobile -->
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+
+<div class="layout">
+
+
+
+  <!-- ── Sidebar ──────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Home</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4.5a.5.5 0 0 0 .5-.5v-4h2v4a.5.5 0 0 0 .5.5H14a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.354 1.146z"/></svg>
+          Home
+        </a></li>
+      </ul>
+    </div>
+
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Getting Started</div>
+      <ul class="sidebar-nav">
+        <li><a href="getting-started.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zM4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 1 0-.708.708L10.293 7.5H4.5z"/></svg>
+          Installation
+        </a></li>
+        <li><a href="instructions.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M14.5 3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h13zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2h-13z"/><path d="M3 5.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5zM3 8a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9A.5.5 0 0 1 3 8zm0 2.5a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5z"/></svg>
+          Instructions Files
+        </a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Core Features</div>
+      <ul class="sidebar-nav">
+        <li><a href="permissions.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2zm3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/></svg>
+          Permissions
+        </a></li>
+        <li><a href="plan-mode.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M1.5 0A1.5 1.5 0 0 0 0 1.5V13a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V1.5A1.5 1.5 0 0 0 14.5 0h-13zm1 2h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1 0-1zm0 3h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1 0-1zm0 3h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1 0-1z"/></svg>
+          Plan Mode
+        </a></li>
+        <li><a href="rewind.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 3a5 5 0 1 1-4.546 2.914.5.5 0 0 0-.908-.417A6 6 0 1 0 8 2v1z"/><path d="M8 4.466V.534a.25.25 0 0 0-.41-.192L5.23 2.308a.25.25 0 0 0 0 .384l2.36 1.966A.25.25 0 0 0 8 4.466z"/></svg>
+          Rewind &amp; Undo
+        </a></li>
+        <li><a href="skills.html" class="active">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M9.405 1.05c-.413-1.4-2.397-1.4-2.81 0l-.1.34a1.464 1.464 0 0 1-2.105.872l-.31-.17c-1.283-.698-2.686.705-1.987 1.987l.169.311c.446.82.023 1.841-.872 2.105l-.34.1c-1.4.413-1.4 2.397 0 2.81l.34.1a1.464 1.464 0 0 1 .872 2.105l-.17.31c-.698 1.283.705 2.686 1.987 1.987l.311-.169a1.464 1.464 0 0 1 2.105.872l.1.34c.413 1.4 2.397 1.4 2.81 0l.1-.34a1.464 1.464 0 0 1 2.105-.872l.31.17c1.283.698 2.686-.705 1.987-1.987l-.169-.311a1.464 1.464 0 0 1 .872-2.105l.34-.1c1.4-.413 1.4-2.397 0-2.81l-.34-.1a1.464 1.464 0 0 1-.872-2.105l.17-.31c.698-1.283-.705-2.686-1.987-1.987l-.311.169a1.464 1.464 0 0 1-2.105-.872l-.1-.34zM8 10.93a2.929 2.929 0 1 1 0-5.86 2.929 2.929 0 0 1 0 5.858z"/></svg>
+          Skills
+        </a></li>
+        <li><a href="skills-by-use-case.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v13.5a.5.5 0 0 1-.777.416L8 13.101l-5.223 2.815A.5.5 0 0 1 2 15.5V2zm2-1a1 1 0 0 0-1 1v12.566l4.723-2.482a.5.5 0 0 1 .554 0L13 14.566V2a1 1 0 0 0-1-1H4z"/></svg>
+          Skills by Use Case
+        </a></li>
+        <li><a href="mcp.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-5 6s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H1zM11 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 1-.5-.5zm.5 2.5a.5.5 0 0 0 0 1h4a.5.5 0 0 0 0-1h-4zm2 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1h-2z"/></svg>
+          MCP Servers
+        </a></li>
+        <li><a href="plugins.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M6 0a.5.5 0 0 1 .5.5V3h3V.5a.5.5 0 0 1 1 0V3h1a.5.5 0 0 1 .5.5v3A3.5 3.5 0 0 1 8.5 10c-.002.434-.01.845-.04 1.22-.041.514-.126 1.003-.317 1.424a2.083 2.083 0 0 1-.97 1.028C6.725 13.9 6.169 14 5.5 14c-.998 0-1.61.33-1.960.67-.338.327-.54.77-.54 1.33a.5.5 0 0 1-1 0c0-.84.302-1.56.835-2.077.51-.496 1.247-.923 2.665-.923.498 0 .787-.07.988-.164.18-.084.305-.196.407-.42.14-.313.216-.766.253-1.253.028-.354.036-.742.038-1.163A2.5 2.5 0 0 1 4 6.5v-3a.5.5 0 0 1 .5-.5h1V.5A.5.5 0 0 1 6 0z"/></svg>
+          Plugins
+        </a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Context &amp; Commands</div>
+      <ul class="sidebar-nav">
+        <li><a href="context.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M0 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2H2a2 2 0 0 1-2-2V2z"/></svg>
+          Context &amp; Compact
+        </a></li>
+        <li><a href="slash-commands.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h12zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2z"/><path d="M6.854 4.646a.5.5 0 0 1 0 .708L4.207 8l2.647 2.646a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 0 1 .708 0zm2.292 0a.5.5 0 0 0 0 .708L11.793 8l-2.647 2.646a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708 0z"/></svg>
+          Slash Commands
+        </a></li>
+        <li><a href="subagents.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v12l-5-2.5L3 14V2z"/></svg>
+          Sub Agents &amp; Fleet
+        </a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Dev Containers</div>
+      <ul class="sidebar-nav">
+        <li><a href="devcontainers.html">Overview</a></li>
+        <li><a href="devcontainers-windows.html">Windows</a></li>
+        <li><a href="devcontainers-mac.html">macOS</a></li>
+        <li><a href="devcontainers-linux.html">Linux</a></li>
+        <li><a href="devcontainers-isolation.html">Workload Isolation</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Reference</div>
+      <ul class="sidebar-nav">
+        <li><a href="mapping.html">Claude → Copilot Map</a></li>
+        <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">VS Code Setup</div>
+      <ul class="sidebar-nav">
+        <li><a href="vscode-setup.html">Install &amp; Configure</a></li>
+        <li><a href="vscode-extensions.html">Recommended Extensions</a></li>
+      </ul>
+    </div>
+
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Tutorials</div>
+      <ul class="sidebar-nav">
+        <li><a href="tutorial-1/index.html">Tutorial 1: Hello World</a></li>
+        <li><a href="tutorial-2/index.html">Tutorial 2: Jupyter Finance</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">AI Impact</div>
+      <ul class="sidebar-nav">
+        <li><a href="ai-impact.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+          Impact of AI
+        </a></li>
+        <li><a href="ai-fatigue.html" class="active">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z"/><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0z"/></svg>
+          Avoiding AI Fatigue
+        </a></li>
+        <li><a href="jr-developers.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1H7zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path fill-rule="evenodd" d="M5.216 14A2.238 2.238 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.325 6.325 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1h4.216z"/><path d="M4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>
+          Impact on Jr Devs
+        </a></li>
+      </ul>
+    </div>
+
+  
+    <div class="sidebar-section">
+      <div class="sidebar-label">Tutorials</div>
+      <ul class="sidebar-nav">
+        <li><a href="tutorial-1/index.html">Tutorial 1: Hello World</a></li>
+        <li><a href="tutorial-2/index.html">Tutorial 2: Jupyter Finance</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">AI Impact</div>
+      <ul class="sidebar-nav">
+        <li><a href="ai-impact.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+          Impact of AI
+        </a></li>
+        <li><a href="ai-fatigue.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z"/><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0z"/></svg>
+          Avoiding AI Fatigue
+        </a></li>
+        <li><a href="jr-developers.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1H7zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path fill-rule="evenodd" d="M5.216 14A2.238 2.238 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.325 6.325 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1h4.216z"/><path d="M4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>
+          Impact on Jr Devs
+        </a></li>
+      </ul>
+    </div>
+
+  </aside>
+
+  <!-- ── Main Content ──────────────────────────────────────── -->
+  <main class="main" id="main-content">
+    <div class="content">
+
+
+      <!-- The Role Shift -->
+      <h2 id="role-shift" style="margin-top: 2.5rem;">The Role Shift: Creator → Reviewer</h2>
+      <p>
+        Before AI tools, engineers spent most of their time creating. After adopting AI heavily, many find they've become reviewers.
+      </p>
+
+      <blockquote>
+        "I became a reviewer. A judge. A quality inspector on an assembly line that never stops."
+        <cite>— Siddhant Khare</cite>
+      </blockquote>
+
+      <p>
+        Creating is energizing — it provides flow states, autonomy, and the satisfaction of making something.
+        Reviewing is draining — it requires constant vigilance, decision-making, and produces little of the intrinsic reward
+        that makes engineering satisfying. When AI does most of the creating, human energy shifts toward evaluation, which runs down faster.
+      </p>
+
+      <!-- The Problems -->
+      <h2 id="problems" style="margin-top: 2.5rem;">The Six Problems</h2>
+
+      <div class="problem-grid">
+        <div class="problem-card animate-in">
+          <div class="problem-card-icon">🎲</div>
+          <div class="problem-card-title">The Nondeterminism Problem</div>
+          <p class="problem-card-body">
+            "You are collaborating with a probabilistic system, and your brain is wired for deterministic ones."
+            Same prompt, different results. No stack trace. No root cause. Just constant low-grade anxiety about whether
+            the output will be right this time.
+          </p>
+        </div>
+
+        <div class="problem-card animate-in animate-in-delay-1">
+          <div class="problem-card-icon">🎠</div>
+          <div class="problem-card-title">The FOMO Treadmill</div>
+          <p class="problem-card-body">
+            Constant new tools — Claude Code, Codex CLI, Gemini CLI, new agent frameworks every week.
+            "Staying informed and staying reactive are different things." The pressure to evaluate every new tool
+            is exhausting and unproductive. Build on layers that don't churn.
+          </p>
+        </div>
+
+        <div class="problem-card animate-in animate-in-delay-2">
+          <div class="problem-card-icon">🌀</div>
+          <div class="problem-card-title">The Prompt Spiral</div>
+          <p class="problem-card-body">
+            "I call this the prompt spiral. It's the AI equivalent of yak shaving." Spending 45 minutes
+            crafting the perfect prompt for something you could write in 20 minutes. The rule: <strong>3 attempts max</strong>.
+            If it's not working, write it yourself.
+          </p>
+        </div>
+
+        <div class="problem-card animate-in">
+          <div class="problem-card-icon">🧠</div>
+          <div class="problem-card-title">Thinking Atrophy</div>
+          <p class="problem-card-body">
+            "It's like GPS and navigation. Before GPS, you built mental maps." Constant AI use for thinking tasks
+            can erode the very problem-solving muscles that make you a good engineer. The capability to reason
+            deeply from first principles requires regular exercise without assistance.
+          </p>
+        </div>
+
+        <div class="problem-card animate-in animate-in-delay-1">
+          <div class="problem-card-icon">📊</div>
+          <div class="problem-card-title">The Comparison Trap</div>
+          <p class="problem-card-body">
+            Social media is full of engineers shipping 10x faster with AI. These are highlight reels.
+            "The ratio of signal to anxiety matters. If a feed is making you feel behind instead of informed,
+            it's not serving you." Unfollow liberally.
+          </p>
+        </div>
+
+        <div class="problem-card animate-in animate-in-delay-2">
+          <div class="problem-card-icon">⚡</div>
+          <div class="problem-card-title">Work Intensification</div>
+          <p class="problem-card-body">
+            Simon Willison: "I now work on two or three projects in parallel where I used to work on one."
+            AI amplifies output, but mental energy is still finite. Running three projects at 70% capacity
+            is not the same as running one project at full depth.
+          </p>
+        </div>
+      </div>
+
+      <!-- Best Practices -->
+      <h2 id="best-practices" style="margin-top: 2.5rem;">What Actually Helps</h2>
+      <p>
+        These six practices come from Siddhant Khare's field experience and have been validated by many engineers
+        who've adopted them:
+      </p>
+
+      <ul class="tip-list">
+        <li class="tip-item animate-in">
+          <div class="tip-number">1</div>
+          <div>
+            <div class="tip-content-title">Time-box AI sessions</div>
+            <p class="tip-content-body">
+              Set a 30-minute timer before starting an AI-assisted session. When the timer goes off, stop and assess.
+              This prevents the prompt spiral from consuming hours and forces you to evaluate whether you're actually
+              making progress.
+            </p>
+          </div>
+        </li>
+        <li class="tip-item animate-in animate-in-delay-1">
+          <div class="tip-number">2</div>
+          <div>
+            <div class="tip-content-title">Separate thinking time from AI execution time</div>
+            <p class="tip-content-body">
+              Morning = thinking, design, architecture — no AI. Afternoon = implementation and execution with AI.
+              Preserving your sharpest cognitive hours for deep thinking prevents the gradual erosion of your
+              problem-solving ability and keeps your best work human.
+            </p>
+          </div>
+        </li>
+        <li class="tip-item animate-in animate-in-delay-2">
+          <div class="tip-number">3</div>
+          <div>
+            <div class="tip-content-title">Accept 70% from AI</div>
+            <p class="tip-content-body">
+              Don't iterate AI output toward perfection — that's where the prompt spiral lives. Take 70% and
+              finish it yourself. Your goal is getting to done, not getting AI to write exactly your preferred code.
+              The last 30% is fast when you're in control.
+            </p>
+          </div>
+        </li>
+        <li class="tip-item animate-in">
+          <div class="tip-number">4</div>
+          <div>
+            <div class="tip-content-title">Pick one primary tool and go deep</div>
+            <p class="tip-content-body">
+              Resist the urge to try every new AI tool. Choose one, learn it deeply, and build your workflow
+              around it for at least 3 months before evaluating alternatives. Breadth creates cognitive overhead;
+              depth creates leverage.
+            </p>
+          </div>
+        </li>
+        <li class="tip-item animate-in animate-in-delay-1">
+          <div class="tip-number">5</div>
+          <div>
+            <div class="tip-content-title">Log where AI helps and where it doesn't</div>
+            <p class="tip-content-body">
+              Keep a simple log of tasks where AI saved significant time vs tasks where it was a net negative.
+              After two weeks, patterns emerge. Use this data to decide where to keep AI in your workflow
+              and where to revert to manual work.
+            </p>
+          </div>
+        </li>
+        <li class="tip-item animate-in animate-in-delay-2">
+          <div class="tip-number">6</div>
+          <div>
+            <div class="tip-content-title">Review strategically, not exhaustively</div>
+            <p class="tip-content-body">
+              You don't need to read every line AI produces. Focus your review energy on security boundaries,
+              data handling, error paths, and external interfaces — the places where mistakes have real consequences.
+              Trust AI more on boilerplate and internal logic, less on edges and security.
+            </p>
+          </div>
+        </li>
+      </ul>
+
+      <!-- Key Insight -->
+      <blockquote style="margin-top: 2rem;">
+        "I am not a machine and I don't need to keep pace with one. Working at sustainable output does."
+        <cite>— Siddhant Khare</cite>
+      </blockquote>
+
+      <!-- About the Author -->
+      <h2 id="about-author" style="margin-top: 2.5rem;">About the Author</h2>
+
+      <div class="author-card animate-in">
+        <div class="author-avatar">👨‍💻</div>
+        <div>
+          <div class="author-name">Siddhant Khare</div>
+          <div class="author-role">AI Infrastructure Engineer · OpenFGA Core Maintainer</div>
+          <p class="author-bio">
+            Siddhant Khare is an AI infrastructure engineer at Ona and a core maintainer of
+            <strong>OpenFGA</strong>, the Cloud Native Computing Foundation project for fine-grained authorization.
+            He also builds <strong>agentic-authz</strong>, a framework for authorization in agentic AI systems,
+            and <strong>Distill</strong>, a developer tool. His writing on AI fatigue and sustainable engineering
+            practices has resonated widely in the developer community.
+          </p>
+          <div class="author-links">
+            <a href="https://siddhantkhare.com/writing/ai-fatigue-is-real" class="btn btn-secondary" target="_blank" rel="noopener">Original Article →</a>
+            <a href="https://github.com/openfga/openfga" class="btn btn-secondary" target="_blank" rel="noopener">OpenFGA ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cross-link -->
+      <div class="callout callout-tip" style="margin-top: 2.5rem;">
+        <span class="callout-icon">🔗</span>
+        <div class="callout-body">
+          <div class="callout-title">Related Pages in This Series</div>
+          <p class="callout-text">
+            See the broader picture:
+            <a href="ai-impact.html">Impact of AI on Software Development</a> — full research overview, and
+            <a href="jr-developers.html">AI's Impact on Junior Developers</a> — Stanford research with data on early-career hiring trends.
+          </p>
+        </div>
+      </div>
+
+      <!-- Sources -->
+      <section class="sources-section" style="margin-top: 3rem;">
+        <h2>Sources</h2>
+        <ol>
+          <li>Siddhant Khare — AI Fatigue is Real — <a href="https://siddhantkhare.com/writing/ai-fatigue-is-real" target="_blank" rel="noopener">https://siddhantkhare.com/writing/ai-fatigue-is-real</a></li>
+          <li>Simon Willison — AI Intensifies Work — <a href="https://simonwillison.net/2026/Feb/9/ai-intensifies-work/" target="_blank" rel="noopener">https://simonwillison.net/2026/Feb/9/ai-intensifies-work/</a></li>
+          <li>Ranganathan &amp; Ye — AI Doesn't Reduce Work — <a href="https://hbr.org/2026/02/ai-doesnt-reduce-work-it-intensifies-it" target="_blank" rel="noopener">https://hbr.org/2026/02/ai-doesnt-reduce-work-it-intensifies-it</a></li>
+          <li>HBR — When Using AI Leads to Brain Fry — <a href="https://hbr.org/2026/03/when-using-ai-leads-to-brain-fry" target="_blank" rel="noopener">https://hbr.org/2026/03/when-using-ai-leads-to-brain-fry</a></li>
+          <li>OpenFGA — <a href="https://github.com/openfga/openfga" target="_blank" rel="noopener">https://github.com/openfga/openfga</a></li>
+        </ol>
+      </section>
+
+    </div><!-- /content -->
+
+    <footer class="footer">
+      <span>GitHub Copilot CLI Training Guide</span>
+      <span>Not affiliated with GitHub · <a href="https://docs.github.com/copilot" target="_blank">Official Docs</a></span>
+    </footer>
+    </div><!-- /content -->
+
+  </main>
+
+</div><!-- /layout -->
+
+<script src="js/site.js"></script>
+
+</body>
+</html>

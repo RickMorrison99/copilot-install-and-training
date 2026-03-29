@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Database Layer — Windows · Tutorial 1 · GitHub Copilot CLI Training</title>
+  <script>/* Inline theme init — runs before first paint to prevent flash */
+  (function(){var t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.classList.add(t);})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/style.css" />
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to content</a>
+<div class="reading-progress" id="reading-progress"></div>
+
+<header class="nav">
+  <button class="nav-menu-btn" id="menu-btn" aria-label="Toggle menu">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  <a href="../../index.html" class="nav-logo">
+    <img src="../../images/Rogers_logo-OG.png" alt="Rogers" />
+    <span class="nav-logo-divider" aria-hidden="true"></span>
+    <span class="nav-logo-title">Copilot CLI Guide</span>
+  </a>
+  <div class="nav-spacer"></div>
+  <ul class="nav-links">
+    <li><a href="../../index.html">Home</a></li>
+    <li><a href="../../getting-started.html">Get Started</a></li>
+    <li><a href="../../mapping.html">Claude → Copilot</a></li>
+    <li><a href="../../cheatsheet.html">Cheatsheet</a></li>
+    <li><a href="https://docs.github.com/copilot" target="_blank" rel="noopener">Docs ↗</a></li>
+  </ul>
+  <button id="theme-btn" onclick="toggleTheme()" aria-label="Switch to light mode" title="Toggle light/dark mode">
+    <span class="theme-toggle-track" aria-hidden="true">
+      <span class="theme-toggle-thumb"></span>
+    </span>
+  </button>
+</header>
+
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+
+<div class="layout">
+
+  <aside class="sidebar" id="sidebar">
+    <nav>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Home</div>
+        <ul class="sidebar-nav">
+          <li><a href="../../index.html">← Main Site</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Tutorial 1</div>
+        <ul class="sidebar-nav">
+          <li><a href="../index.html">Overview</a></li>
+          <li><a href="../architecture.html">Architecture</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">🪟 Windows Guide</div>
+        <ul class="sidebar-nav">
+          <li><a href="../windows/index.html">Hub</a></li>
+          <li><a href="../windows/1-prerequisites.html">1. Prerequisites</a></li>
+          <li><a href="../windows/2-minikube.html">2. Minikube Setup</a></li>
+          <li><a href="../windows/3-database.html" class="active">3. Database Layer</a></li>
+          <li><a href="../windows/4-logic.html">4. Logic Layer</a></li>
+          <li><a href="../windows/5-ui.html">5. UI Layer</a></li>
+          <li><a href="../windows/6-observability.html">6. Observability</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">🍎 macOS Guide</div>
+        <ul class="sidebar-nav">
+          <li><a href="../mac/index.html">Hub</a></li>
+          <li><a href="../mac/1-prerequisites.html">1. Prerequisites</a></li>
+          <li><a href="../mac/2-minikube.html">2. Minikube Setup</a></li>
+          <li><a href="../mac/3-database.html">3. Database Layer</a></li>
+          <li><a href="../mac/4-logic.html">4. Logic Layer</a></li>
+          <li><a href="../mac/5-ui.html">5. UI Layer</a></li>
+          <li><a href="../mac/6-observability.html">6. Observability</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">🐧 Linux Guide</div>
+        <ul class="sidebar-nav">
+          <li><a href="../linux/index.html">Hub</a></li>
+          <li><a href="../linux/1-prerequisites.html">1. Prerequisites</a></li>
+          <li><a href="../linux/2-minikube.html">2. Minikube Setup</a></li>
+          <li><a href="../linux/3-database.html">3. Database Layer</a></li>
+          <li><a href="../linux/4-logic.html">4. Logic Layer</a></li>
+          <li><a href="../linux/5-ui.html">5. UI Layer</a></li>
+          <li><a href="../linux/6-observability.html">6. Observability</a></li>
+        </ul>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="main" id="main-content">
+    <div class="content">
+
+      <nav class="breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <a href="../index.html">Tutorial 1</a>
+        <span class="breadcrumb-sep">›</span>
+        <span>Windows</span>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-current">Database Layer</span>
+      </nav>
+
+      <header class="page-header animate-in">
+        <div class="page-eyebrow">Tutorial 1 · Windows · Step 3</div>
+        <h1 class="page-title">Database Layer</h1>
+        <p class="page-subtitle">
+          Deploy PostgreSQL on Minikube and seed it with mock greeting data
+        </p>
+        <div class="badge-row">
+          <span class="badge badge-purple">Step 3 of 6</span>
+          <span class="badge badge-cyan">PostgreSQL</span>
+          <span class="badge badge-green">Helm</span>
+          <span class="badge badge-orange">Mock Data</span>
+        </div>
+      </header>
+
+      <!-- Add Bitnami Helm Repo -->
+      <h2 id="helm-repo">Add the Bitnami Helm Repo</h2>
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">powershell</span><button class="copy-btn">Copy</button></div>
+        <pre><code>helm repo add bitnami https://charts.bitnami.com/bitnami
+helm repo update</code></pre>
+      </div>
+
+      <!-- Deploy PostgreSQL -->
+      <h2 id="deploy-postgres">Deploy PostgreSQL</h2>
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">powershell</span><button class="copy-btn">Copy</button></div>
+        <pre><code>helm install postgres bitnami/postgresql `
+  --namespace tutorial-1 `
+  --set auth.postgresPassword=tutorialpass `
+  --set auth.database=greetingsdb `
+  --set primary.persistence.size=1Gi</code></pre>
+      </div>
+
+      <!-- Wait for Ready -->
+      <h2 id="wait-ready">Wait for PostgreSQL to be Ready</h2>
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">powershell</span><button class="copy-btn">Copy</button></div>
+        <pre><code>kubectl wait --for=condition=ready pod -l app.kubernetes.io/name=postgresql --timeout=120s -n tutorial-1
+kubectl get pods -n tutorial-1
+# NAME                    READY   STATUS    RESTARTS
+# postgres-postgresql-0   1/1     Running   0</code></pre>
+      </div>
+
+      <!-- Mock Data Seed Job -->
+      <h2 id="seed-job">Mock Data Seed Job</h2>
+      <p>
+        A Kubernetes <code>Job</code> runs once to create the <code>greetings</code> table and insert
+        sample data. Save the manifest below as <code>seed-job.yaml</code>:
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">yaml</span><button class="copy-btn">Copy</button></div>
+        <pre><code>apiVersion: batch/v1
+kind: Job
+metadata:
+  name: seed-data
+  namespace: tutorial-1
+spec:
+  template:
+    spec:
+      containers:
+      - name: seed
+        image: postgres:16
+        env:
+        - name: PGPASSWORD
+          value: "tutorialpass"
+        command:
+        - sh
+        - -c
+        - |
+          psql -h postgres-postgresql -U postgres -d greetingsdb -c "
+          CREATE TABLE IF NOT EXISTS greetings (
+            id SERIAL PRIMARY KEY,
+            message VARCHAR(255) NOT NULL,
+            author VARCHAR(100),
+            created_at TIMESTAMP DEFAULT NOW()
+          );
+          INSERT INTO greetings (message, author) VALUES
+            ('Hello, World!', 'Tutorial Bot'),
+            ('Welcome to Minikube!', 'K8s'),
+            ('OpenTelemetry is awesome', 'OTel'),
+            ('Kiali shows my graph', 'Kiali Bot'),
+            ('FastAPI + React = ❤️', 'Dev Team')
+          ON CONFLICT DO NOTHING;
+          "
+      restartPolicy: OnFailure</code></pre>
+      </div>
+
+      <p>Apply the job and wait for it to complete:</p>
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">powershell</span><button class="copy-btn">Copy</button></div>
+        <pre><code># Save the above as seed-job.yaml, then:
+kubectl apply -f seed-job.yaml
+kubectl wait --for=condition=complete job/seed-data --timeout=60s -n tutorial-1
+kubectl logs job/seed-data -n tutorial-1</code></pre>
+      </div>
+
+      <!-- Verify the Data -->
+      <h2 id="verify-data">Verify the Data</h2>
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">powershell</span><button class="copy-btn">Copy</button></div>
+        <pre><code># Port-forward PostgreSQL to your local machine
+kubectl port-forward svc/postgres-postgresql 5432:5432 -n tutorial-1 &amp;
+
+# Connect and query directly inside the pod
+kubectl exec -it postgres-postgresql-0 -n tutorial-1 -- psql -U postgres -d greetingsdb -c "SELECT * FROM greetings;"
+
+# Expected output:
+# id | message                     | author       | created_at
+# ---+-----------------------------+--------------+------------
+#  1 | Hello, World!               | Tutorial Bot | ...
+#  2 | Welcome to Minikube!        | K8s          | ...
+#  3 | OpenTelemetry is awesome    | OTel         | ...
+#  4 | Kiali shows my graph        | Kiali Bot    | ...
+#  5 | FastAPI + React = ❤️         | Dev Team     | ...</code></pre>
+      </div>
+
+      <!-- Architecture at This Stage -->
+      <h2 id="architecture-stage">Architecture at This Stage</h2>
+      <div class="diagram-wrap animate-in animate-in-delay-1">
+        <div class="diagram-title">After Step 3</div>
+        <div class="diagram-box">
+          <div class="mermaid">
+flowchart LR
+    subgraph tutorial-1 ["tutorial-1 namespace"]
+        PG[postgres pod\nPostgreSQL 16] --> PGS[postgres-postgresql\nsvc:5432]
+        SJ[seed-data job\n✓ completed]
+    end
+    DEV[kubectl port-forward\nlocalhost:5432] --> PGS
+          </div>
+        </div>
+        <p class="diagram-caption">PostgreSQL is running and seeded. All subsequent layers will connect to it via the <code>postgres-postgresql</code> Service DNS name.</p>
+      </div>
+
+      <!-- SQLAlchemy Model -->
+      <h2 id="sqlalchemy-model">SQLAlchemy Model (Preview)</h2>
+      <p>This is the model that FastAPI will use in the next step to query the <code>greetings</code> table:</p>
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">python</span><button class="copy-btn">Copy</button></div>
+        <pre><code># models.py — used by the FastAPI layer
+from sqlalchemy import Column, Integer, String, DateTime
+from sqlalchemy.orm import DeclarativeBase
+from datetime import datetime
+
+class Base(DeclarativeBase):
+    pass
+
+class Greeting(Base):
+    __tablename__ = "greetings"
+    id = Column(Integer, primary_key=True, index=True)
+    message = Column(String(255), nullable=False)
+    author = Column(String(100))
+    created_at = Column(DateTime, default=datetime.utcnow)</code></pre>
+      </div>
+
+      <!-- Page Nav -->
+      <nav class="page-nav">
+        <a href="2-minikube.html" class="page-nav-link">
+          <span class="page-nav-label">← Previous</span>
+          <span class="page-nav-title">Minikube Setup</span>
+        </a>
+        <a href="4-logic.html" class="page-nav-link page-nav-link--next">
+          <span class="page-nav-label">Next →</span>
+          <span class="page-nav-title">Logic Layer</span>
+        </a>
+      </nav>
+
+    </div><!-- /content -->
+
+    <footer class="footer">
+      <span>GitHub Copilot CLI Training Guide</span>
+      <span>Not affiliated with GitHub · <a href="https://docs.github.com/copilot" target="_blank">Official Docs</a></span>
+    </footer>
+  </main>
+
+</div><!-- /layout -->
+
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  window.mermaid = mermaid;
+  window.dispatchEvent(new Event('mermaid-ready'));
+</script>
+<script src="../../js/site.js"></script>
+
+</body>
+</html>

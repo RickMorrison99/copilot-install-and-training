@@ -1,0 +1,177 @@
+0:00
+Coding agents like Cloud Code are fundamentally changing how software gets built. In this video, we cover the top 12 Cloud Code features that matter most.
+0:11
+11 seconds
+Every time you start a new session,
+0:13
+13 seconds
+Cloud knows nothing about your project structure and your coding preferences.
+0:18
+18 seconds
+CloudMD fixes this. It is a markdown file containing things like coding preferences and project structure
+0:26
+26 seconds
+sitting in your project route. Cloud reads it at the start of every session using it as a memory. You write rules
+0:34
+34 seconds
+like always write unit tests and cloud follows them in every session. There is no required format for cloud.md. Just
+0:42
+42 seconds
+keep it short and human readable. If you type a /init in your cloud session, it automatically creates cloud. MD for your current project.
+0:54
+54 seconds
+Coding agents are powerful but risky since they can edit files and run commands on your machine. By default,
+1:01
+1 minute, 1 second
+cloud code asks for your approval before editing files or running bash commands.
+1:06
+1 minute, 6 seconds
+Permissions let you customize this behavior. You can preapprove safe actions like running tests or committing
+1:14
+1 minute, 14 seconds
+code and block dangerous ones like deleting files. Inside that session, type /ermissions.
+1:21
+1 minute, 21 seconds
+This opens an interactive menu where you can add or remove tools from your allow list. Permissions are the balance
+1:29
+1 minute, 29 seconds
+between a speed and safety. Start conservative and gradually open up as you build trust with the specific workflows.
+1:39
+1 minute, 39 seconds
+Coding right away is tempting, but on complex tasks, Cloud can edit the wrong files and waste tokens. Plan mode
+1:47
+1 minute, 47 seconds
+separates planning from doing. Press shift plus tap to switch between plan mode and normal mode. When enabled,
+1:55
+1 minute, 55 seconds
+Claude can read your files, ask questions, and propose a step-by-step plan. Only read only tools are allowed
+2:03
+2 minutes, 3 seconds
+in this mode. So, Claude cannot make changes. Once you review and approve the plan, you switch back to normal mode and Claude executes it.
+2:16
+2 minutes, 16 seconds
+You asked Claude to refactor a module.
+2:19
+2 minutes, 19 seconds
+After editing many files, you realize the approach is wrong. Now you are stuck manually undoing everything. Checkpoints
+2:27
+2 minutes, 27 seconds
+solve this. Before each edit, Cloud automatically snapshots your files, so you can rewind to any earlier state if
+2:36
+2 minutes, 36 seconds
+anything goes wrong. Type a /re in cloud session to see a list of checkpoints with timestamps and descriptions. Select
+2:44
+2 minutes, 44 seconds
+the one you want to restore. Choose what to rewind and you are back to that exact state. Checkpoints let you try bold
+2:52
+2 minutes, 52 seconds
+experiments and explore risky ideas without losing working code.
+2:59
+2 minutes, 59 seconds
+Some workflows need the same detailed instructions every time. Typing them out repeatedly is tedious.
+3:07
+3 minutes, 7 seconds
+Skills are predefined instructions Cloud can load on demand. Each skill is a skill.md file with a name, description,
+3:15
+3 minutes, 15 seconds
+and instructions.
+3:17
+3 minutes, 17 seconds
+At session start, we provide cloud with a list of available skills and it auto invokes the right skill when needed.
+3:26
+3 minutes, 26 seconds
+Skills turn repeated workflows into repeatable sharable automation.
+3:32
+3 minutes, 32 seconds
+Build a skill once and your entire team benefits from it without memorizing long prompts.
+3:41
+3 minutes, 41 seconds
+Some actions should happen every single time, like formatting code after every code changes. Clot code works through a
+3:48
+3 minutes, 48 seconds
+workflow loop, deciding when to call tools and repeating that process as needed. Hooks are scripts that run
+3:56
+3 minutes, 56 seconds
+automatically at a specific points you choose in that workflow, such as before or after a tool run.
+4:03
+4 minutes, 3 seconds
+Use hooks for deterministic actions that must always happen. Formatting, security checks, or logging.
+4:12
+4 minutes, 12 seconds
+Cloud code can read files and run bash commands. But what about external tools like your Figma files or Slack content.
+4:20
+4 minutes, 20 seconds
+MCP is an open protocol that allows anyone to build and expose tools to agents. You add an MCP server and cloud gets access to all the tools it exposes.
+4:31
+4 minutes, 31 seconds
+MCP gives you immediate access to thousands of publicly available MCP servers.
+4:39
+4 minutes, 39 seconds
+You have spent hours configuring the perfect setup. Custom skills, hooks, sub aents, MCP servers. Now your teammate
+4:47
+4 minutes, 47 seconds
+wants the same setup. Do you walk them through every config file manually? Plugins are bundles that package skills,
+4:55
+4 minutes, 55 seconds
+hooks, agents, MCP servers, and metadata into a single installable unit. You create a plug-in, publish it to a
+5:03
+5 minutes, 3 seconds
+marketplace or a Git repository, and your teammates install it with one command.
+5:11
+5 minutes, 11 seconds
+Cloud Code works within a fixed context window of about 200,000 tokens. As your conversation grows, that window fills up. When it gets close to capacity,
+5:23
+5 minutes, 23 seconds
+Cloud can compact the conversation,
+5:25
+5 minutes, 25 seconds
+preserving key decisions while freeing up space. Run a /context to see exactly what is consuming your context window.
+5:34
+5 minutes, 34 seconds
+CloudMt files, skills, MCP tool descriptions, and conversation story. If anything critical is close to being
+5:42
+5 minutes, 42 seconds
+lost, run/compact with instructions before it happens automatically.
+5:50
+5 minutes, 50 seconds
+Some actions are so common that typing them every time slows you down. A slash commands act like keyboard shortcuts for
+5:58
+5 minutes, 58 seconds
+cloud code. They give you a quick way to trigger common workflows such as checking costs, managing context, or
+6:06
+6 minutes, 6 seconds
+clearing your current session. You invoke by typing a slash followed by the command name.
+6:15
+6 minutes, 15 seconds
+For complex tasks, doing everything in one session gets messy fast. A sub agent is a separate cloud session for one
+6:23
+6 minutes, 23 seconds
+specific job. Claude splits a complex task into a smaller focused pieces and hands them off. The sub agents work
+6:31
+6 minutes, 31 seconds
+independently, then return a short summary to the main session. Type a /
+6:36
+6 minutes, 36 seconds
+agents and select create agent. Give it a name and a prompt focused on a specific area like security review. Sub
+6:45
+6 minutes, 45 seconds
+aents keep your main conversation clean and your context window lean. Use them for any task that involves heavy
+6:52
+6 minutes, 52 seconds
+exploration. parallel work or a specialized expertise.
+6:57
+6 minutes, 57 seconds
+Now, cloud code feels simple and structured. The best way to learn is to open a terminal, type cloud and start building.
+7:06
+7 minutes, 6 seconds
+If you like these videos, you may like our AI engineering cohort as well.
+7:11
+7 minutes, 11 seconds
+Everything is project based, so you are building from day one. Thousands of learners are already in. We cover fundamentals like reasoning LLMs and
+7:19
+7 minutes, 19 seconds
+agents and you'll build real systems like deep research workflows, rags and web search agents with MCP. Check out
+7:27
+7 minutes, 27 seconds
+the full curriculum link in the description.
+

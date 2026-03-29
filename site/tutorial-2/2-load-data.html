@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Load Financial Data — Tutorial 2 — GitHub Copilot CLI Training</title>
+  <script>/* Inline theme init — runs before first paint to prevent flash */
+  (function(){var t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.classList.add(t);})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<!-- Skip link -->
+<a href="#main-content" class="skip-link">Skip to content</a>
+<!-- Reading progress -->
+<div class="reading-progress" id="reading-progress"></div>
+
+<!-- ── Top Nav ──────────────────────────────────────────── -->
+<header class="nav">
+  <button class="nav-menu-btn" id="menu-btn" aria-label="Toggle menu">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  <a href="../index.html" class="nav-logo">
+    <img src="../images/Rogers_logo-OG.png" alt="Rogers" />
+    <span class="nav-logo-divider" aria-hidden="true"></span>
+    <span class="nav-logo-title">Copilot CLI Guide</span>
+  </a>
+  <div class="nav-spacer"></div>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../getting-started.html">Get Started</a></li>
+    <li><a href="../mapping.html">Claude → Copilot</a></li>
+    <li><a href="../cheatsheet.html">Cheatsheet</a></li>
+    <li><a href="https://docs.github.com/copilot" target="_blank" rel="noopener">Docs ↗</a></li>
+  </ul>
+  <button id="theme-btn" onclick="toggleTheme()" aria-label="Switch to light mode" title="Toggle light/dark mode">
+    <span class="theme-toggle-track" aria-hidden="true">
+      <span class="theme-toggle-thumb"></span>
+    </span>
+  </button>
+</header>
+
+<!-- Sidebar scrim for mobile -->
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+
+<div class="layout">
+
+  <!-- ── Sidebar ──────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <nav>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Home</div>
+        <ul class="sidebar-nav">
+          <li><a href="../index.html">← Main Site</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Tutorial 2</div>
+        <ul class="sidebar-nav">
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="1-setup.html">1. Setup &amp; Install</a></li>
+          <li><a href="2-load-data.html" class="active">2. Load Financial Data</a></li>
+          <li><a href="3-analysis.html">3. Analyze &amp; Transform</a></li>
+          <li><a href="4-visualization.html">4. Visualize &amp; Chart</a></li>
+        </ul>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- ── Main Content ──────────────────────────────────────── -->
+  <main class="main" id="main-content">
+    <div class="content">
+
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <a href="index.html">Tutorial 2</a>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-current">Load Financial Data</span>
+      </nav>
+
+      <!-- Page Header -->
+      <header class="page-header animate-in">
+        <div class="page-eyebrow">Tutorial 2 · Step 2 of 4</div>
+        <h1 class="page-title">Load Financial Data</h1>
+        <p class="page-subtitle">
+          Import Excel and CSV financial spreadsheets into pandas DataFrames using Copilot
+        </p>
+        <div class="badge-row">
+          <span class="badge badge-purple">Step 2 of 4</span>
+          <span class="badge badge-cyan">pandas</span>
+          <span class="badge badge-green">Excel · CSV</span>
+        </div>
+      </header>
+
+      <!-- Sample Data Structure -->
+      <h2 id="sample-data-structure">Sample Data Structure</h2>
+      <div class="callout callout-info animate-in">
+        <span class="callout-icon">ℹ️</span>
+        <div class="callout-body">
+          <div class="callout-title">About the Sample Data</div>
+          <p class="callout-text">
+            This tutorial uses a sample monthly sales/revenue spreadsheet. Your actual file can be any Excel (.xlsx)
+            or CSV with numeric financial columns.
+          </p>
+        </div>
+      </div>
+
+      <div class="compare-table-wrap animate-in">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Column</th>
+              <th>Format</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Date</strong></td>
+              <td>YYYY-MM-DD or MM/DD/YYYY</td>
+              <td>Transaction or reporting date</td>
+            </tr>
+            <tr>
+              <td><strong>Revenue</strong></td>
+              <td>Numeric</td>
+              <td>Total revenue</td>
+            </tr>
+            <tr>
+              <td><strong>Expenses</strong></td>
+              <td>Numeric</td>
+              <td>Total expenses</td>
+            </tr>
+            <tr>
+              <td><strong>Profit</strong></td>
+              <td>Numeric</td>
+              <td>Revenue − Expenses</td>
+            </tr>
+            <tr>
+              <td><strong>Category</strong></td>
+              <td>Text</td>
+              <td>Business unit or product line</td>
+            </tr>
+            <tr>
+              <td><strong>Region</strong></td>
+              <td>Text</td>
+              <td>Geographic region</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Create a Sample Dataset with Copilot -->
+      <h2 id="create-sample-dataset">Create a Sample Dataset with Copilot</h2>
+      <div class="callout callout-tip animate-in">
+        <span class="callout-icon">💡</span>
+        <div class="callout-body">
+          <div class="callout-title">No Real Data Yet?</div>
+          <p class="callout-text">
+            If you don&apos;t have a real file yet, use Copilot to generate sample financial data.
+          </p>
+        </div>
+      </div>
+
+      <p class="animate-in">Type this comment in a cell and let Copilot complete it:</p>
+
+      <div class="code-block animate-in">
+        <div class="code-block-header">
+          <span class="lang-badge">python</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code># Generate 24 months of sample financial data with Date, Revenue, Expenses, Profit, Category, Region columns
+# and save it to financial_data.xlsx
+import pandas as pd
+import numpy as np
+from datetime import datetime, timedelta
+import random
+
+random.seed(42)
+np.random.seed(42)
+
+dates = pd.date_range(start='2022-01-01', periods=24, freq='MS')
+categories = ['Wireless', 'Internet', 'TV', 'Business']
+regions = ['West', 'East', 'Central', 'North']
+
+rows = []
+for date in dates:
+    for cat in categories:
+        for region in regions:
+            revenue = round(random.uniform(50000, 200000), 2)
+            expenses = round(revenue * random.uniform(0.4, 0.75), 2)
+            profit = round(revenue - expenses, 2)
+            rows.append({'Date': date, 'Revenue': revenue, 'Expenses': expenses,
+                         'Profit': profit, 'Category': cat, 'Region': region})
+
+df_sample = pd.DataFrame(rows)
+df_sample.to_excel('financial_data.xlsx', index=False)
+print(f"Created {len(df_sample)} rows → financial_data.xlsx")</code></pre>
+      </div>
+
+      <!-- Load an Excel File -->
+      <h2 id="load-excel">Load an Excel File</h2>
+      <div class="code-block animate-in">
+        <div class="code-block-header">
+          <span class="lang-badge">python</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code>import pandas as pd
+
+# Load the Excel file
+df = pd.read_excel('financial_data.xlsx', parse_dates=['Date'])
+
+# Quick inspection
+print(df.shape)       # (rows, columns)
+df.head()             # First 5 rows</code></pre>
+      </div>
+
+      <div class="callout callout-tip animate-in">
+        <span class="callout-icon">💡</span>
+        <div class="callout-body">
+          <div class="callout-title">Copilot Prompt</div>
+          <p class="callout-text">
+            Ask Copilot: <code># show me the data types and null count for each column</code> — it will generate
+            <code>df.info()</code> and <code>df.isnull().sum()</code> for you.
+          </p>
+        </div>
+      </div>
+
+      <!-- Load a CSV File -->
+      <h2 id="load-csv">Load a CSV File</h2>
+      <div class="code-block animate-in">
+        <div class="code-block-header">
+          <span class="lang-badge">python</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code># Load from CSV (if you have a CSV instead)
+df = pd.read_csv('financial_data.csv', parse_dates=['Date'])
+df.head()</code></pre>
+      </div>
+
+      <!-- Inspect and Validate -->
+      <h2 id="inspect-validate">Inspect and Validate</h2>
+      <div class="code-block animate-in">
+        <div class="code-block-header">
+          <span class="lang-badge">python</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code># Data shape and types
+print("Shape:", df.shape)
+print("\nColumn types:")
+print(df.dtypes)
+
+# Check for missing values
+print("\nMissing values:")
+print(df.isnull().sum())
+
+# Summary statistics
+df.describe()</code></pre>
+      </div>
+
+      <div class="callout callout-warning animate-in">
+        <span class="callout-icon">⚠️</span>
+        <div class="callout-body">
+          <div class="callout-title">Date Parsing Issues</div>
+          <p class="callout-text">
+            If <code>Date</code> is not parsed correctly as a datetime, use <code>pd.to_datetime(df['Date'])</code>
+            to convert it after loading.
+          </p>
+        </div>
+      </div>
+
+      <!-- Handle Common Issues -->
+      <h2 id="common-issues">Handle Common Issues</h2>
+      <div class="compare-table-wrap animate-in">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Problem</th>
+              <th>Fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Date column is a string</td>
+              <td><code>df['Date'] = pd.to_datetime(df['Date'])</code></td>
+            </tr>
+            <tr>
+              <td>Numbers stored as text (commas)</td>
+              <td><code>df['Revenue'] = df['Revenue'].str.replace(',','').astype(float)</code></td>
+            </tr>
+            <tr>
+              <td>Missing values</td>
+              <td><code>df.fillna(0)</code> or <code>df.dropna()</code></td>
+            </tr>
+            <tr>
+              <td>Multiple sheets</td>
+              <td><code>pd.read_excel('file.xlsx', sheet_name='Sheet2')</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-tip animate-in">
+        <span class="callout-icon">💡</span>
+        <div class="callout-body">
+          <div class="callout-title">Copilot Prompt for Cleaning</div>
+          <p class="callout-text">
+            Copilot prompt → <code># clean this dataframe: parse dates, remove commas from currency columns, fill missing numeric values with 0</code>
+          </p>
+        </div>
+      </div>
+
+      <!-- Page Nav -->
+      <nav class="page-nav animate-in" aria-label="Page navigation">
+        <a href="1-setup.html" class="page-nav-link">← 1. Setup &amp; Install</a>
+        <a href="3-analysis.html" class="page-nav-link page-nav-link--next">3. Analyze &amp; Transform →</a>
+      </nav>
+
+    </div><!-- /content -->
+
+    <footer class="footer">
+      <span>GitHub Copilot CLI Training Guide</span>
+      <span>Not affiliated with GitHub · <a href="https://docs.github.com/copilot" target="_blank">Official Docs</a></span>
+    </footer>
+  </main>
+
+</div><!-- /layout -->
+
+<!-- Mermaid.js -->
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  window.mermaid = mermaid;
+  window.dispatchEvent(new Event('mermaid-ready'));
+</script>
+<script src="../js/site.js"></script>
+
+</body>
+</html>

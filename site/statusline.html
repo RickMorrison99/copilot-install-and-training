@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Statusline Tutorial — GitHub Copilot CLI Training</title>
+  <script>/* Inline theme init — runs before first paint to prevent flash */
+  (function(){var t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.classList.add(t);})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ── Platform tabs ───────────────────────────────────── */
+    .platform-tabs { display: flex; gap: 0; border-bottom: 2px solid var(--border); margin: 1.5rem 0 0; }
+    .platform-tab  { padding: 0.55rem 1.25rem; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+                     border: none; background: none; color: var(--text-muted);
+                     border-bottom: 2px solid transparent; margin-bottom: -2px;
+                     display: flex; align-items: center; gap: 0.4rem; transition: color 0.15s; }
+    .platform-tab:hover  { color: var(--text); }
+    .platform-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .platform-panel { display: none; padding: 1.5rem 0 0; }
+    .platform-panel.active { display: block; }
+
+    /* ── Statusline demo preview ─────────────────────────── */
+    .statusline-demo { background: #0d1117; border: 1px solid #30363d; border-radius: 8px;
+                       overflow: hidden; font-family: 'JetBrains Mono', monospace;
+                       font-size: 0.82rem; margin: 1rem 0 1.5rem; }
+    .demo-terminal   { padding: 1rem 1.25rem; color: #c9d1d9; min-height: 2.5rem;
+                       border-bottom: 1px solid #21262d; }
+    .demo-bar        { background: #161b22; padding: 0.45rem 1rem; color: #8b949e;
+                       border-top: 1px solid #21262d; white-space: pre-wrap; line-height: 1.7; }
+    .demo-bar .c-green  { color: #3fb950; }
+    .demo-bar .c-yellow { color: #d29922; }
+    .demo-bar .c-red    { color: #f85149; }
+    .demo-bar .c-blue   { color: #79c0ff; }
+    .demo-bar .c-purple { color: #bc8cff; }
+
+    /* ── JSON schema table ───────────────────────────────── */
+    .schema-table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 0.88rem; }
+    .schema-table th { padding: 0.5rem 1rem; text-align: left; font-size: 0.75rem;
+                       text-transform: uppercase; letter-spacing: 0.05em;
+                       color: var(--text-muted); border-bottom: 2px solid var(--border); }
+    .schema-table td { padding: 0.55rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .schema-table td:first-child { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;
+                                   color: var(--accent); white-space: nowrap; }
+    .schema-table td:nth-child(2){ font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
+                                   color: #d29922; white-space: nowrap; }
+    .schema-table tr:hover td { background: var(--surface-1); }
+
+    /* ── Steps ───────────────────────────────────────────── */
+    .step-card { background: var(--surface-1); border: 1px solid var(--border);
+                 border-radius: 8px; padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
+    .step-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
+    .step-num { display: inline-flex; align-items: center; justify-content: center;
+                width: 1.8rem; height: 1.8rem; border-radius: 50%;
+                background: var(--accent); color: #fff; font-weight: 700;
+                font-size: 0.85rem; flex-shrink: 0; }
+    .step-card h3 { margin: 0; font-size: 1rem; }
+    .step-card p:last-child { margin-bottom: 0; }
+
+    /* ── How-it-works flow ───────────────────────────────── */
+    .flow-row { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+                margin: 1.5rem 0; font-size: 0.88rem; }
+    .flow-box { background: var(--surface-1); border: 1px solid var(--border);
+                border-radius: 6px; padding: 0.5rem 1rem;
+                font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; white-space: nowrap; }
+    .flow-arrow { color: var(--text-muted); font-size: 1.1rem; }
+    .flow-box.highlight { background: var(--accent-subtle); border-color: var(--accent);
+                          color: var(--accent); font-weight: 600; }
+  </style>
+</head>
+<body>
+
+<!-- Skip link -->
+<a href="#main-content" class="skip-link">Skip to content</a>
+<div class="reading-progress" id="reading-progress"></div>
+
+<!-- ── Top Nav ──────────────────────────────────────────── -->
+<header class="nav">
+  <button class="nav-menu-btn" id="menu-btn" aria-label="Toggle menu">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  <a href="index.html" class="nav-logo">
+    <img src="images/Rogers_logo-OG.png" alt="Rogers" />
+    <span class="nav-logo-divider" aria-hidden="true"></span>
+    <span class="nav-logo-title">Copilot CLI Guide</span>
+  </a>
+  <div class="nav-spacer"></div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="getting-started.html">Get Started</a></li>
+    <li><a href="mapping.html">Claude → Copilot</a></li>
+    <li><a href="cheatsheet.html">Cheatsheet</a></li>
+    <li><a href="https://docs.github.com/copilot" target="_blank" rel="noopener">Docs ↗</a></li>
+  </ul>
+  <button id="theme-btn" onclick="toggleTheme()" aria-label="Toggle light/dark mode" title="Toggle light/dark mode">
+    <span class="theme-toggle-track" aria-hidden="true">
+      <span class="theme-toggle-thumb"></span>
+    </span>
+  </button>
+</header>
+
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+
+<div class="layout">
+
+  <!-- ── Sidebar ──────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Home</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4.5a.5.5 0 0 0 .5-.5v-4h2v4a.5.5 0 0 0 .5.5H14a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.354 1.146z"/></svg>
+          Home
+        </a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Getting Started</div>
+      <ul class="sidebar-nav">
+        <li><a href="getting-started.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zM4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5H4.5z"/></svg>
+          Installation
+        </a></li>
+        <li><a href="instructions.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M14.5 3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h13zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2h-13z"/><path d="M3 5.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5zM3 8a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9A.5.5 0 0 1 3 8zm0 2.5a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5z"/></svg>
+          Instructions Files
+        </a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Core Features</div>
+      <ul class="sidebar-nav">
+        <li><a href="permissions.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2zm3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/></svg>
+          Permissions
+        </a></li>
+        <li><a href="plan-mode.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M1.5 0A1.5 1.5 0 0 0 0 1.5V13a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V1.5A1.5 1.5 0 0 0 14.5 0h-13zm1 2h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1 0-1zm0 3h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1 0-1zm0 3h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1 0-1z"/></svg>
+          Plan Mode
+        </a></li>
+        <li><a href="rewind.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 3a5 5 0 1 1-4.546 2.914.5.5 0 0 0-.908-.417A6 6 0 1 0 8 2v1z"/><path d="M8 4.466V.534a.25.25 0 0 0-.41-.192L5.23 2.308a.25.25 0 0 0 0 .384l2.36 1.966A.25.25 0 0 0 8 4.466z"/></svg>
+          Rewind &amp; Undo
+        </a></li>
+        <li><a href="skills.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M9.405 1.05c-.413-1.4-2.397-1.4-2.81 0l-.1.34a1.464 1.464 0 0 1-2.105.872l-.31-.17c-1.283-.698-2.686.705-1.987 1.987l.169.311c.446.82.023 1.841-.872 2.105l-.34.1c-1.4.413-1.4 2.397 0 2.81l.34.1a1.464 1.464 0 0 1 .872 2.105l-.17.31c-.698 1.283.705 2.686 1.987 1.987l.311-.169a1.464 1.464 0 0 1 2.105.872l.1.34c.413 1.4 2.397 1.4 2.81 0l.1-.34a1.464 1.464 0 0 1 2.105-.872l.31.17c1.283.698 2.686-.705 1.987-1.987l-.169-.311a1.464 1.464 0 0 1 .872-2.105l.34-.1c1.4-.413 1.4-2.397 0-2.81l-.34-.1a1.464 1.464 0 0 1-.872-2.105l.17-.31c.698-1.283-.705-2.686-1.987-1.987l-.311.169a1.464 1.464 0 0 1-2.105-.872l-.1-.34zM8 10.93a2.929 2.929 0 1 1 0-5.86 2.929 2.929 0 0 1 0 5.858z"/></svg>
+          Skills
+        </a></li>
+        <li><a href="skills-by-use-case.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v13.5a.5.5 0 0 1-.777.416L8 13.101l-5.223 2.815A.5.5 0 0 1 2 15.5V2zm2-1a1 1 0 0 0-1 1v12.566l4.723-2.482a.5.5 0 0 1 .554 0L13 14.566V2a1 1 0 0 0-1-1H4z"/></svg>
+          Skills by Use Case
+        </a></li>
+        <li><a href="mcp.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-5 6s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H1zM11 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 1-.5-.5zm.5 2.5a.5.5 0 0 0 0 1h4a.5.5 0 0 0 0-1h-4zm2 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1h-2z"/></svg>
+          MCP Servers
+        </a></li>
+        <li><a href="plugins.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M6 0a.5.5 0 0 1 .5.5V3h3V.5a.5.5 0 0 1 1 0V3h1a.5.5 0 0 1 .5.5v3A3.5 3.5 0 0 1 8.5 10c-.002.434-.01.845-.04 1.22-.041.514-.126 1.003-.317 1.424a2.083 2.083 0 0 1-.97 1.028C6.725 13.9 6.169 14 5.5 14c-.998 0-1.61.33-1.960.67-.338.327-.54.77-.54 1.33a.5.5 0 0 1-1 0c0-.84.302-1.56.835-2.077.51-.496 1.247-.923 2.665-.923.498 0 .787-.07.988-.164.18-.084.305-.196.407-.42.14-.313.216-.766.253-1.253.028-.354.036-.742.038-1.163A2.5 2.5 0 0 1 4 6.5v-3a.5.5 0 0 1 .5-.5h1V.5A.5.5 0 0 1 6 0z"/></svg>
+          Plugins
+        </a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Context &amp; Commands</div>
+      <ul class="sidebar-nav">
+        <li><a href="context.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M0 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2H2a2 2 0 0 1-2-2V2z"/></svg>
+          Context &amp; Compact
+        </a></li>
+        <li><a href="statusline.html" class="active">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M0 1.5A1.5 1.5 0 0 1 1.5 0h13A1.5 1.5 0 0 1 16 1.5v2A1.5 1.5 0 0 1 14.5 5h-13A1.5 1.5 0 0 1 0 3.5v-2zm1.5-.5a.5.5 0 0 0-.5.5v2a.5.5 0 0 0 .5.5h13a.5.5 0 0 0 .5-.5v-2a.5.5 0 0 0-.5-.5h-13zM0 8a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9A.5.5 0 0 1 0 8zm0 2.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5zm0 2.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5z"/></svg>
+          Statusline
+        </a></li>
+        <li><a href="slash-commands.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h12zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2z"/><path d="M6.854 4.646a.5.5 0 0 1 0 .708L4.207 8l2.647 2.646a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 0 1 .708 0zm2.292 0a.5.5 0 0 0 0 .708L11.793 8l-2.647 2.646a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708 0z"/></svg>
+          Slash Commands
+        </a></li>
+        <li><a href="subagents.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v12l-5-2.5L3 14V2z"/></svg>
+          Sub Agents &amp; Fleet
+        </a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Dev Containers</div>
+      <ul class="sidebar-nav">
+        <li><a href="devcontainers.html">Overview</a></li>
+        <li><a href="devcontainers-windows.html">Windows</a></li>
+        <li><a href="devcontainers-mac.html">macOS</a></li>
+        <li><a href="devcontainers-linux.html">Linux</a></li>
+        <li><a href="devcontainers-isolation.html">Workload Isolation</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Reference</div>
+      <ul class="sidebar-nav">
+        <li><a href="mapping.html">Claude → Copilot Map</a></li>
+        <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">VS Code Setup</div>
+      <ul class="sidebar-nav">
+        <li><a href="vscode-setup.html">Install &amp; Configure</a></li>
+        <li><a href="vscode-extensions.html">Recommended Extensions</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Tutorials</div>
+      <ul class="sidebar-nav">
+        <li><a href="tutorial-1/index.html">Tutorial 1: Hello World</a></li>
+        <li><a href="tutorial-2/index.html">Tutorial 2: Jupyter Finance</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">AI Impact</div>
+      <ul class="sidebar-nav">
+        <li><a href="ai-impact.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+          Impact of AI
+        </a></li>
+        <li><a href="ai-fatigue.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z"/><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0z"/></svg>
+          Avoiding AI Fatigue
+        </a></li>
+        <li><a href="jr-developers.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1H7zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path fill-rule="evenodd" d="M5.216 14A2.238 2.238 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.325 6.325 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1h4.216z"/><path d="M4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>
+          Impact on Jr Devs
+        </a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- ── Main Content ──────────────────────────────────────── -->
+  <main class="main" id="main-content">
+    <div class="content">
+
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <a href="#">Context &amp; Commands</a>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-current">Statusline</span>
+      </nav>
+
+      <!-- Page Header -->
+      <header class="page-header animate-in">
+        <div class="page-eyebrow">Customization Tutorial</div>
+        <h1 class="page-title">Statusline</h1>
+        <p class="page-subtitle">
+          Build a live statusline that shows git branch, context usage, MCP servers,
+          active skills, and request count — refreshed after every turn.
+          Full step-by-step instructions for macOS, Linux, and Windows.
+        </p>
+        <div class="badge-row" style="margin-top:1.25rem;">
+          <span class="badge badge-green">🍎 macOS</span>
+          <span class="badge badge-purple">🐧 Linux</span>
+          <span class="badge badge-cyan">🪟 Windows</span>
+          <span class="badge badge-orange">bash · PowerShell</span>
+        </div>
+      </header>
+
+      <!-- Live preview -->
+      <div class="diagram-wrap animate-in animate-in-delay-1">
+        <div class="diagram-title">What You'll Build</div>
+        <div class="statusline-demo">
+          <div class="demo-terminal">
+            <span style="color:#58a6ff">›</span>
+            <span style="color:#8b949e"> Ask Copilot anything…</span>
+          </div>
+          <div class="demo-bar"><span class="c-green">🌿 main (2 mod)</span> | <span class="c-blue">🔌 3 MCP</span> | <span class="c-purple">💎 Req: 8</span> | 🤖 <span class="c-green">████████░░ 78%</span> (156000/200000)
+🛠️  Active Skills: pdf, xlsx, canvas-design</div>
+        </div>
+        <p class="diagram-caption">
+          The statusline refreshes after every turn. The context bar turns <span style="color:#d29922">yellow at 70%</span>
+          and <span style="color:#f85149">red at 90%</span> with a <code>/compact</code> reminder.
+        </p>
+      </div>
+
+      <!-- ── How It Works ─────────────────────────────────── -->
+      <h2 id="how-it-works">How It Works</h2>
+      <p>
+        Copilot CLI's statusline is powered by a <strong>script you write</strong>.
+        After every turn the CLI serializes the current session state to JSON, pipes it to your
+        script's <code>stdin</code>, and displays whatever your script writes to
+        <code>stdout</code> at the bottom of the terminal.
+      </p>
+
+      <div class="flow-row">
+        <div class="flow-box">Copilot finishes a turn</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-box">builds session JSON</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-box highlight">stdin → your script → stdout</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-box">shown as statusline</div>
+      </div>
+
+      <p>
+        Because it's just a script, you have full control: ANSI colour codes, emojis,
+        multi-line output, conditional logic, even calls to external tools — anything
+        your shell can do.
+      </p>
+
+      <!-- ── Available JSON Data ──────────────────────────── -->
+      <h2 id="json-data">Available Session Data</h2>
+      <p>
+        Copilot CLI pipes a JSON object to your script on every turn. Here are all the fields
+        you can access:
+      </p>
+
+      <table class="schema-table">
+        <thead>
+          <tr><th>JSON path</th><th>Type</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>.model.display_name</td>
+            <td>string</td>
+            <td>Active model name — e.g. <code>"claude-sonnet-4.5"</code></td>
+          </tr>
+          <tr>
+            <td>.context_window.used_percentage</td>
+            <td>number</td>
+            <td>Percent of context window consumed (0–100). Most actionable signal.</td>
+          </tr>
+          <tr>
+            <td>.context_window.tokens_used</td>
+            <td>number</td>
+            <td>Raw token count currently in context</td>
+          </tr>
+          <tr>
+            <td>.context_window.tokens_limit</td>
+            <td>number</td>
+            <td>Maximum token capacity of the active model</td>
+          </tr>
+          <tr>
+            <td>.cost.total_premium_requests</td>
+            <td>number</td>
+            <td>Premium requests consumed this session (each prompt = 1)</td>
+          </tr>
+          <tr>
+            <td>.mcp_servers</td>
+            <td>array</td>
+            <td>Connected MCP server objects — use <code>length</code> for the count</td>
+          </tr>
+          <tr>
+            <td>.active_skills[]</td>
+            <td>string[]</td>
+            <td>Names of skills currently active in this session</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-tip">
+        <span class="callout-icon">💡</span>
+        <div class="callout-body">
+          <div class="callout-title">Inspect the raw JSON</div>
+          <p class="callout-text">
+            Temporarily replace your statusline script with <code>cat &gt; /tmp/sl-debug.json</code>
+            to capture one turn's payload. Then explore it with
+            <code>cat /tmp/sl-debug.json | jq .</code> to discover all available fields.
+          </p>
+        </div>
+      </div>
+
+      <!-- ── Platform Tutorial ─────────────────────────────── -->
+      <h2 id="tutorial">Step-by-Step Tutorial</h2>
+
+      <!-- Tab bar -->
+      <div class="platform-tabs" role="tablist">
+        <button class="platform-tab active" role="tab" aria-selected="true"
+                onclick="switchTab(event,'mac')">🍎 macOS</button>
+        <button class="platform-tab"        role="tab" aria-selected="false"
+                onclick="switchTab(event,'linux')">🐧 Linux</button>
+        <button class="platform-tab"        role="tab" aria-selected="false"
+                onclick="switchTab(event,'win')">🪟 Windows</button>
+      </div>
+
+      <!-- ════════════════ macOS ════════════════ -->
+      <div id="panel-mac" class="platform-panel active">
+
+        <div class="step-card">
+          <div class="step-header"><span class="step-num">1</span><h3>Install <code>jq</code></h3></div>
+          <p>
+            The script uses <code>jq</code> to parse JSON. macOS does not ship it by default.
+            Install with <a href="https://brew.sh" target="_blank" rel="noopener">Homebrew</a>:
+          </p>
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">bash</span><button class="copy-btn">Copy</button></div>
+            <pre><code>brew install jq
+
+# Confirm
+jq --version   # jq-1.7 or later</code></pre>
+          </div>
+          <p>Don't have Homebrew? Install it first: <code>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</code></p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header"><span class="step-num">2</span><h3>Create the script file</h3></div>
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">bash</span><button class="copy-btn">Copy</button></div>
+            <pre><code>mkdir -p ~/.copilot
+touch ~/.copilot/statusline.sh
+
+# Open in your preferred editor:
+nano ~/.copilot/statusline.sh
+# or: code ~/.copilot/statusline.sh
+# or: open -e ~/.copilot/statusline.sh</code></pre>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header"><span class="step-num">3</span><h3>Paste the script</h3></div>
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">bash — ~/.copilot/statusline.sh</span><button class="copy-btn">Copy</button></div>
+            <pre><code>#!/bin/bash
+# Copilot CLI pipes session JSON to this script's stdin after every turn.
+session_json=$(cat)
+
+# Helper: extract a JSON value with jq, or return a default
+get_val() {
+  local val
+  val=$(echo "$session_json" | jq -r "$1" 2>/dev/null)
+  echo "${val:-$2}"
+}
+
+# ── 1. Session data from Copilot ──────────────────────────
+model=$(get_val '.model.display_name'             "Copilot")
+pct=$(get_val   '.context_window.used_percentage' "0")
+used=$(get_val  '.context_window.tokens_used'     "0")
+limit=$(get_val '.context_window.tokens_limit'    "0")
+reqs=$(get_val  '.cost.total_premium_requests'    "0")
+mcp=$(echo "$session_json" | jq '.mcp_servers | length' 2>/dev/null || echo "0")
+
+# Active skills joined as a comma-separated list
+skills=$(echo "$session_json" | jq -r '.active_skills[]?' 2>/dev/null | paste -sd "," -)
+skills_display="${skills:-none}"
+
+# ── 2. Local git info (not from Copilot JSON) ─────────────
+branch=$(git branch --show-current 2>/dev/null || echo "no-repo")
+dirty=$(git status --porcelain 2>/dev/null | wc -l | xargs)
+
+# ── 3. Colour thresholds for context bar ──────────────────
+NC="\e[0m"
+if   [ "$pct" -ge 90 ]; then COLOR="\e[1;31m"; PROMPT=" ⚠️  RUN /compact"
+elif [ "$pct" -ge 70 ]; then COLOR="\e[1;33m"; PROMPT=" ⚠️"
+else                          COLOR="\e[1;32m"; PROMPT=""
+fi
+
+# ── 4. Build visual progress bar (10 blocks = 100%) ───────
+filled=$((pct / 10))
+empty=$((10 - filled))
+bar=$(printf '█%.0s' $(seq 1 $filled 2>/dev/null))$(printf '░%.0s' $(seq 1 $empty 2>/dev/null))
+
+# ── 5. Output — two lines ─────────────────────────────────
+echo -e "🌿 $branch ($dirty mod) | 🔌 $mcp MCP | 💎 Req: $reqs | 🤖 $COLOR$bar$NC $pct% ($used/$limit)$PROMPT"
+echo -e "🛠️  Active Skills: $skills_display"</code></pre>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header"><span class="step-num">4</span><h3>Make the script executable</h3></div>
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">bash</span><button class="copy-btn">Copy</button></div>
+            <pre><code>chmod +x ~/.copilot/statusline.sh</code></pre>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header"><span class="step-num">5</span><h3>Test it standalone</h3></div>
+          <p>Feed it a sample JSON payload before wiring it up:</p>
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">bash</span><button class="copy-btn">Copy</button></div>
+            <pre><code>echo '{"model":{"display_name":"claude-sonnet-4.5"},"context_window":{"used_percentage":42,"tokens_used":84000,"tokens_limit":200000},"cost":{"total_premium_requests":5},"mcp_servers":[],"active_skills":["pdf","xlsx"]}' \
+  | ~/.copilot/statusline.sh</code></pre>
+          </div>
+          <p>You should see two coloured lines of output. Fix any errors before continuing.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header"><span class="step-num">6</span><h3>Register the script in <code>config.json</code></h3></div>
+          <p>
+            Open <code>~/.copilot/config.json</code> (create it if it doesn't exist) and add
+            the <code>statusLine</code> block. Use the <strong>full absolute path</strong> — the
+            tilde (<code>~</code>) is not expanded in JSON:
+          </p>
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">json — ~/.copilot/config.json</span><button class="copy-btn">Copy</button></div>
+            <pre><code>{
+  "statusLine": {
+    "type": "command",
+    "command": "/Users/YOUR_USERNAME/.copilot/statusline.sh"
+  }
+}</code></pre>
+          </div>
+          <p>
+            Find your exact home path: <code>echo $HOME</code>. If the file already has other
+            settings, add the <code>"statusLine"</code> key alongside them — don't replace the
+            whole file.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header"><span class="step-num">7</span><h3>Restart Copilot CLI</h3></div>
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">cli</span><button class="copy-btn">Copy</button></div>
+            <pre><code><span class="token-cmd">/restart</span></code></pre>
+          </div>
+          <p>Send any prompt — the statusline appears at the bottom after the first response.</p>
+        </div>
+
+      </div><!-- /panel-mac -->
+
+      <!-- ════════════════ Linux ════════════════ -->
+      <div id="panel-linux" class="platform-panel">
+
+        <div class="step-card">
+          <div class="step-header"><span class="step-num">1</span><h3>Install <code>jq</code></h3></div>
+          <p>Install with your distro's package manager:</p>
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">bash</span><button class="copy-btn">Copy</button></div>
+            <pre><code># Debian / Ubuntu
+sudo apt install -y jq
+
+# Fedora / RHEL / CentOS
+sudo dnf install -y jq
+
+# Arch Linux
+sudo pacman -S jq
+
+# Alpine Linux
+sudo apk add jq</code></pre>
+          </div>
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">bash</span><button class="copy-btn">Copy</button></div>
+            <pre><code>jq --version   # confirm: jq-1.6 or later</code></pre>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header"><span class="step-num">2</span><h3>Create the script file</h3></div>
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">bash</span><button class="copy-btn">Copy</button></div>
+            <pre><code>mkdir -p ~/.copilot
+nano ~/.copilot/statusline.sh
+# or: vim ~/.copilot/statusline.sh
+# or: code ~/.copilot/statusline.sh</code></pre>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header"><span class="step-num">3</span><h3>Paste the script</h3></div>
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">bash — ~/.copilot/statusline.sh</span><button class="copy-btn">Copy</button></div>
+            <pre><code>#!/bin/bash
+# Copilot CLI pipes session JSON to this script's stdin after every turn.
+session_json=$(cat)
+
+# Helper: extract a JSON value with jq, or return a default
+get_val() {
+  local val
+  val=$(echo "$session_json" | jq -r "$1" 2>/dev/null)
+  echo "${val:-$2}"
+}
+
+# ── 1. Session data from Copilot ──────────────────────────
+model=$(get_val '.model.display_name'             "Copilot")
+pct=$(get_val   '.context_window.used_percentage' "0")
+used=$(get_val  '.context_window.tokens_used'     "0")
+limit=$(get_val '.context_window.tokens_limit'    "0")
+reqs=$(get_val  '.cost.total_premium_requests'    "0")
+mcp=$(echo "$session_json" | jq '.mcp_servers | length' 2>/dev/null || echo "0")
+
+# Active skills joined as a comma-separated list
+skills=$(echo "$session_json" | jq -r '.active_skills[]?' 2>/dev/null | paste -sd "," -)
+skills_display="${skills:-none}"
+
+# ── 2. Local git info (not from Copilot JSON) ─────────────
+branch=$(git branch --show-current 2>/dev/null || echo "no-repo")
+dirty=$(git status --porcelain 2>/dev/null | wc -l | xargs)
+
+# ── 3. Colour thresholds for context bar ──────────────────
+NC="\e[0m"
+if   [ "$pct" -ge 90 ]; then COLOR="\e[1;31m"; PROMPT=" ⚠️  RUN /compact"
+elif [ "$pct" -ge 70 ]; then COLOR="\e[1;33m"; PROMPT=" ⚠️"
+else                          COLOR="\e[1;32m"; PROMPT=""
+fi
+
+# ── 4. Build visual progress bar (10 blocks = 100%) ───────
+filled=$((pct / 10))
+empty=$((10 - filled))
+bar=$(printf '█%.0s' $(seq 1 $filled 2>/dev/null))$(printf '░%.0s' $(seq 1 $empty 2>/dev/null))
+
+# ── 5. Output — two lines ─────────────────────────────────
+echo -e "🌿 $branch ($dirty mod) | 🔌 $mcp MCP | 💎 Req: $reqs | 🤖 $COLOR$bar$NC $pct% ($used/$limit)$PROMPT"
+echo -e "🛠️  Active Skills: $skills_display"</code></pre>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header"><span class="step-num">4</span><h3>Make the script executable</h3></div>
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">bash</span><button class="copy-btn">Copy</button></div>
+            <pre><code>chmod +x ~/.copilot/statusline.sh</code></pre>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header"><span class="step-num">5</span><h3>Test it standalone</h3></div>
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">bash</span><button class="copy-btn">Copy</button></div>
+            <pre><code>echo '{"model":{"display_name":"claude-sonnet-4.5"},"context_window":{"used_percentage":42,"tokens_used":84000,"tokens_limit":200000},"cost":{"total_premium_requests":5},"mcp_servers":[],"active_skills":["pdf","xlsx"]}' \
+  | ~/.copilot/statusline.sh</code></pre>
+          </div>
+          <p>You should see two coloured lines. Fix any errors before continuing.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header"><span class="step-num">6</span><h3>Register the script in <code>config.json</code></h3></div>
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">json — ~/.copilot/config.json</span><button class="copy-btn">Copy</button></div>
+            <pre><code>{
+  "statusLine": {
+    "type": "command",
+    "command": "/home/YOUR_USERNAME/.copilot/statusline.sh"
+  }
+}</code></pre>
+          </div>
+          <p>
+            Use <code>echo $HOME</code> to find your exact home path. Add the key alongside
+            any existing settings — don't overwrite the whole file.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header"><span class="step-num">7</span><h3>Restart Copilot CLI</h3></div>
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">cli</span><button class="copy-btn">Copy</button></div>
+            <pre><code><span class="token-cmd">/restart</span></code></pre>
+          </div>
+          <p>Send any prompt — the statusline appears at the bottom after the first response.</p>
+        </div>
+
+      </div><!-- /panel-linux -->
+
+      <!-- ════════════════ Windows ════════════════ -->
+      <div id="panel-win" class="platform-panel">
+
+        <div class="callout callout-info">
+          <span class="callout-icon">🪟</span>
+          <div class="callout-body">
+            <div class="callout-title">Prerequisite: PowerShell 6+ (pwsh)</div>
+            <p class="callout-text">
+              Copilot CLI on Windows requires <strong>PowerShell 6+</strong>.
+              Check your version: <code>pwsh --version</code>. If needed, install it:
+              <code>winget install Microsoft.PowerShell</code>
+            </p>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header"><span class="step-num">1</span><h3>Create the <code>.copilot</code> folder</h3></div>
+          <p>Open <strong>PowerShell 6+</strong> (pwsh) and run:</p>
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">powershell</span><button class="copy-btn">Copy</button></div>
+            <pre><code>New-Item -ItemType Directory -Force "$env:USERPROFILE\.copilot"</code></pre>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header"><span class="step-num">2</span><h3>Create the script file</h3></div>
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">powershell</span><button class="copy-btn">Copy</button></div>
+            <pre><code>notepad "$env:USERPROFILE\.copilot\statusline.ps1"
+# or: code "$env:USERPROFILE\.copilot\statusline.ps1"</code></pre>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header"><span class="step-num">3</span><h3>Paste the script</h3></div>
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">powershell — ~\.copilot\statusline.ps1</span><button class="copy-btn">Copy</button></div>
+            <pre><code># Copilot CLI pipes session JSON to stdin after every turn.
+
+# ── 1. Read and parse JSON ─────────────────────────────────
+$raw     = [Console]::In.ReadToEnd()
+$session = $raw | ConvertFrom-Json
+
+# ── 2. Extract session data ────────────────────────────────
+$model  = if ($session.model.display_name)           { $session.model.display_name }           else { "Copilot" }
+$pct    = [int]($session.context_window.used_percentage  ?? 0)
+$used   = $session.context_window.tokens_used            ?? 0
+$limit  = $session.context_window.tokens_limit           ?? 0
+$reqs   = $session.cost.total_premium_requests           ?? 0
+$mcp    = if ($session.mcp_servers)                  { $session.mcp_servers.Count }            else { 0 }
+$skills = if ($session.active_skills -and $session.active_skills.Count -gt 0) {
+              $session.active_skills -join ", "
+          } else { "none" }
+
+# ── 3. Local git info ──────────────────────────────────────
+try {
+    $branch = (git branch --show-current 2>$null).Trim()
+    if (-not $branch) { $branch = "no-repo" }
+    $dirty = (git status --porcelain 2>$null | Measure-Object -Line).Lines
+} catch {
+    $branch = "no-repo"
+    $dirty  = 0
+}
+
+# ── 4. ANSI colours (Windows Terminal / VS Code terminal) ──
+$ESC    = [char]27
+$GREEN  = "$ESC[1;32m"
+$YELLOW = "$ESC[1;33m"
+$RED    = "$ESC[1;31m"
+$NC     = "$ESC[0m"
+
+$color = if ($pct -ge 90) { $RED } elseif ($pct -ge 70) { $YELLOW } else { $GREEN }
+$alert = if ($pct -ge 90) { " ⚠️  RUN /compact" } elseif ($pct -ge 70) { " ⚠️" } else { "" }
+
+# ── 5. Build visual progress bar ──────────────────────────
+$filled = [Math]::Floor($pct / 10)
+$bar    = ("█" * $filled) + ("░" * (10 - $filled))
+
+# ── 6. Output — two lines ─────────────────────────────────
+Write-Host "🌿 $branch ($dirty mod) | 🔌 $mcp MCP | 💎 Req: $reqs | 🤖 $color$bar$NC $pct% ($used/$limit)$alert"
+Write-Host "🛠️  Active Skills: $skills"</code></pre>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header"><span class="step-num">4</span><h3>Allow local scripts to run</h3></div>
+          <p>
+            PowerShell's default execution policy blocks unsigned scripts.
+            Allow scripts for your account (run once):
+          </p>
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">powershell</span><button class="copy-btn">Copy</button></div>
+            <pre><code>Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser</code></pre>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header"><span class="step-num">5</span><h3>Test the script standalone</h3></div>
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">powershell</span><button class="copy-btn">Copy</button></div>
+            <pre><code>'{"model":{"display_name":"claude-sonnet-4.5"},"context_window":{"used_percentage":42,"tokens_used":84000,"tokens_limit":200000},"cost":{"total_premium_requests":5},"mcp_servers":[],"active_skills":["pdf","xlsx"]}' | pwsh "$env:USERPROFILE\.copilot\statusline.ps1"</code></pre>
+          </div>
+          <p>You should see two lines of output. Fix any errors before continuing.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header"><span class="step-num">6</span><h3>Register the script in <code>config.json</code></h3></div>
+          <p>
+            Open <code>%USERPROFILE%\.copilot\config.json</code> (create if needed).
+            Use <strong>double backslashes</strong> in the path:
+          </p>
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">json — %USERPROFILE%\.copilot\config.json</span><button class="copy-btn">Copy</button></div>
+            <pre><code>{
+  "statusLine": {
+    "type": "command",
+    "command": "pwsh -File C:\\Users\\YOUR_USERNAME\\.copilot\\statusline.ps1"
+  }
+}</code></pre>
+          </div>
+          <p>Get your exact path: <code>Write-Host $env:USERPROFILE</code></p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header"><span class="step-num">7</span><h3>Restart Copilot CLI</h3></div>
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">cli</span><button class="copy-btn">Copy</button></div>
+            <pre><code><span class="token-cmd">/restart</span></code></pre>
+          </div>
+          <p>Send any prompt — the statusline appears at the bottom after the first response.</p>
+        </div>
+
+        <div class="callout callout-warn">
+          <span class="callout-icon">⚠️</span>
+          <div class="callout-body">
+            <div class="callout-title">ANSI colours require Windows Terminal or VS Code</div>
+            <p class="callout-text">
+              The colour escape codes work in <strong>Windows Terminal</strong> and the
+              <strong>VS Code integrated terminal</strong>. In legacy <code>cmd.exe</code>
+              or old PowerShell hosts they print as raw characters.
+              Remove the <code>$color</code> and <code>$NC</code> variables from the script
+              for plain-text output on those hosts.
+            </p>
+          </div>
+        </div>
+
+      </div><!-- /panel-win -->
+
+      <!-- ── Customization Ideas ───────────────────────────── -->
+      <h2 id="customize">Customization Ideas</h2>
+      <p>Once the basic script is working, extend it with any of these additions:</p>
+
+      <h3>Show the active model name</h3>
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">bash</span><button class="copy-btn">Copy</button></div>
+        <pre><code># Prepend model to the first output line
+echo -e "🤖 $model | 🌿 $branch | 🔌 $mcp MCP | $COLOR$bar$NC $pct%$PROMPT"</code></pre>
+      </div>
+
+      <h3>Estimate session cost</h3>
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">bash</span><button class="copy-btn">Copy</button></div>
+        <pre><code># Rough estimate at $0.01 per premium request (requires bc)
+cost=$(echo "scale=2; $reqs * 0.01" | bc 2>/dev/null || echo "?")
+echo -e "💎 Req: $reqs (~\$$cost) | ..."</code></pre>
+      </div>
+
+      <h3>Flag uncommitted changes prominently</h3>
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">bash</span><button class="copy-btn">Copy</button></div>
+        <pre><code>dirty_flag=""
+[ "$dirty" -gt 0 ] &amp;&amp; dirty_flag=" \e[1;33m*${dirty}\e[0m"
+echo -e "🌿 $branch$dirty_flag | ..."</code></pre>
+      </div>
+
+      <h3>Show elapsed session time</h3>
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">bash</span><button class="copy-btn">Copy</button></div>
+        <pre><code># Write a start timestamp on first run
+STAMP="/tmp/copilot-session-start-$$"
+[ ! -f "$STAMP" ] &amp;&amp; date +%s &gt; "$STAMP"
+elapsed=$(( ( $(date +%s) - $(cat "$STAMP") ) / 60 ))
+echo -e "⏱ ${elapsed}m | ..."</code></pre>
+      </div>
+
+      <h3>Add a second line for MCP server names</h3>
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">bash</span><button class="copy-btn">Copy</button></div>
+        <pre><code>mcp_names=$(echo "$session_json" | jq -r '.mcp_servers[].name?' 2>/dev/null | paste -sd "," -)
+echo -e "🔌 MCP: ${mcp_names:-none}"</code></pre>
+      </div>
+
+      <!-- ── Troubleshooting ──────────────────────────────── -->
+      <h2 id="troubleshoot">Troubleshooting</h2>
+
+      <h3>No statusline appears after /restart</h3>
+      <ul>
+        <li>Confirm the <code>command</code> path in <code>config.json</code> is <strong>absolute</strong> — no tilde (<code>~</code>)</li>
+        <li>Check the config key is exactly <code>"statusLine"</code> (capital L, not <code>"statusline"</code>)</li>
+        <li>Check the script is executable: <code>ls -la ~/.copilot/statusline.sh</code></li>
+        <li>Run the script manually: <code>echo '{}' | ~/.copilot/statusline.sh</code> — it should print something even with empty JSON</li>
+      </ul>
+
+      <h3><code>jq: command not found</code></h3>
+      <ul>
+        <li>Install <code>jq</code> for your platform (see Step 1)</li>
+        <li>Confirm it's on <code>PATH</code>: <code>which jq</code></li>
+        <li>If jq is in a non-standard location, use the full path in the script: <code>/opt/homebrew/bin/jq</code></li>
+      </ul>
+
+      <h3>Windows: raw escape characters instead of colors</h3>
+      <ul>
+        <li>Run Copilot CLI inside <strong>Windows Terminal</strong> or the <strong>VS Code terminal</strong></li>
+        <li>Or remove the <code>$ESC</code> color variables from the PowerShell script for plain-text output</li>
+      </ul>
+
+      <h3>Script exits silently with a blank statusline</h3>
+      <p>Redirect stderr to a log file temporarily:</p>
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">bash</span><button class="copy-btn">Copy</button></div>
+        <pre><code># Add to the very top of statusline.sh:
+exec 2&gt;&gt;/tmp/statusline-errors.log
+
+# Then after a turn, check for errors:
+cat /tmp/statusline-errors.log</code></pre>
+      </div>
+
+      <h3>PowerShell: <code>??</code> operator not recognized</h3>
+      <p>
+        The null-coalescing operator <code>??</code> requires PowerShell 7+. On PowerShell 6,
+        replace lines like <code>$pct = [int]($session.context_window.used_percentage ?? 0)</code>
+        with:
+      </p>
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">powershell</span><button class="copy-btn">Copy</button></div>
+        <pre><code>$pct = if ($null -ne $session.context_window.used_percentage) { [int]$session.context_window.used_percentage } else { 0 }</code></pre>
+      </div>
+
+      <!-- ── Page nav ──────────────────────────────────────── -->
+      <nav class="page-nav">
+        <a href="context.html" class="page-nav-link">
+          <span class="page-nav-label">← Previous</span>
+          <span class="page-nav-title">Context &amp; Compact</span>
+        </a>
+        <a href="slash-commands.html" class="page-nav-link page-nav-link--next">
+          <span class="page-nav-label">Next →</span>
+          <span class="page-nav-title">Slash Commands</span>
+        </a>
+      </nav>
+
+    </div><!-- /content -->
+
+    <footer class="footer">
+      <span>GitHub Copilot CLI Training Guide</span>
+      <span>Not affiliated with GitHub · <a href="https://docs.github.com/copilot" target="_blank">Official Docs ↗</a></span>
+    </footer>
+  </main>
+
+</div><!-- /layout -->
+
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  window.mermaid = mermaid;
+  window.dispatchEvent(new Event('mermaid-ready'));
+</script>
+<script src="js/site.js"></script>
+<script>
+  function switchTab(event, platform) {
+    document.querySelectorAll('.platform-tab').forEach(function(t) {
+      t.classList.remove('active');
+      t.setAttribute('aria-selected', 'false');
+    });
+    document.querySelectorAll('.platform-panel').forEach(function(p) {
+      p.classList.remove('active');
+    });
+    event.currentTarget.classList.add('active');
+    event.currentTarget.setAttribute('aria-selected', 'true');
+    document.getElementById('panel-' + platform).classList.add('active');
+  }
+</script>
+
+</body>
+</html>

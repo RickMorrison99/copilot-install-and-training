@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logic Layer — Linux — Tutorial 1 — GitHub Copilot CLI Training</title>
+  <script>(function(){var t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.classList.add(t);})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/style.css" />
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to content</a>
+<div class="reading-progress" id="reading-progress"></div>
+<header class="nav">
+  <button class="nav-menu-btn" id="menu-btn" aria-label="Toggle menu">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  <a href="../../index.html" class="nav-logo">
+    <img src="../../images/Rogers_logo-OG.png" alt="Rogers" />
+    <span class="nav-logo-divider" aria-hidden="true"></span>
+    <span class="nav-logo-title">Copilot CLI Guide</span>
+  </a>
+  <div class="nav-spacer"></div>
+  <ul class="nav-links">
+    <li><a href="../../index.html">Home</a></li>
+    <li><a href="../../getting-started.html">Get Started</a></li>
+    <li><a href="../../mapping.html">Claude → Copilot</a></li>
+    <li><a href="../../cheatsheet.html">Cheatsheet</a></li>
+    <li><a href="https://docs.github.com/copilot" target="_blank" rel="noopener">Docs ↗</a></li>
+  </ul>
+  <button id="theme-btn" onclick="toggleTheme()" aria-label="Switch to light mode" title="Toggle light/dark mode">
+    <span class="theme-toggle-track" aria-hidden="true">
+      <span class="theme-toggle-thumb"></span>
+    </span>
+  </button>
+</header>
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <nav>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Home</div>
+        <ul class="sidebar-nav">
+          <li><a href="../../index.html">← Main Site</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Tutorial 1</div>
+        <ul class="sidebar-nav">
+          <li><a href="../index.html">Overview</a></li>
+          <li><a href="../architecture.html">Architecture</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">🪟 Windows Guide</div>
+        <ul class="sidebar-nav">
+          <li><a href="../windows/index.html">Hub</a></li>
+          <li><a href="../windows/1-prerequisites.html">1. Prerequisites</a></li>
+          <li><a href="../windows/2-minikube.html">2. Minikube Setup</a></li>
+          <li><a href="../windows/3-database.html">3. Database Layer</a></li>
+          <li><a href="../windows/4-logic.html">4. Logic Layer</a></li>
+          <li><a href="../windows/5-ui.html">5. UI Layer</a></li>
+          <li><a href="../windows/6-observability.html">6. Observability</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">🍎 macOS Guide</div>
+        <ul class="sidebar-nav">
+          <li><a href="../mac/index.html">Hub</a></li>
+          <li><a href="../mac/1-prerequisites.html">1. Prerequisites</a></li>
+          <li><a href="../mac/2-minikube.html">2. Minikube Setup</a></li>
+          <li><a href="../mac/3-database.html">3. Database Layer</a></li>
+          <li><a href="../mac/4-logic.html">4. Logic Layer</a></li>
+          <li><a href="../mac/5-ui.html">5. UI Layer</a></li>
+          <li><a href="../mac/6-observability.html">6. Observability</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">🐧 Linux Guide</div>
+        <ul class="sidebar-nav">
+          <li><a href="../linux/index.html">Hub</a></li>
+          <li><a href="../linux/1-prerequisites.html">1. Prerequisites</a></li>
+          <li><a href="../linux/2-minikube.html">2. Minikube Setup</a></li>
+          <li><a href="../linux/3-database.html">3. Database Layer</a></li>
+          <li><a href="../linux/4-logic.html" class="active">4. Logic Layer</a></li>
+          <li><a href="../linux/5-ui.html">5. UI Layer</a></li>
+          <li><a href="../linux/6-observability.html">6. Observability</a></li>
+        </ul>
+      </div>
+    </nav>
+  </aside>
+  <main class="main" id="main-content">
+    <div class="content">
+
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <a href="../index.html">Tutorial 1</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <a href="../linux/index.html">Linux</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span class="breadcrumb-current">Logic Layer</span>
+      </nav>
+
+      <div class="page-header animate-in">
+        <div class="page-eyebrow">Tutorial 1 · Linux · Step 4</div>
+        <h1 class="page-title">Logic Layer</h1>
+        <p class="page-subtitle">Build and deploy the FastAPI backend with OpenTelemetry instrumentation</p>
+        <div class="badge-row">
+          <span class="badge badge-purple">Step 4 of 6</span>
+          <span class="badge badge-cyan">FastAPI</span>
+          <span class="badge badge-green">OpenTelemetry</span>
+        </div>
+      </div>
+
+      <div class="callout callout-info">
+        <span class="callout-icon">ℹ️</span>
+        <div class="callout-body">
+          <div class="callout-title">Point Docker to minikube</div>
+          <div class="callout-text">Before building the image, point your shell at minikube's Docker daemon so the image is available to Kubernetes: <code>eval $(minikube docker-env)</code></div>
+        </div>
+      </div>
+
+      <h2>Project Structure</h2>
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="lang-badge">text</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code>api/
+├── main.py
+├── requirements.txt
+└── Dockerfile</code></pre>
+      </div>
+
+      <h2>main.py — FastAPI Application</h2>
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="lang-badge">python</span>
+          <span>main.py</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code>from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+import psycopg2
+import os
+from opentelemetry import trace
+from opentelemetry.instrumentation.fastapi import FastAPIInstrumentor
+from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.trace.export import BatchSpanProcessor
+from opentelemetry.exporter.otlp.proto.grpc.trace_exporter import OTLPSpanExporter
+from opentelemetry.sdk.resources import Resource
+
+# Configure OpenTelemetry
+resource = Resource.create({"service.name": "tutorial-api"})
+provider = TracerProvider(resource=resource)
+otlp_exporter = OTLPSpanExporter(
+    endpoint=os.getenv("OTEL_EXPORTER_OTLP_ENDPOINT", "http://jaeger-collector:4317"),
+    insecure=True
+)
+provider.add_span_processor(BatchSpanProcessor(otlp_exporter))
+trace.set_tracer_provider(provider)
+
+app = FastAPI(title="Tutorial API")
+FastAPIInstrumentor.instrument_app(app)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+def get_db():
+    return psycopg2.connect(
+        host=os.getenv("DB_HOST", "postgres-postgresql"),
+        database=os.getenv("DB_NAME", "appdb"),
+        user=os.getenv("DB_USER", "postgres"),
+        password=os.getenv("DB_PASSWORD", "postgres")
+    )
+
+@app.get("/health")
+def health():
+    return {"status": "ok", "service": "tutorial-api"}
+
+@app.get("/items")
+def list_items():
+    tracer = trace.get_tracer(__name__)
+    with tracer.start_as_current_span("list_items"):
+        conn = get_db()
+        cur = conn.cursor()
+        cur.execute("SELECT id, name, description, price FROM items ORDER BY id")
+        rows = cur.fetchall()
+        conn.close()
+        return [{"id": r[0], "name": r[1], "description": r[2], "price": float(r[3])} for r in rows]
+
+@app.get("/items/{item_id}")
+def get_item(item_id: int):
+    tracer = trace.get_tracer(__name__)
+    with tracer.start_as_current_span("get_item"):
+        conn = get_db()
+        cur = conn.cursor()
+        cur.execute("SELECT id, name, description, price FROM items WHERE id = %s", (item_id,))
+        row = cur.fetchone()
+        conn.close()
+        if not row:
+            raise HTTPException(status_code=404, detail="Item not found")
+        return {"id": row[0], "name": row[1], "description": row[2], "price": float(row[3])}</code></pre>
+      </div>
+
+      <h2>requirements.txt</h2>
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="lang-badge">text</span>
+          <span>requirements.txt</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code>fastapi==0.109.2
+uvicorn[standard]==0.27.1
+psycopg2-binary==2.9.9
+opentelemetry-api==1.22.0
+opentelemetry-sdk==1.22.0
+opentelemetry-instrumentation-fastapi==0.43b0
+opentelemetry-exporter-otlp-proto-grpc==1.22.0</code></pre>
+      </div>
+
+      <h2>Dockerfile</h2>
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="lang-badge">dockerfile</span>
+          <span>Dockerfile</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code>FROM python:3.11-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY main.py .
+EXPOSE 8000
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]</code></pre>
+      </div>
+
+      <h2>Build and Push to minikube</h2>
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="lang-badge">bash</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code># Point Docker at minikube's daemon
+eval $(minikube docker-env)
+
+# Build the image
+docker build -t tutorial-api:v1 ./api</code></pre>
+      </div>
+
+      <h2>Kubernetes Deployment</h2>
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="lang-badge">yaml</span>
+          <span>api-deployment.yaml</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tutorial-api
+  namespace: tutorial-1
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: tutorial-api
+  template:
+    metadata:
+      labels:
+        app: tutorial-api
+    spec:
+      containers:
+      - name: api
+        image: tutorial-api:v1
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 8000
+        env:
+        - name: DB_HOST
+          value: postgres-postgresql
+        - name: DB_NAME
+          value: appdb
+        - name: DB_USER
+          value: postgres
+        - name: DB_PASSWORD
+          value: postgres
+        - name: OTEL_EXPORTER_OTLP_ENDPOINT
+          value: http://jaeger-collector:4317
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 5
+          periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tutorial-api
+  namespace: tutorial-1
+spec:
+  selector:
+    app: tutorial-api
+  ports:
+  - port: 8000
+    targetPort: 8000</code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="lang-badge">bash</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code>kubectl apply -f api-deployment.yaml
+kubectl rollout status deployment/tutorial-api</code></pre>
+      </div>
+
+      <h2>Verify the API</h2>
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="lang-badge">bash</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code># Port-forward to test locally
+kubectl port-forward svc/tutorial-api 8000:8000 &amp;
+
+# Test the endpoints
+curl http://localhost:8000/health
+curl http://localhost:8000/items</code></pre>
+      </div>
+
+      <nav class="page-nav" aria-label="Page navigation">
+        <a href="3-database.html" class="page-nav-link">← Database Layer</a>
+        <a href="5-ui.html" class="page-nav-link page-nav-link--next">UI Layer →</a>
+      </nav>
+
+    </div>
+    <footer class="footer">
+      <span>GitHub Copilot CLI Training Guide</span>
+      <span>Not affiliated with GitHub · <a href="https://docs.github.com/copilot" target="_blank">Official Docs</a></span>
+    </footer>
+  </main>
+</div>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  window.mermaid = mermaid;
+  window.dispatchEvent(new Event('mermaid-ready'));
+</script>
+<script src="../../js/site.js"></script>
+</body>
+</html>

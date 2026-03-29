@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Impact of AI on Software Development — GitHub Copilot CLI Training</title>
+  <script>/* Inline theme init — runs before first paint to prevent flash */
+  (function(){var t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.classList.add(t);})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .article-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .article-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .article-card-emoji {
+      font-size: 2rem;
+      line-height: 1;
+    }
+    .article-card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0;
+    }
+    .article-card-source {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .article-card-summary {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin: 0;
+      flex: 1;
+    }
+    .article-card-footer {
+      margin-top: 0.5rem;
+    }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .sources-section ol {
+      padding-left: 1.25rem;
+    }
+    .sources-section li {
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    .sources-section a {
+      color: var(--accent);
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Skip link -->
+<a href="#main-content" class="skip-link">Skip to content</a>
+<!-- Reading progress -->
+<div class="reading-progress" id="reading-progress"></div>
+
+<!-- ── Top Nav ──────────────────────────────────────────── -->
+<header class="nav">
+  <button class="nav-menu-btn" id="menu-btn" aria-label="Toggle menu">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  <a href="index.html" class="nav-logo">
+    <img src="images/Rogers_logo-OG.png" alt="Rogers" />
+    <span class="nav-logo-divider" aria-hidden="true"></span>
+    <span class="nav-logo-title">Copilot CLI Guide</span>
+  </a>
+  <div class="nav-spacer"></div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="getting-started.html">Get Started</a></li>
+    <li><a href="mapping.html">Claude → Copilot</a></li>
+    <li><a href="cheatsheet.html">Cheatsheet</a></li>
+    <li><a href="https://docs.github.com/copilot" target="_blank" rel="noopener">Docs ↗</a></li>
+  </ul>
+  <button id="theme-btn" onclick="toggleTheme()" aria-label="Switch to light mode" title="Toggle light/dark mode">
+    <span class="theme-toggle-track" aria-hidden="true">
+      <span class="theme-toggle-thumb"></span>
+    </span>
+  </button>
+</header>
+
+<!-- Sidebar scrim for mobile -->
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+
+<div class="layout">
+
+
+
+  <!-- ── Sidebar ──────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Home</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4.5a.5.5 0 0 0 .5-.5v-4h2v4a.5.5 0 0 0 .5.5H14a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.354 1.146z"/></svg>
+          Home
+        </a></li>
+      </ul>
+    </div>
+
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Getting Started</div>
+      <ul class="sidebar-nav">
+        <li><a href="getting-started.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zM4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 1 0-.708.708L10.293 7.5H4.5z"/></svg>
+          Installation
+        </a></li>
+        <li><a href="instructions.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M14.5 3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h13zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2h-13z"/><path d="M3 5.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5zM3 8a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9A.5.5 0 0 1 3 8zm0 2.5a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5z"/></svg>
+          Instructions Files
+        </a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Core Features</div>
+      <ul class="sidebar-nav">
+        <li><a href="permissions.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2zm3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/></svg>
+          Permissions
+        </a></li>
+        <li><a href="plan-mode.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M1.5 0A1.5 1.5 0 0 0 0 1.5V13a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V1.5A1.5 1.5 0 0 0 14.5 0h-13zm1 2h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1 0-1zm0 3h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1 0-1zm0 3h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1 0-1z"/></svg>
+          Plan Mode
+        </a></li>
+        <li><a href="rewind.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 3a5 5 0 1 1-4.546 2.914.5.5 0 0 0-.908-.417A6 6 0 1 0 8 2v1z"/><path d="M8 4.466V.534a.25.25 0 0 0-.41-.192L5.23 2.308a.25.25 0 0 0 0 .384l2.36 1.966A.25.25 0 0 0 8 4.466z"/></svg>
+          Rewind &amp; Undo
+        </a></li>
+        <li><a href="skills.html" class="active">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M9.405 1.05c-.413-1.4-2.397-1.4-2.81 0l-.1.34a1.464 1.464 0 0 1-2.105.872l-.31-.17c-1.283-.698-2.686.705-1.987 1.987l.169.311c.446.82.023 1.841-.872 2.105l-.34.1c-1.4.413-1.4 2.397 0 2.81l.34.1a1.464 1.464 0 0 1 .872 2.105l-.17.31c-.698 1.283.705 2.686 1.987 1.987l.311-.169a1.464 1.464 0 0 1 2.105.872l.1.34c.413 1.4 2.397 1.4 2.81 0l.1-.34a1.464 1.464 0 0 1 2.105-.872l.31.17c1.283.698 2.686-.705 1.987-1.987l-.169-.311a1.464 1.464 0 0 1 .872-2.105l.34-.1c1.4-.413 1.4-2.397 0-2.81l-.34-.1a1.464 1.464 0 0 1-.872-2.105l.17-.31c.698-1.283-.705-2.686-1.987-1.987l-.311.169a1.464 1.464 0 0 1-2.105-.872l-.1-.34zM8 10.93a2.929 2.929 0 1 1 0-5.86 2.929 2.929 0 0 1 0 5.858z"/></svg>
+          Skills
+        </a></li>
+        <li><a href="skills-by-use-case.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v13.5a.5.5 0 0 1-.777.416L8 13.101l-5.223 2.815A.5.5 0 0 1 2 15.5V2zm2-1a1 1 0 0 0-1 1v12.566l4.723-2.482a.5.5 0 0 1 .554 0L13 14.566V2a1 1 0 0 0-1-1H4z"/></svg>
+          Skills by Use Case
+        </a></li>
+        <li><a href="mcp.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-5 6s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H1zM11 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 1-.5-.5zm.5 2.5a.5.5 0 0 0 0 1h4a.5.5 0 0 0 0-1h-4zm2 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1h-2z"/></svg>
+          MCP Servers
+        </a></li>
+        <li><a href="plugins.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M6 0a.5.5 0 0 1 .5.5V3h3V.5a.5.5 0 0 1 1 0V3h1a.5.5 0 0 1 .5.5v3A3.5 3.5 0 0 1 8.5 10c-.002.434-.01.845-.04 1.22-.041.514-.126 1.003-.317 1.424a2.083 2.083 0 0 1-.97 1.028C6.725 13.9 6.169 14 5.5 14c-.998 0-1.61.33-1.960.67-.338.327-.54.77-.54 1.33a.5.5 0 0 1-1 0c0-.84.302-1.56.835-2.077.51-.496 1.247-.923 2.665-.923.498 0 .787-.07.988-.164.18-.084.305-.196.407-.42.14-.313.216-.766.253-1.253.028-.354.036-.742.038-1.163A2.5 2.5 0 0 1 4 6.5v-3a.5.5 0 0 1 .5-.5h1V.5A.5.5 0 0 1 6 0z"/></svg>
+          Plugins
+        </a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Context &amp; Commands</div>
+      <ul class="sidebar-nav">
+        <li><a href="context.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M0 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2H2a2 2 0 0 1-2-2V2z"/></svg>
+          Context &amp; Compact
+        </a></li>
+        <li><a href="slash-commands.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h12zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2z"/><path d="M6.854 4.646a.5.5 0 0 1 0 .708L4.207 8l2.647 2.646a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 0 1 .708 0zm2.292 0a.5.5 0 0 0 0 .708L11.793 8l-2.647 2.646a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708 0z"/></svg>
+          Slash Commands
+        </a></li>
+        <li><a href="subagents.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v12l-5-2.5L3 14V2z"/></svg>
+          Sub Agents &amp; Fleet
+        </a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Dev Containers</div>
+      <ul class="sidebar-nav">
+        <li><a href="devcontainers.html">Overview</a></li>
+        <li><a href="devcontainers-windows.html">Windows</a></li>
+        <li><a href="devcontainers-mac.html">macOS</a></li>
+        <li><a href="devcontainers-linux.html">Linux</a></li>
+        <li><a href="devcontainers-isolation.html">Workload Isolation</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Reference</div>
+      <ul class="sidebar-nav">
+        <li><a href="mapping.html">Claude → Copilot Map</a></li>
+        <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">VS Code Setup</div>
+      <ul class="sidebar-nav">
+        <li><a href="vscode-setup.html">Install &amp; Configure</a></li>
+        <li><a href="vscode-extensions.html">Recommended Extensions</a></li>
+      </ul>
+    </div>
+
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Tutorials</div>
+      <ul class="sidebar-nav">
+        <li><a href="tutorial-1/index.html">Tutorial 1: Hello World</a></li>
+        <li><a href="tutorial-2/index.html">Tutorial 2: Jupyter Finance</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">AI Impact</div>
+      <ul class="sidebar-nav">
+        <li><a href="ai-impact.html" class="active">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+          Impact of AI
+        </a></li>
+        <li><a href="ai-fatigue.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z"/><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0z"/></svg>
+          Avoiding AI Fatigue
+        </a></li>
+        <li><a href="jr-developers.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1H7zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path fill-rule="evenodd" d="M5.216 14A2.238 2.238 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.325 6.325 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1h4.216z"/><path d="M4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>
+          Impact on Jr Devs
+        </a></li>
+      </ul>
+    </div>
+
+  
+    <div class="sidebar-section">
+      <div class="sidebar-label">Tutorials</div>
+      <ul class="sidebar-nav">
+        <li><a href="tutorial-1/index.html">Tutorial 1: Hello World</a></li>
+        <li><a href="tutorial-2/index.html">Tutorial 2: Jupyter Finance</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">AI Impact</div>
+      <ul class="sidebar-nav">
+        <li><a href="ai-impact.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+          Impact of AI
+        </a></li>
+        <li><a href="ai-fatigue.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z"/><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0z"/></svg>
+          Avoiding AI Fatigue
+        </a></li>
+        <li><a href="jr-developers.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1H7zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path fill-rule="evenodd" d="M5.216 14A2.238 2.238 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.325 6.325 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1h4.216z"/><path d="M4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>
+          Impact on Jr Devs
+        </a></li>
+      </ul>
+    </div>
+
+  </aside>
+
+  <!-- ── Main Content ──────────────────────────────────────── -->
+  <main class="main" id="main-content">
+    <div class="content">
+
+
+      <!-- ── Section 1: Changing Developer Role ──────────── -->
+      <h2 id="changing-role" style="margin-top: 2.5rem;">The Changing Developer Role</h2>
+      <p>
+        AI coding tools are fundamentally reshaping what it means to be a software developer.
+        Engineers are becoming orchestrators, reviewers, and managers of AI agents rather than pure code authors.
+        These articles explore what that shift looks like in practice.
+      </p>
+
+      <div class="card-grid">
+
+        <div class="article-card animate-in">
+          <div class="article-card-emoji">🤖</div>
+          <p class="article-card-title">Andrej Karpathy on Developer Role</p>
+          <div class="article-card-source">Andrej Karpathy · X (Twitter)</div>
+          <p class="article-card-summary">
+            Former Tesla AI Director and OpenAI co-founder Karpathy argues that the developer role is undergoing a fundamental transformation as AI coding agents improve.
+            Writing code is increasingly giving way to directing, reviewing, and orchestrating agents.
+            The skills that matter most are shifting from syntax to judgment.
+          </p>
+          <div class="article-card-footer">
+            <a href="https://x.com/karpathy/status/2015883857489522876" class="btn btn-secondary" target="_blank" rel="noopener">Read Article →</a>
+          </div>
+        </div>
+
+        <div class="article-card animate-in animate-in-delay-1">
+          <div class="article-card-emoji">🧑‍💼</div>
+          <p class="article-card-title">DevRel Evolution with AI Agents</p>
+          <div class="article-card-source">Patrick Chanezon · blog.chanezon.com</div>
+          <p class="article-card-summary">
+            Chanezon explores how developer relations and engineering more broadly is evolving as AI agents handle increasing amounts of implementation work.
+            Developers are becoming managers of AI agents — setting direction, reviewing output, and making architectural decisions.
+            The essay argues this is a net positive if developers embrace the shift.
+          </p>
+          <div class="article-card-footer">
+            <a href="https://blog.chanezon.com/2025/11/07/devrel-evolution-with-ai-agents.html" class="btn btn-secondary" target="_blank" rel="noopener">Read Article →</a>
+          </div>
+        </div>
+
+        <div class="article-card animate-in animate-in-delay-2">
+          <div class="article-card-emoji">🏢</div>
+          <p class="article-card-title">The Frontier Firm: Work Trend Index 2025</p>
+          <div class="article-card-source">Microsoft WorkLab · microsoft.com</div>
+          <p class="article-card-summary">
+            Microsoft's annual Work Trend Index identifies three phases of AI transformation at work: automation of tasks, deployment of AI agents, and the rise of the "frontier firm."
+            Every employee is predicted to become an "agent boss" — someone who directs, delegates to, and manages AI agents as part of their daily workflow.
+            This represents a structural shift in how work is organized.
+          </p>
+          <div class="article-card-footer">
+            <a href="https://www.microsoft.com/en-us/worklab/work-trend-index/2025-the-year-the-frontier-firm-is-born" class="btn btn-secondary" target="_blank" rel="noopener">Read Article →</a>
+          </div>
+        </div>
+
+        <div class="article-card animate-in">
+          <div class="article-card-emoji">🧛</div>
+          <p class="article-card-title">The AI Vampire</p>
+          <div class="article-card-source">Steve Yegge · Medium</div>
+          <p class="article-card-summary">
+            Yegge, a veteran Google and Amazon engineer, argues that AI tools are draining developer energy in subtle ways.
+            The always-available, always-capable AI creates pressure to stay productive at all times, eroding focus and creative thinking.
+            Like a vampire, AI assistants offer power in exchange for something essential — the depth of thought that comes from struggling with hard problems alone.
+          </p>
+          <div class="article-card-footer">
+            <a href="https://steve-yegge.medium.com/the-ai-vampire-eda6e4f07163" class="btn btn-secondary" target="_blank" rel="noopener">Read Article →</a>
+          </div>
+        </div>
+
+        <div class="article-card animate-in animate-in-delay-1">
+          <div class="article-card-emoji">⚡</div>
+          <p class="article-card-title">AI Intensifies Work (Simon Willison)</p>
+          <div class="article-card-source">Simon Willison · simonwillison.net</div>
+          <p class="article-card-summary">
+            Willison, creator of Django and prominent AI practitioner, shares a counterintuitive observation: AI tools haven't reduced his workload — they've expanded it.
+            He now works on two or three projects in parallel where he used to work on one, exhausting mental energy much faster than before.
+            AI amplifies output, but the cognitive cost falls entirely on the human in the loop.
+          </p>
+          <div class="article-card-footer">
+            <a href="https://simonwillison.net/2026/Feb/9/ai-intensifies-work/" class="btn btn-secondary" target="_blank" rel="noopener">Read Article →</a>
+          </div>
+        </div>
+
+        <div class="article-card animate-in animate-in-delay-2">
+          <div class="article-card-emoji">🎓</div>
+          <p class="article-card-title">A Preceptorship for the AI Era</p>
+          <div class="article-card-source">Hanselman &amp; Russinovich · ACM Digital Library</div>
+          <p class="article-card-summary">
+            Microsoft engineers Scott Hanselman and Mark Russinovich propose a structured preceptorship model — adapted from medical training — for helping developers thrive alongside AI.
+            Senior engineers explicitly mentor juniors, providing deliberate exposure to real systems and decision-making that AI cannot replicate.
+            The program is designed to preserve the human knowledge transfer that AI risks short-circuiting.
+          </p>
+          <div class="article-card-footer">
+            <a href="https://dl.acm.org/doi/abs/10.1145/3779312" class="btn btn-secondary" target="_blank" rel="noopener">Read Article →</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ── Section 2: Early Career Impact ─────────────── -->
+      <h2 id="early-career" style="margin-top: 3rem;">Impact on Early Career Developers</h2>
+      <p>
+        Junior developers are the first to feel the effects of AI proliferation in the workforce.
+        Research shows a measurable decline in early-career hiring that correlates directly with the adoption of AI coding tools.
+      </p>
+
+      <div class="card-grid">
+
+        <div class="article-card animate-in">
+          <div class="article-card-emoji">⛏️</div>
+          <p class="article-card-title">Canaries in the Coal Mine</p>
+          <div class="article-card-source">Brynjolfsson, Li, Raymond · Stanford Digital Economy Lab</div>
+          <p class="article-card-summary">
+            This landmark Stanford paper documents a 25–30% decline in young developer headcount (under 25) at companies using AI coding tools heavily, while senior developer headcount remained stable.
+            The "canaries in the coal mine" metaphor warns that junior developers are the first signal of broader AI-driven labor market disruption ahead.
+            The paper examines data from 2020–2024, identifying 2022 as the inflection point coinciding with AI coding tool proliferation.
+          </p>
+          <div class="article-card-footer">
+            <a href="https://digitaleconomy.stanford.edu/app/uploads/2025/11/CanariesintheCoalMine_Nov25.pdf" class="btn btn-secondary" target="_blank" rel="noopener">Read Paper →</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ── Section 3: AI Fatigue Effect ───────────────── -->
+      <h2 id="ai-fatigue" style="margin-top: 3rem;">The AI Fatigue Effect</h2>
+      <p>
+        Several researchers and practitioners are documenting a new phenomenon: AI tools that promise to reduce work are instead intensifying cognitive load, creating decision fatigue, and increasing intent to leave.
+      </p>
+
+      <div class="card-grid">
+
+        <div class="article-card animate-in">
+          <div class="article-card-emoji">🧠</div>
+          <p class="article-card-title">AI Doesn't Reduce Work — It Intensifies It</p>
+          <div class="article-card-source">Ranganathan &amp; Ye · Harvard Business Review</div>
+          <p class="article-card-summary">
+            Berkeley Haas researchers Aruna Ranganathan and Xingqi Maggie Ye publish field research showing that AI tools create cognitive overload and work intensification rather than relief.
+            The study documents how AI-enabled workers take on more tasks simultaneously, expanding their scope faster than they can sustainably absorb.
+            The cost reduction in execution is offset by increased coordination, review, and decision-making burden on humans.
+          </p>
+          <div class="article-card-footer">
+            <a href="https://hbr.org/2026/02/ai-doesnt-reduce-work-it-intensifies-it" class="btn btn-secondary" target="_blank" rel="noopener">Read Article →</a>
+          </div>
+        </div>
+
+        <div class="article-card animate-in animate-in-delay-1">
+          <div class="article-card-emoji">🔥</div>
+          <p class="article-card-title">When Using AI Leads to Brain Fry</p>
+          <div class="article-card-source">Harvard Business Review</div>
+          <p class="article-card-summary">
+            A study on cognitive fatigue from AI use finds that workers who regularly use AI assistants report higher mental exhaustion than comparable non-AI users.
+            Most strikingly, among workers who reported "AI brain fry," intent to leave their organization rose 39% — making AI fatigue a significant retention risk.
+            The research identifies constant context-switching and output review as primary fatigue drivers.
+          </p>
+          <div class="article-card-footer">
+            <a href="https://hbr.org/2026/03/when-using-ai-leads-to-brain-fry" class="btn btn-secondary" target="_blank" rel="noopener">Read Article →</a>
+          </div>
+        </div>
+
+        <div class="article-card animate-in animate-in-delay-2">
+          <div class="article-card-emoji">😮‍💨</div>
+          <p class="article-card-title">AI Fatigue is Real</p>
+          <div class="article-card-source">Siddhant Khare · siddhantkhare.com</div>
+          <p class="article-card-summary">
+            Siddhant Khare, a core maintainer of OpenFGA and AI infrastructure engineer at Ona, writes honestly about burnout from heavy AI tool use.
+            He identifies the key paradox: when each task takes less time, you don't do fewer tasks — you do more tasks, until the coordination overhead breaks you.
+            His practical advice on time-boxing, AI-free thinking time, and accepting 70% output has resonated widely with engineers.
+          </p>
+          <div class="article-card-footer">
+            <a href="https://siddhantkhare.com/writing/ai-fatigue-is-real" class="btn btn-secondary" target="_blank" rel="noopener">Read Article →</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Cross-link callout -->
+      <div class="callout callout-tip" style="margin-top: 2.5rem;">
+        <span class="callout-icon">🔗</span>
+        <div class="callout-body">
+          <div class="callout-title">Explore the Other Pages in This Series</div>
+          <p class="callout-text">
+            Go deeper on two specific topics:
+            <a href="ai-fatigue.html">Avoiding AI Fatigue</a> — practical strategies based on Siddhant Khare's article, and
+            <a href="jr-developers.html">Impact on Jr Developers</a> — a detailed look at the Stanford research with data visualization.
+          </p>
+        </div>
+      </div>
+
+      <!-- Sources -->
+      <section class="sources-section" style="margin-top: 3rem;">
+        <h2>Sources</h2>
+        <ol>
+          <li>Andrej Karpathy — <a href="https://x.com/karpathy/status/2015883857489522876" target="_blank" rel="noopener">https://x.com/karpathy/status/2015883857489522876</a></li>
+          <li>Patrick Chanezon — DevRel Evolution with AI Agents — <a href="https://blog.chanezon.com/2025/11/07/devrel-evolution-with-ai-agents.html" target="_blank" rel="noopener">https://blog.chanezon.com/2025/11/07/devrel-evolution-with-ai-agents.html</a></li>
+          <li>Microsoft Work Trend Index 2025 — <a href="https://www.microsoft.com/en-us/worklab/work-trend-index/2025-the-year-the-frontier-firm-is-born" target="_blank" rel="noopener">https://www.microsoft.com/en-us/worklab/work-trend-index/2025-the-year-the-frontier-firm-is-born</a></li>
+          <li>Brynjolfsson, Li, Raymond — Canaries in the Coal Mine — <a href="https://digitaleconomy.stanford.edu/app/uploads/2025/11/CanariesintheCoalMine_Nov25.pdf" target="_blank" rel="noopener">https://digitaleconomy.stanford.edu/app/uploads/2025/11/CanariesintheCoalMine_Nov25.pdf</a></li>
+          <li>Hanselman &amp; Russinovich — Preceptorship — <a href="https://dl.acm.org/doi/abs/10.1145/3779312" target="_blank" rel="noopener">https://dl.acm.org/doi/abs/10.1145/3779312</a></li>
+          <li>Ranganathan &amp; Ye — AI Doesn't Reduce Work — <a href="https://hbr.org/2026/02/ai-doesnt-reduce-work-it-intensifies-it" target="_blank" rel="noopener">https://hbr.org/2026/02/ai-doesnt-reduce-work-it-intensifies-it</a></li>
+          <li>Steve Yegge — The AI Vampire — <a href="https://steve-yegge.medium.com/the-ai-vampire-eda6e4f07163" target="_blank" rel="noopener">https://steve-yegge.medium.com/the-ai-vampire-eda6e4f07163</a></li>
+          <li>Simon Willison — AI Intensifies Work — <a href="https://simonwillison.net/2026/Feb/9/ai-intensifies-work/" target="_blank" rel="noopener">https://simonwillison.net/2026/Feb/9/ai-intensifies-work/</a></li>
+          <li>HBR — When Using AI Leads to Brain Fry — <a href="https://hbr.org/2026/03/when-using-ai-leads-to-brain-fry" target="_blank" rel="noopener">https://hbr.org/2026/03/when-using-ai-leads-to-brain-fry</a></li>
+          <li>Siddhant Khare — AI Fatigue is Real — <a href="https://siddhantkhare.com/writing/ai-fatigue-is-real" target="_blank" rel="noopener">https://siddhantkhare.com/writing/ai-fatigue-is-real</a></li>
+          <li>EMEA Dev Summit repo — <a href="https://github.com/RickMorrison99/emea-dev-summit" target="_blank" rel="noopener">https://github.com/RickMorrison99/emea-dev-summit</a></li>
+        </ol>
+      </section>
+
+    </div><!-- /content -->
+
+    <footer class="footer">
+      <span>GitHub Copilot CLI Training Guide</span>
+      <span>Not affiliated with GitHub · <a href="https://docs.github.com/copilot" target="_blank">Official Docs</a></span>
+    </footer>
+    </div><!-- /content -->
+
+  </main>
+
+</div><!-- /layout -->
+
+<script src="js/site.js"></script>
+
+</body>
+</html>

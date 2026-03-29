@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prerequisites — Windows · Tutorial 1 · GitHub Copilot CLI Training</title>
+  <script>/* Inline theme init — runs before first paint to prevent flash */
+  (function(){var t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.classList.add(t);})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/style.css" />
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to content</a>
+<div class="reading-progress" id="reading-progress"></div>
+
+<header class="nav">
+  <button class="nav-menu-btn" id="menu-btn" aria-label="Toggle menu">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  <a href="../../index.html" class="nav-logo">
+    <img src="../../images/Rogers_logo-OG.png" alt="Rogers" />
+    <span class="nav-logo-divider" aria-hidden="true"></span>
+    <span class="nav-logo-title">Copilot CLI Guide</span>
+  </a>
+  <div class="nav-spacer"></div>
+  <ul class="nav-links">
+    <li><a href="../../index.html">Home</a></li>
+    <li><a href="../../getting-started.html">Get Started</a></li>
+    <li><a href="../../mapping.html">Claude → Copilot</a></li>
+    <li><a href="../../cheatsheet.html">Cheatsheet</a></li>
+    <li><a href="https://docs.github.com/copilot" target="_blank" rel="noopener">Docs ↗</a></li>
+  </ul>
+  <button id="theme-btn" onclick="toggleTheme()" aria-label="Switch to light mode" title="Toggle light/dark mode">
+    <span class="theme-toggle-track" aria-hidden="true">
+      <span class="theme-toggle-thumb"></span>
+    </span>
+  </button>
+</header>
+
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+
+<div class="layout">
+
+  <aside class="sidebar" id="sidebar">
+    <nav>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Home</div>
+        <ul class="sidebar-nav">
+          <li><a href="../../index.html">← Main Site</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Tutorial 1</div>
+        <ul class="sidebar-nav">
+          <li><a href="../index.html">Overview</a></li>
+          <li><a href="../architecture.html">Architecture</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">🪟 Windows Guide</div>
+        <ul class="sidebar-nav">
+          <li><a href="../windows/index.html">Hub</a></li>
+          <li><a href="../windows/1-prerequisites.html" class="active">1. Prerequisites</a></li>
+          <li><a href="../windows/2-minikube.html">2. Minikube Setup</a></li>
+          <li><a href="../windows/3-database.html">3. Database Layer</a></li>
+          <li><a href="../windows/4-logic.html">4. Logic Layer</a></li>
+          <li><a href="../windows/5-ui.html">5. UI Layer</a></li>
+          <li><a href="../windows/6-observability.html">6. Observability</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">🍎 macOS Guide</div>
+        <ul class="sidebar-nav">
+          <li><a href="../mac/index.html">Hub</a></li>
+          <li><a href="../mac/1-prerequisites.html">1. Prerequisites</a></li>
+          <li><a href="../mac/2-minikube.html">2. Minikube Setup</a></li>
+          <li><a href="../mac/3-database.html">3. Database Layer</a></li>
+          <li><a href="../mac/4-logic.html">4. Logic Layer</a></li>
+          <li><a href="../mac/5-ui.html">5. UI Layer</a></li>
+          <li><a href="../mac/6-observability.html">6. Observability</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">🐧 Linux Guide</div>
+        <ul class="sidebar-nav">
+          <li><a href="../linux/index.html">Hub</a></li>
+          <li><a href="../linux/1-prerequisites.html">1. Prerequisites</a></li>
+          <li><a href="../linux/2-minikube.html">2. Minikube Setup</a></li>
+          <li><a href="../linux/3-database.html">3. Database Layer</a></li>
+          <li><a href="../linux/4-logic.html">4. Logic Layer</a></li>
+          <li><a href="../linux/5-ui.html">5. UI Layer</a></li>
+          <li><a href="../linux/6-observability.html">6. Observability</a></li>
+        </ul>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="main" id="main-content">
+    <div class="content">
+
+      <nav class="breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <a href="../index.html">Tutorial 1</a>
+        <span class="breadcrumb-sep">›</span>
+        <span>Windows</span>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-current">Prerequisites</span>
+      </nav>
+
+      <header class="page-header animate-in">
+        <div class="page-eyebrow">Tutorial 1 · Windows · Step 1</div>
+        <h1 class="page-title">Prerequisites</h1>
+        <p class="page-subtitle">
+          Install all required tools on Windows before starting the tutorial
+        </p>
+        <div class="badge-row">
+          <span class="badge badge-purple">Step 1 of 6</span>
+          <span class="badge badge-cyan">winget</span>
+          <span class="badge badge-green">~15 min</span>
+        </div>
+      </header>
+
+      <!-- Software to Install -->
+      <h2 id="software">Software to Install</h2>
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Tool</th>
+              <th>Version</th>
+              <th>Purpose</th>
+              <th>winget command</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>VS Code</td>
+              <td>Latest</td>
+              <td>IDE</td>
+              <td><code>winget install Microsoft.VisualStudioCode</code></td>
+            </tr>
+            <tr>
+              <td>minikube</td>
+              <td>1.33+</td>
+              <td>Local Kubernetes cluster</td>
+              <td><code>winget install Kubernetes.minikube</code></td>
+            </tr>
+            <tr>
+              <td>kubectl</td>
+              <td>1.29+</td>
+              <td>Kubernetes CLI</td>
+              <td><code>winget install Kubernetes.kubectl</code></td>
+            </tr>
+            <tr>
+              <td>Helm</td>
+              <td>3.14+</td>
+              <td>Kubernetes package manager</td>
+              <td><code>winget install Helm.Helm</code></td>
+            </tr>
+            <tr>
+              <td>Python</td>
+              <td>3.11+</td>
+              <td>FastAPI runtime</td>
+              <td><code>winget install Python.Python.3.11</code></td>
+            </tr>
+            <tr>
+              <td>Node.js</td>
+              <td>20 LTS</td>
+              <td>React build toolchain</td>
+              <td><code>winget install OpenJS.NodeJS.LTS</code></td>
+            </tr>
+            <tr>
+              <td>Docker Desktop</td>
+              <td>Latest</td>
+              <td>Container runtime (or Podman Desktop)</td>
+              <td><code>winget install Docker.DockerDesktop</code></td>
+            </tr>
+            <tr>
+              <td>Git</td>
+              <td>Latest</td>
+              <td>Source control</td>
+              <td><code>winget install Git.Git</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Install All at Once -->
+      <h2 id="install-all">Install All at Once</h2>
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">powershell</span><button class="copy-btn">Copy</button></div>
+        <pre><code># Run in PowerShell 7+ as Administrator
+winget install Microsoft.VisualStudioCode Kubernetes.minikube Kubernetes.kubectl Helm.Helm Python.Python.3.11 OpenJS.NodeJS.LTS Docker.DockerDesktop Git.Git</code></pre>
+      </div>
+
+      <!-- Enable Hyper-V -->
+      <h2 id="hyperv">Enable Hyper-V</h2>
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">powershell</span><button class="copy-btn">Copy</button></div>
+        <pre><code># Enable Hyper-V (requires restart)
+Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V -All
+# OR via Settings → Windows Features → Hyper-V</code></pre>
+      </div>
+
+      <div class="callout callout-warn">
+        <span class="callout-icon">⚠️</span>
+        <div class="callout-body">
+          <div class="callout-title">Windows Edition Requirement</div>
+          <p class="callout-text">
+            Hyper-V requires Windows 10/11 Pro, Enterprise, or Education. Home users should use
+            Docker Desktop driver (<code>--driver=docker</code>) instead.
+          </p>
+        </div>
+      </div>
+
+      <!-- VS Code Extensions -->
+      <h2 id="extensions">VS Code Extensions</h2>
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Extension ID</th>
+              <th>Name</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>ms-vscode-remote.remote-containers</code></td>
+              <td>Dev Containers</td>
+              <td>Open projects in containers</td>
+            </tr>
+            <tr>
+              <td><code>ms-kubernetes-tools.vscode-kubernetes-tools</code></td>
+              <td>Kubernetes</td>
+              <td>Cluster management in sidebar</td>
+            </tr>
+            <tr>
+              <td><code>ms-python.python</code></td>
+              <td>Python</td>
+              <td>FastAPI development</td>
+            </tr>
+            <tr>
+              <td><code>ms-python.pylance</code></td>
+              <td>Pylance</td>
+              <td>Python IntelliSense</td>
+            </tr>
+            <tr>
+              <td><code>dbaeumer.vscode-eslint</code></td>
+              <td>ESLint</td>
+              <td>React code quality</td>
+            </tr>
+            <tr>
+              <td><code>dsznajder.es7-react-js-snippets</code></td>
+              <td>ES7+ React</td>
+              <td>React snippets</td>
+            </tr>
+            <tr>
+              <td><code>redhat.vscode-yaml</code></td>
+              <td>YAML</td>
+              <td>K8s manifest editing</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">powershell</span><button class="copy-btn">Copy</button></div>
+        <pre><code>code --install-extension ms-vscode-remote.remote-containers
+code --install-extension ms-kubernetes-tools.vscode-kubernetes-tools
+code --install-extension ms-python.python ms-python.pylance
+code --install-extension dbaeumer.vscode-eslint dsznajder.es7-react-js-snippets
+code --install-extension redhat.vscode-yaml</code></pre>
+      </div>
+
+      <!-- Verify Installation -->
+      <h2 id="verify">Verify Installation</h2>
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">powershell</span><button class="copy-btn">Copy</button></div>
+        <pre><code>minikube version    # Minikube v1.33.x
+kubectl version --client  # Client Version: v1.29.x
+helm version        # version.BuildInfo{Version:"v3.14.x"}
+python --version    # Python 3.11.x
+node --version      # v20.x.x
+docker --version    # Docker version 26.x.x</code></pre>
+      </div>
+
+      <div class="callout callout-tip">
+        <span class="callout-icon">💡</span>
+        <div class="callout-body">
+          <div class="callout-title">Commands Not Found?</div>
+          <p class="callout-text">
+            Restart PowerShell after installation if commands are not found — PATH updates require a new shell session.
+          </p>
+        </div>
+      </div>
+
+      <!-- Page Nav -->
+      <nav class="page-nav">
+        <a href="index.html" class="page-nav-link">
+          <span class="page-nav-label">← Previous</span>
+          <span class="page-nav-title">Windows Hub</span>
+        </a>
+        <a href="2-minikube.html" class="page-nav-link page-nav-link--next">
+          <span class="page-nav-label">Next →</span>
+          <span class="page-nav-title">Minikube Setup</span>
+        </a>
+      </nav>
+
+    </div><!-- /content -->
+
+    <footer class="footer">
+      <span>GitHub Copilot CLI Training Guide</span>
+      <span>Not affiliated with GitHub · <a href="https://docs.github.com/copilot" target="_blank">Official Docs</a></span>
+    </footer>
+  </main>
+
+</div><!-- /layout -->
+
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  window.mermaid = mermaid;
+  window.dispatchEvent(new Event('mermaid-ready'));
+</script>
+<script src="../../js/site.js"></script>
+
+</body>
+</html>

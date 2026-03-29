@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Setup &amp; Install — Tutorial 2 — GitHub Copilot CLI Training</title>
+  <script>/* Inline theme init — runs before first paint to prevent flash */
+  (function(){var t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.classList.add(t);})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<!-- Skip link -->
+<a href="#main-content" class="skip-link">Skip to content</a>
+<!-- Reading progress -->
+<div class="reading-progress" id="reading-progress"></div>
+
+<!-- ── Top Nav ──────────────────────────────────────────── -->
+<header class="nav">
+  <button class="nav-menu-btn" id="menu-btn" aria-label="Toggle menu">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  <a href="../index.html" class="nav-logo">
+    <img src="../images/Rogers_logo-OG.png" alt="Rogers" />
+    <span class="nav-logo-divider" aria-hidden="true"></span>
+    <span class="nav-logo-title">Copilot CLI Guide</span>
+  </a>
+  <div class="nav-spacer"></div>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../getting-started.html">Get Started</a></li>
+    <li><a href="../mapping.html">Claude → Copilot</a></li>
+    <li><a href="../cheatsheet.html">Cheatsheet</a></li>
+    <li><a href="https://docs.github.com/copilot" target="_blank" rel="noopener">Docs ↗</a></li>
+  </ul>
+  <button id="theme-btn" onclick="toggleTheme()" aria-label="Switch to light mode" title="Toggle light/dark mode">
+    <span class="theme-toggle-track" aria-hidden="true">
+      <span class="theme-toggle-thumb"></span>
+    </span>
+  </button>
+</header>
+
+<!-- Sidebar scrim for mobile -->
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+
+<div class="layout">
+
+  <!-- ── Sidebar ──────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <nav>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Home</div>
+        <ul class="sidebar-nav">
+          <li><a href="../index.html">← Main Site</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Tutorial 2</div>
+        <ul class="sidebar-nav">
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="1-setup.html" class="active">1. Setup &amp; Install</a></li>
+          <li><a href="2-load-data.html">2. Load Financial Data</a></li>
+          <li><a href="3-analysis.html">3. Analyze &amp; Transform</a></li>
+          <li><a href="4-visualization.html">4. Visualize &amp; Chart</a></li>
+        </ul>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- ── Main Content ──────────────────────────────────────── -->
+  <main class="main" id="main-content">
+    <div class="content">
+
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <a href="index.html">Tutorial 2</a>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-current">Setup &amp; Install</span>
+      </nav>
+
+      <!-- Page Header -->
+      <header class="page-header animate-in">
+        <div class="page-eyebrow">Tutorial 2 · Step 1 of 4</div>
+        <h1 class="page-title">Setup &amp; Install</h1>
+        <p class="page-subtitle">
+          Install Python, the Jupyter extension, and financial data libraries in VSCode
+        </p>
+        <div class="badge-row">
+          <span class="badge badge-purple">Step 1 of 4</span>
+          <span class="badge badge-cyan">~10 min</span>
+          <span class="badge badge-green">One-time Setup</span>
+        </div>
+      </header>
+
+      <!-- Prerequisites -->
+      <h2 id="prerequisites">Prerequisites</h2>
+      <div class="compare-table-wrap animate-in">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Tool</th>
+              <th>Version</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>VSCode</strong></td>
+              <td>Latest</td>
+              <td>Download from code.visualstudio.com</td>
+            </tr>
+            <tr>
+              <td><strong>Python</strong></td>
+              <td>3.9+</td>
+              <td>python.org or <code>brew install python</code></td>
+            </tr>
+            <tr>
+              <td><strong>GitHub Copilot extension</strong></td>
+              <td>Latest</td>
+              <td>Required for AI completions in notebooks</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Install VS Code Extensions -->
+      <h2 id="vscode-extensions">Install the VS Code Extensions</h2>
+      <div class="callout callout-info animate-in">
+        <span class="callout-icon">ℹ️</span>
+        <div class="callout-body">
+          <div class="callout-title">Opening the Extensions Panel</div>
+          <p class="callout-text">
+            Open VSCode, then press <code>Ctrl+Shift+X</code> (Windows/Linux) or <code>Cmd+Shift+X</code> (macOS) to open the Extensions panel.
+          </p>
+        </div>
+      </div>
+
+      <div class="code-block animate-in">
+        <div class="code-block-header">
+          <span class="lang-badge">bash</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code># Jupyter notebook support
+code --install-extension ms-toolsai.jupyter
+
+# Python language support
+code --install-extension ms-python.python
+
+# Python type checking
+code --install-extension ms-python.vscode-pylance
+
+# GitHub Copilot (if not already installed)
+code --install-extension GitHub.copilot</code></pre>
+      </div>
+
+      <div class="callout callout-tip animate-in">
+        <span class="callout-icon">💡</span>
+        <div class="callout-body">
+          <div class="callout-title">Selecting a Kernel</div>
+          <p class="callout-text">
+            After installing the Jupyter extension, VSCode will prompt you to select a Python interpreter.
+            Click "Select Kernel" in the top-right of any <code>.ipynb</code> file and choose your Python installation.
+          </p>
+        </div>
+      </div>
+
+      <!-- Create a Virtual Environment -->
+      <h2 id="virtual-environment">Create a Virtual Environment</h2>
+      <div class="callout callout-tip animate-in">
+        <span class="callout-icon">💡</span>
+        <div class="callout-body">
+          <div class="callout-title">Why a Virtual Environment?</div>
+          <p class="callout-text">
+            Using a virtual environment keeps your project dependencies isolated and reproducible.
+          </p>
+        </div>
+      </div>
+
+      <div class="code-block animate-in">
+        <div class="code-block-header">
+          <span class="lang-badge">bash</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code># Create project folder and virtual environment
+mkdir financial-analysis &amp;&amp; cd financial-analysis
+python3 -m venv .venv
+
+# Activate (macOS/Linux)
+source .venv/bin/activate
+
+# Activate (Windows PowerShell)
+.venv\Scripts\Activate.ps1</code></pre>
+      </div>
+
+      <p class="animate-in">Then open the folder in VSCode:</p>
+
+      <div class="code-block animate-in">
+        <div class="code-block-header">
+          <span class="lang-badge">bash</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code>code .</code></pre>
+      </div>
+
+      <div class="callout callout-info animate-in">
+        <span class="callout-icon">ℹ️</span>
+        <div class="callout-body">
+          <div class="callout-title">Auto-detected Interpreter</div>
+          <p class="callout-text">
+            VSCode will detect the <code>.venv</code> folder and offer to select it as the Python interpreter automatically.
+          </p>
+        </div>
+      </div>
+
+      <!-- Install Python Libraries -->
+      <h2 id="python-libraries">Install Python Libraries</h2>
+      <div class="code-block animate-in">
+        <div class="code-block-header">
+          <span class="lang-badge">bash</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code>pip install pandas openpyxl xlrd matplotlib seaborn plotly nbformat ipykernel</code></pre>
+      </div>
+
+      <div class="compare-table-wrap animate-in">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Library</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>pandas</strong></td>
+              <td>DataFrame operations, Excel/CSV loading</td>
+            </tr>
+            <tr>
+              <td><strong>openpyxl</strong></td>
+              <td>Read modern .xlsx files</td>
+            </tr>
+            <tr>
+              <td><strong>xlrd</strong></td>
+              <td>Read legacy .xls files</td>
+            </tr>
+            <tr>
+              <td><strong>matplotlib</strong></td>
+              <td>Static charts (line, bar, pie)</td>
+            </tr>
+            <tr>
+              <td><strong>seaborn</strong></td>
+              <td>Statistical charts built on matplotlib</td>
+            </tr>
+            <tr>
+              <td><strong>plotly</strong></td>
+              <td>Interactive charts</td>
+            </tr>
+            <tr>
+              <td><strong>ipykernel</strong></td>
+              <td>Connects Python to Jupyter kernel in VSCode</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Create Your First Notebook -->
+      <h2 id="first-notebook">Create Your First Notebook</h2>
+      <ol class="step-list animate-in">
+        <li>In VSCode, press <code>Ctrl+Shift+P</code> (or <code>Cmd+Shift+P</code>) → type <strong>New Jupyter Notebook</strong> → select it</li>
+        <li>A new <code>Untitled-1.ipynb</code> file opens</li>
+        <li>In the first cell, type a Python comment — Copilot will suggest completions</li>
+        <li>Press <code>Shift+Enter</code> to run the cell</li>
+      </ol>
+
+      <p class="animate-in">First cell to verify your setup:</p>
+
+      <div class="code-block animate-in">
+        <div class="code-block-header">
+          <span class="lang-badge">python</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code>import pandas as pd
+import matplotlib.pyplot as plt
+import plotly.express as px
+
+print("pandas:", pd.__version__)
+print("Setup complete ✅")</code></pre>
+      </div>
+
+      <div class="callout callout-tip animate-in">
+        <span class="callout-icon">💡</span>
+        <div class="callout-body">
+          <div class="callout-title">Copilot in Notebook Cells</div>
+          <p class="callout-text">
+            Copilot works in notebook cells just like regular Python files. Type a comment describing what you want,
+            and Copilot will suggest the code.
+          </p>
+        </div>
+      </div>
+
+      <!-- Page Nav -->
+      <nav class="page-nav animate-in" aria-label="Page navigation">
+        <a href="index.html" class="page-nav-link">← Overview</a>
+        <a href="2-load-data.html" class="page-nav-link page-nav-link--next">2. Load Financial Data →</a>
+      </nav>
+
+    </div><!-- /content -->
+
+    <footer class="footer">
+      <span>GitHub Copilot CLI Training Guide</span>
+      <span>Not affiliated with GitHub · <a href="https://docs.github.com/copilot" target="_blank">Official Docs</a></span>
+    </footer>
+  </main>
+
+</div><!-- /layout -->
+
+<!-- Mermaid.js -->
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  window.mermaid = mermaid;
+  window.dispatchEvent(new Event('mermaid-ready'));
+</script>
+<script src="../js/site.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skills by Use Case — GitHub Copilot CLI Training</title>
+  <script>/* Inline theme init — runs before first paint to prevent flash */
+  (function(){var t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.classList.add(t);})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- Skip link -->
+<a href="#main-content" class="skip-link">Skip to content</a>
+<!-- Reading progress -->
+<div class="reading-progress" id="reading-progress"></div>
+
+<!-- ── Top Nav ──────────────────────────────────────────── -->
+<header class="nav">
+  <button class="nav-menu-btn" id="menu-btn" aria-label="Toggle menu">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  <a href="index.html" class="nav-logo">
+    <img src="images/Rogers_logo-OG.png" alt="Rogers" />
+    <span class="nav-logo-divider" aria-hidden="true"></span>
+    <span class="nav-logo-title">Copilot CLI Guide</span>
+  </a>
+  <div class="nav-spacer"></div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="getting-started.html">Get Started</a></li>
+    <li><a href="mapping.html">Claude → Copilot</a></li>
+    <li><a href="cheatsheet.html">Cheatsheet</a></li>
+    <li><a href="https://docs.github.com/copilot" target="_blank" rel="noopener">Docs ↗</a></li>
+  </ul>
+  <button id="theme-btn" onclick="toggleTheme()" aria-label="Switch to light mode" title="Toggle light/dark mode">
+    <span class="theme-toggle-track" aria-hidden="true">
+      <span class="theme-toggle-thumb"></span>
+    </span>
+  </button>
+</header>
+
+<!-- Sidebar scrim for mobile -->
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+
+<div class="layout">
+
+  <!-- ── Sidebar ──────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Home</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4.5a.5.5 0 0 0 .5-.5v-4h2v4a.5.5 0 0 0 .5.5H14a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.354 1.146z"/></svg>
+          Home
+        </a></li>
+      </ul>
+    </div>
+
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Getting Started</div>
+      <ul class="sidebar-nav">
+        <li><a href="getting-started.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zM4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5H4.5z"/></svg>
+          Installation
+        </a></li>
+        <li><a href="instructions.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M14.5 3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h13zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2h-13z"/><path d="M3 5.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5zM3 8a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9A.5.5 0 0 1 3 8zm0 2.5a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5z"/></svg>
+          Instructions Files
+        </a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Core Features</div>
+      <ul class="sidebar-nav">
+        <li><a href="permissions.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2zm3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/></svg>
+          Permissions
+        </a></li>
+        <li><a href="plan-mode.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M1.5 0A1.5 1.5 0 0 0 0 1.5V13a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V1.5A1.5 1.5 0 0 0 14.5 0h-13zm1 2h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1 0-1zm0 3h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1 0-1zm0 3h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1 0-1z"/></svg>
+          Plan Mode
+        </a></li>
+        <li><a href="rewind.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 3a5 5 0 1 1-4.546 2.914.5.5 0 0 0-.908-.417A6 6 0 1 0 8 2v1z"/><path d="M8 4.466V.534a.25.25 0 0 0-.41-.192L5.23 2.308a.25.25 0 0 0 0 .384l2.36 1.966A.25.25 0 0 0 8 4.466z"/></svg>
+          Rewind &amp; Undo
+        </a></li>
+        <li><a href="skills.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M9.405 1.05c-.413-1.4-2.397-1.4-2.81 0l-.1.34a1.464 1.464 0 0 1-2.105.872l-.31-.17c-1.283-.698-2.686.705-1.987 1.987l.169.311c.446.82.023 1.841-.872 2.105l-.34.1c-1.4.413-1.4 2.397 0 2.81l.34.1a1.464 1.464 0 0 1 .872 2.105l-.17.31c-.698 1.283.705 2.686 1.987 1.987l.311-.169a1.464 1.464 0 0 1 2.105.872l.1.34c.413 1.4 2.397 1.4 2.81 0l.1-.34a1.464 1.464 0 0 1 2.105-.872l.31.17c1.283.698 2.686-.705 1.987-1.987l-.169-.311a1.464 1.464 0 0 1 .872-2.105l.34-.1c1.4-.413 1.4-2.397 0-2.81l-.34-.1a1.464 1.464 0 0 1-.872-2.105l.17-.31c.698-1.283-.705-2.686-1.987-1.987l-.311.169a1.464 1.464 0 0 1-2.105-.872l-.1-.34zM8 10.93a2.929 2.929 0 1 1 0-5.86 2.929 2.929 0 0 1 0 5.858z"/></svg>
+          Skills
+        </a></li>
+        <li><a href="skills-by-use-case.html" class="active">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v13.5a.5.5 0 0 1-.777.416L8 13.101l-5.223 2.815A.5.5 0 0 1 2 15.5V2zm2-1a1 1 0 0 0-1 1v12.566l4.723-2.482a.5.5 0 0 1 .554 0L13 14.566V2a1 1 0 0 0-1-1H4z"/></svg>
+          Skills by Use Case
+        </a></li>
+        <li><a href="mcp.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-5 6s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H1zM11 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 1-.5-.5zm.5 2.5a.5.5 0 0 0 0 1h4a.5.5 0 0 0 0-1h-4zm2 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1h-2z"/></svg>
+          MCP Servers
+        </a></li>
+        <li><a href="plugins.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M6 0a.5.5 0 0 1 .5.5V3h3V.5a.5.5 0 0 1 1 0V3h1a.5.5 0 0 1 .5.5v3A3.5 3.5 0 0 1 8.5 10c-.002.434-.01.845-.04 1.22-.041.514-.126 1.003-.317 1.424a2.083 2.083 0 0 1-.97 1.028C6.725 13.9 6.169 14 5.5 14c-.998 0-1.61.33-1.960.67-.338.327-.54.77-.54 1.33a.5.5 0 0 1-1 0c0-.84.302-1.56.835-2.077.51-.496 1.247-.923 2.665-.923.498 0 .787-.07.988-.164.18-.084.305-.196.407-.42.14-.313.216-.766.253-1.253.028-.354.036-.742.038-1.163A2.5 2.5 0 0 1 4 6.5v-3a.5.5 0 0 1 .5-.5h1V.5A.5.5 0 0 1 6 0z"/></svg>
+          Plugins
+        </a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Context &amp; Commands</div>
+      <ul class="sidebar-nav">
+        <li><a href="context.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M0 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2H2a2 2 0 0 1-2-2V2z"/></svg>
+          Context &amp; Compact
+        </a></li>
+        <li><a href="slash-commands.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h12zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2z"/><path d="M6.854 4.646a.5.5 0 0 1 0 .708L4.207 8l2.647 2.646a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 0 1 .708 0zm2.292 0a.5.5 0 0 0 0 .708L11.793 8l-2.647 2.646a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708 0z"/></svg>
+          Slash Commands
+        </a></li>
+        <li><a href="subagents.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v12l-5-2.5L3 14V2z"/></svg>
+          Sub Agents &amp; Fleet
+        </a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Dev Containers</div>
+      <ul class="sidebar-nav">
+        <li><a href="devcontainers.html">Overview</a></li>
+        <li><a href="devcontainers-windows.html">Windows</a></li>
+        <li><a href="devcontainers-mac.html">macOS</a></li>
+        <li><a href="devcontainers-linux.html">Linux</a></li>
+        <li><a href="devcontainers-isolation.html">Workload Isolation</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Reference</div>
+      <ul class="sidebar-nav">
+        <li><a href="mapping.html">Claude → Copilot Map</a></li>
+        <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">VS Code Setup</div>
+      <ul class="sidebar-nav">
+        <li><a href="vscode-setup.html">Install &amp; Configure</a></li>
+        <li><a href="vscode-extensions.html">Recommended Extensions</a></li>
+      </ul>
+    </div>
+
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Tutorials</div>
+      <ul class="sidebar-nav">
+        <li><a href="tutorial-1/index.html">Tutorial 1: Hello World</a></li>
+        <li><a href="tutorial-2/index.html">Tutorial 2: Jupyter Finance</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">AI Impact</div>
+      <ul class="sidebar-nav">
+        <li><a href="ai-impact.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+          Impact of AI
+        </a></li>
+        <li><a href="ai-fatigue.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z"/><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0z"/></svg>
+          Avoiding AI Fatigue
+        </a></li>
+        <li><a href="jr-developers.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1H7zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path fill-rule="evenodd" d="M5.216 14A2.238 2.238 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.325 6.325 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1h4.216z"/><path d="M4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>
+          Impact on Jr Devs
+        </a></li>
+      </ul>
+    </div>
+
+  </aside>
+
+  <!-- ── Main Content ──────────────────────────────────────── -->
+  <main class="main" id="main-content">
+    <div class="content">
+
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <a href="skills.html">Skills</a>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-current">Skills by Use Case</span>
+      </nav>
+
+      <!-- Page Header -->
+      <header class="page-header animate-in">
+        <div class="page-eyebrow">Rogers Engineering — Skill Guide</div>
+        <h1 class="page-title">Skills by Use Case</h1>
+        <p class="page-subtitle">
+          Which skill to reach for on every task — from UI prototyping and TDD to C4 diagrams,
+          API specs, project charters, business requirements, and DevOps runbooks.
+          Covers all engineering and business roles with MCP server recommendations and the <strong>skill-creator</strong> meta-skill.
+        </p>
+        <div class="badge-row" style="margin-top:1.25rem;">
+          <span class="badge badge-purple">17 built-in skills</span>
+          <span class="badge badge-cyan">15 use-case categories</span>
+          <span class="badge badge-green">Enterprise MCP servers</span>
+          <span class="badge badge-red">Rogers-relevant</span>
+          <span class="badge badge-orange">Anthropic plugins</span>
+          <span class="badge badge-yellow">PM / BA / BSA</span>
+          <span class="badge badge-blue">Architects &amp; Developers</span>
+        </div>
+      </header>
+
+      <!-- Anthropic plugin attribution -->
+      <div class="callout callout-info animate-in animate-in-delay-1">
+        <span class="callout-icon">🟠</span>
+        <div class="callout-body">
+          <div class="callout-title">All skills on this page are published by Anthropic</div>
+          <p class="callout-text">
+            Every skill listed here — <code>pdf</code>, <code>xlsx</code>, <code>pptx</code>, <code>frontend-design</code>, <code>doc-coauthoring</code>, and all others —
+            comes from the <strong><code>anthropic-agent-skills</code></strong> plugin, published by Anthropic engineers via the Copilot CLI plugin marketplace.
+            A second Anthropic plugin, <strong><code>understand-anything</code></strong>, adds six codebase intelligence skills documented in
+            <a href="#understand-anything">§16 below</a>.
+            Install both with: <code>copilot plugin install anthropic-agent-skills</code> and <code>copilot plugin install understand-anything</code>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Quick-reference callout -->
+      <div class="callout callout-tip animate-in animate-in-delay-1">
+        <span class="callout-icon">⚡</span>
+        <div class="callout-body">
+          <div class="callout-title">Quick invocation reference</div>
+          <p class="callout-text">
+            Skills trigger automatically when Copilot detects a match.
+            For guaranteed activation, address the skill directly in your prompt:
+            <strong>"Use the <code>frontend-design</code> skill to…"</strong>
+            or type <code>/skills</code> to list everything currently loaded.
+          </p>
+        </div>
+      </div>
+
+
+      <!-- On-page TOC -->
+      <nav class="callout callout-tip animate-in animate-in-delay-2" style="margin-bottom:2rem;">
+        <span class="callout-icon">🗂</span>
+        <div class="callout-body">
+          <div class="callout-title">Jump to a category</div>
+          <p class="callout-text" style="column-count:2;column-gap:2rem;margin-top:0.5rem;">
+            <a href="#frontend">1 · Frontend Design</a><br>
+            <a href="#sdlc">2 · SDLC &amp; Documentation</a><br>
+            <a href="#tdd">3 · TDD &amp; Testing</a><br>
+            <a href="#architecture">4 · Architecture</a><br>
+            <a href="#c4">5 · C4 Diagrams</a><br>
+            <a href="#telecom">6 · Telecom (Rogers)</a><br>
+            <a href="#devops">7 · DevOps / Platform</a><br>
+            <a href="#data">8 · Data &amp; Analytics</a><br>
+            <a href="#review">9 · Code Review</a><br>
+            <a href="#pm">10 · Project Management</a><br>
+            <a href="#ba">11 · Business Analyst / BSA</a><br>
+            <a href="#requirements">12 · Requirements Gathering</a><br>
+            <a href="#developers">13 · Software Developers</a><br>
+            <a href="#architects">14 · Software Architects</a><br>
+            <a href="#api-specs">15 · API Specifications</a><br>
+            <a href="#understand-anything">16 · Understand Anything (Anthropic)</a><br>
+            <a href="#mcp-enterprise">MCP Servers</a><br>
+            <a href="#summary">Quick Reference Table</a>
+            <a href="#skill-creator">skill-creator</a><br>
+            <a href="#c4-tools">C4 Diagram Tools</a>
+          </p>
+        </div>
+      </nav>
+
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <!-- 1 · FRONTEND DESIGN                                    -->
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <h2 id="frontend">🎨 1 · Frontend Design</h2>
+      <p>UI/UX prototyping, React components, CSS, design systems, interactive dashboards.</p>
+
+      <div class="card-grid animate-in animate-in-delay-1">
+
+        <div class="card">
+          <div class="card-title">frontend-design</div>
+          <p><span class="badge badge-yellow">⭐ Primary</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Creates distinctive, production-grade frontend interfaces with high design quality — React, Tailwind CSS, HTML/CSS layouts, web components, and landing pages. Avoids generic AI aesthetics in favour of opinionated, polished results.</p>
+          <p><strong>Best for:</strong> React components, portal pages, admin dashboards, landing pages, CSS theming.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the frontend-design skill to build a Rogers self-serve
+portal dashboard in React with Tailwind CSS — include a
+usage meter, plan summary card, and a payment due banner.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">web-artifacts-builder</div>
+          <p><span class="badge badge-blue">Supporting</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Builds elaborate multi-component HTML artifacts using React, Tailwind CSS, and shadcn/ui — best when the UI needs state management, routing, or complex component composition beyond a single file.</p>
+          <p><strong>Best for:</strong> Multi-tab portals, interactive tools, knowledge bases, complex dashboards.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the web-artifacts-builder skill to create a multi-step
+network trouble-ticket wizard with React and shadcn/ui.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">webapp-testing</div>
+          <p><span class="badge badge-green">Testing</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Toolkit for interacting with and testing local web apps using Playwright. Supports functional verification, debugging UI behaviour, capturing browser screenshots, and viewing browser console logs.</p>
+          <p><strong>Best for:</strong> Verifying component behaviour, regression testing, screenshot capture, UI debugging.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the webapp-testing skill to verify that the login flow
+on localhost:3000 works and capture a screenshot.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">theme-factory</div>
+          <p><span class="badge badge-blue">Supporting</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Applies consistent visual themes (10 built-in presets or custom) across HTML artifacts, slides, and docs — great for aligning prototypes to Rogers brand colours before handing off to design.</p>
+          <p><strong>Best for:</strong> Applying brand colours/fonts to prototypes, styling HTML reports, slide deck theming.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the theme-factory skill to apply the Rogers red/white
+palette to this HTML dashboard artifact.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">canvas-design</div>
+          <p><span class="badge badge-blue">Supporting</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Creates beautiful static visual art in PNG and PDF documents using design philosophy — posters, banners, feature cards, hero images. Best for marketing or presentation graphics rather than interactive UI.</p>
+          <p><strong>Best for:</strong> Feature launch posters, internal event banners, static mockup graphics.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the canvas-design skill to create a feature-launch
+poster for the new Rogers Home Internet 3Gbps tier.</code></pre>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <!-- 2 · SDLC                                               -->
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <h2 id="sdlc">📋 2 · SDLC &amp; Documentation</h2>
+      <p>Sprint planning, proposals, decision documents, status reports, technical specs, RFCs.</p>
+
+      <div class="card-grid animate-in animate-in-delay-1">
+
+        <div class="card">
+          <div class="card-title">doc-coauthoring</div>
+          <p><span class="badge badge-yellow">⭐ Primary</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Guides engineers through a structured workflow for co-authoring documentation — proposals, technical specs, decision docs, and ADRs. Transfers context efficiently, iterates content, and verifies the doc works for its target audience.</p>
+          <p><strong>Best for:</strong> RFC writing, technical specs, ADRs, project proposals, one-pagers.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the doc-coauthoring skill to write a technical proposal
+for migrating our BSS billing engine to event-driven
+architecture using Kafka.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">internal-comms</div>
+          <p><span class="badge badge-yellow">⭐ Primary</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Writes all kinds of internal communications — status reports, leadership updates, sprint retrospectives, incident reports, and company newsletters — using formats that feel at home in a large enterprise like Rogers.</p>
+          <p><strong>Best for:</strong> Sprint status updates, PI planning summaries, incident post-mortems, leadership briefs.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the internal-comms skill to write a sprint status
+report for the Network Automation team — week 3, on track,
+two blockers: Jira ROG-4421 and a third-party API delay.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">pptx</div>
+          <p><span class="badge badge-blue">Supporting</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Creates, edits, and manipulates PowerPoint presentations — slide decks, pitch decks, roadmaps. Handles layouts, speaker notes, tables of contents, and importing content from other sources.</p>
+          <p><strong>Best for:</strong> Sprint review decks, roadmap slides, PI planning presentations, architecture overviews.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the pptx skill to create a Q3 sprint review deck for
+the Digital Platform team — 8 slides covering delivered
+epics, velocity chart, and next-quarter goals.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">docx</div>
+          <p><span class="badge badge-blue">Supporting</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Creates and edits Word documents with professional formatting — tables of contents, headings, page numbers, and letterheads. The right choice for formal deliverables that must live in Word format.</p>
+          <p><strong>Best for:</strong> Formal technical specs, SOW documents, test plans, vendor reports.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the docx skill to produce a Statement of Work document
+for the OSS modernisation project with standard headers,
+ToC, scope, deliverables, and acceptance criteria.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">xlsx</div>
+          <p><span class="badge badge-blue">Supporting</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Reads, creates, and manipulates Excel and CSV spreadsheets — formulas, charts, data cleaning, and formatting. Perfect for sprint capacity planning, OKR tracking, and any structured tabular deliverable.</p>
+          <p><strong>Best for:</strong> Capacity planning, OKR trackers, test case matrices, cost estimates, migration checklists.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the xlsx skill to build a sprint capacity planner with
+team members, story-point capacity, holiday flags, and a
+summary formula row.</code></pre>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <!-- 3 · TDD                                                -->
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <h2 id="tdd">🧪 3 · TDD &amp; Testing</h2>
+      <p>Writing tests first, test coverage strategy, BDD, integration testing, browser testing.</p>
+
+      <div class="callout callout-tip animate-in animate-in-delay-1">
+        <span class="callout-icon">💡</span>
+        <div class="callout-body">
+          <div class="callout-title">Plan Mode is your TDD superpower</div>
+          <p class="callout-text">
+            Copilot CLI's <a href="plan-mode.html">Plan Mode</a> (<kbd>Shift+Tab</kbd>) is ideal for TDD: describe the
+            behaviour you want, Copilot generates a failing test plan first — then implements code to satisfy it.
+            Combine with the <strong>webapp-testing</strong> skill for end-to-end flows.
+          </p>
+        </div>
+      </div>
+
+      <div class="card-grid animate-in animate-in-delay-2">
+
+        <div class="card">
+          <div class="card-title">webapp-testing</div>
+          <p><span class="badge badge-yellow">⭐ Primary</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Toolkit for browser-level test automation using Playwright — write, run, and debug end-to-end tests against real running applications. Supports functional test verification, screenshot capture, and browser log inspection.</p>
+          <p><strong>Best for:</strong> E2E test suites, regression test automation, BDD scenario validation, CI gate checks.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the webapp-testing skill to write a Playwright E2E
+test suite for the Rogers My Account portal — covering
+login, data usage display, and plan upgrade flow.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Plan Mode + Copilot CLI</div>
+          <p><span class="badge badge-yellow">⭐ Primary</span> <span class="badge badge-cyan">Built-in</span></p>
+          <p>Activate Plan Mode (<kbd>Shift+Tab</kbd>) and describe what a function <em>should do</em> — Copilot writes the tests first, you approve the plan, then it implements the code to make them pass. Pure red-green-refactor workflow from the terminal.</p>
+          <p><strong>Best for:</strong> Unit test scaffolding (JUnit, pytest, Jest, Go test), red-green TDD cycles, refactoring with test safety net.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>[Shift+Tab → Plan Mode]
+Write failing pytest tests for a billing service
+calculateProration() function before implementing it.
+Follow strict TDD: tests first, then implementation.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">doc-coauthoring</div>
+          <p><span class="badge badge-blue">Supporting</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Generate test strategy documents, test plans, and BDD feature files (Gherkin format). Useful when you need to produce formal test documentation for compliance, QA sign-off, or stakeholder review.</p>
+          <p><strong>Best for:</strong> Test strategy docs, test plans, acceptance criteria, BDD feature files.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the doc-coauthoring skill to write a test plan for the
+Rogers Internet provisioning API — covering unit, integration,
+contract, and E2E test tiers with coverage targets.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">skill-creator (custom TDD skill)</div>
+          <p><span class="badge badge-orange">Build your own</span> <span class="badge badge-purple">Skill</span></p>
+          <p>There's no dedicated TDD skill — but <strong>skill-creator</strong> can build one tuned to Rogers' stack (Java/Spring, Python/pytest, Node/Jest, Go). Encode your team's test naming conventions, coverage thresholds, and mock patterns once, and every engineer gets consistent test scaffolding.</p>
+          <p><strong>Best for:</strong> Team-wide TDD standardisation, custom test boilerplate for Rogers microservices.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the skill-creator skill to build a "rogers-tdd" skill
+that enforces red-green-refactor, auto-generates test
+stubs for Java Spring Boot controllers, and uses Mockito
+for mocking — following Rogers coding standards.</code></pre>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <!-- 4 · ARCHITECTURE                                       -->
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <h2 id="architecture">🏛 4 · Architecture</h2>
+      <p>System design, technical specs, Architecture Decision Records (ADRs), RFCs, solution design docs.</p>
+
+      <div class="card-grid animate-in animate-in-delay-1">
+
+        <div class="card">
+          <div class="card-title">doc-coauthoring</div>
+          <p><span class="badge badge-yellow">⭐ Primary</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Structured co-authoring workflow ideal for ADRs, RFCs, solution design documents, and technical proposals. Guides you through context transfer, iterative refinement, and audience verification.</p>
+          <p><strong>Best for:</strong> ADRs, RFCs, solution design docs, HLD/LLD, architecture review board submissions.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the doc-coauthoring skill to write an ADR for adopting
+event sourcing in the Rogers order management system —
+covering context, decision, consequences, and alternatives.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">web-artifacts-builder</div>
+          <p><span class="badge badge-blue">Supporting</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Generate interactive architecture wikis, decision logs, and component maps as rich HTML artifacts — useful when you want a clickable, explorable system overview rather than a static document.</p>
+          <p><strong>Best for:</strong> Interactive system maps, living architecture wikis, decision log dashboards.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the web-artifacts-builder skill to create an interactive
+architecture decision log for the BSS modernisation programme
+— filterable by status, domain, and team.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">mcp-builder</div>
+          <p><span class="badge badge-blue">Supporting</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Expert guidance for designing and building MCP integration servers — valuable when an architectural decision involves exposing an internal API or data source to the AI toolchain.</p>
+          <p><strong>Best for:</strong> Designing integration points, BSS/OSS API wrappers, service mesh extensions.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the mcp-builder skill to design an MCP server that
+wraps the Rogers provisioning API so Copilot CLI can
+query and update network resource inventory.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">pptx + docx</div>
+          <p><span class="badge badge-blue">Supporting</span> <span class="badge badge-purple">Skills</span></p>
+          <p>Produce formal architecture presentations (pptx) and detailed technical specification documents (docx) suitable for Architecture Review Board submissions, vendor briefings, and regulatory compliance packages.</p>
+          <p><strong>Best for:</strong> ARB decks, vendor briefings, TOGAF artefacts, HLD/LLD documents.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the pptx skill to generate a 12-slide architecture
+overview for the Rogers cloud-native OSS programme —
+include current-state, target-state, and migration roadmap.</code></pre>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <!-- 5 · C4 DIAGRAMS                                        -->
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <h2 id="c4">📐 5 · C4 Architecture Diagrams</h2>
+      <p>Context, Container, Component, and Code diagrams. Mermaid C4, Structurizr DSL, PlantUML C4.</p>
+
+      <div class="callout callout-warn animate-in animate-in-delay-1">
+        <span class="callout-icon">📌</span>
+        <div class="callout-body">
+          <div class="callout-title">No dedicated C4 skill — yet</div>
+          <p class="callout-text">
+            There is no built-in C4 diagram skill. The best approach is to use
+            <strong>web-artifacts-builder</strong> for interactive C4 diagrams, rely on Copilot's native
+            Mermaid C4 syntax support in code blocks, or use <strong>skill-creator</strong> to build a
+            custom Rogers C4 skill. See the <a href="#c4-tools">C4 Tools deep-dive</a> section below.
+          </p>
+        </div>
+      </div>
+
+      <div class="card-grid animate-in animate-in-delay-2">
+
+        <div class="card">
+          <div class="card-title">web-artifacts-builder</div>
+          <p><span class="badge badge-yellow">⭐ Best for interactive C4</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Generate interactive, zoomable C4 diagrams as self-contained HTML/React artifacts — click through from Context to Container to Component level in a single browser tab. Uses Mermaid JS or D3-based rendering under the hood.</p>
+          <p><strong>Best for:</strong> Living C4 diagrams that teams navigate in a browser, ARB presentations.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the web-artifacts-builder skill to create an interactive
+C4 diagram set for the Rogers order management system —
+Context, Container, and Component levels, clickable
+navigation between levels, with a Rogers colour scheme.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Mermaid C4 (built-in Copilot)</div>
+          <p><span class="badge badge-yellow">⭐ Best for quick C4</span> <span class="badge badge-cyan">Built-in</span></p>
+          <p>Copilot CLI natively generates Mermaid C4 syntax — no skill needed. Just describe your system and ask for a C4 diagram in Mermaid format. Renders in VS Code, GitHub Markdown, and Notion.</p>
+          <p><strong>Best for:</strong> Quick Context and Container diagrams in Markdown/README, GitHub-rendered diagrams.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Generate a C4 Context diagram in Mermaid syntax for the
+Rogers billing system — showing customer, CSR, billing engine,
+payment gateway, and ERP integrations.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Structurizr DSL (via mcp-builder)</div>
+          <p><span class="badge badge-blue">Supporting</span> <span class="badge badge-purple">Skill combo</span></p>
+          <p>For teams using Structurizr (the reference C4 tooling by Simon Brown), use <strong>mcp-builder</strong> to wrap Structurizr Lite as an MCP server, then ask Copilot to generate and apply Structurizr DSL. Produces version-controlled, shareable C4 models.</p>
+          <p><strong>Best for:</strong> Enterprise-grade C4 models, version-controlled architecture, multi-team diagram collaboration.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Generate a Structurizr DSL workspace for the Rogers
+network provisioning system — include workspace, model,
+container, and views blocks with deployment environments.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">skill-creator → custom C4 skill</div>
+          <p><span class="badge badge-orange">Build your own</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Use <strong>skill-creator</strong> to build a <code>rogers-c4</code> skill that knows your bounded contexts, standard Rogers system names, and preferred diagram format (Mermaid vs Structurizr vs PlantUML). Encode once, used by every engineer.</p>
+          <p><strong>Best for:</strong> Standardising C4 across Rogers teams, embedding domain knowledge into diagrams.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the skill-creator skill to build a "rogers-c4" skill that
+generates C4 diagrams using Mermaid, knows our core bounded
+contexts (BSS, OSS, Digital, Network), uses Rogers brand
+colours, and outputs both Context and Container levels.</code></pre>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- C4 syntax deep-dive -->
+      <h3 id="c4-tools" style="margin-top:2rem;">C4 Diagram Tools Deep-Dive</h3>
+      <p>Three mainstream formats work well with Copilot CLI. Choose based on your team's toolchain:</p>
+
+      <div class="compare-table-wrap animate-in animate-in-delay-1">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Format</th>
+              <th>Renders in</th>
+              <th>Best for Rogers teams</th>
+              <th>Copilot CLI approach</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Mermaid C4</strong></td>
+              <td>GitHub, VS Code, Notion, Confluence</td>
+              <td>Quick diagrams in README / wiki pages</td>
+              <td>Ask directly — no skill needed</td>
+            </tr>
+            <tr>
+              <td><strong>Structurizr DSL</strong></td>
+              <td>Structurizr Lite / Cloud</td>
+              <td>Version-controlled enterprise C4 models</td>
+              <td>Generate DSL text; wrap Structurizr Lite with <code>mcp-builder</code></td>
+            </tr>
+            <tr>
+              <td><strong>PlantUML C4</strong></td>
+              <td>PlantUML server, Confluence plugin</td>
+              <td>Teams already using PlantUML pipeline</td>
+              <td>Ask for <code>@startuml</code> with C4-PlantUML <code>!include</code> macros</td>
+            </tr>
+            <tr>
+              <td><strong>Interactive HTML</strong></td>
+              <td>Browser (self-contained)</td>
+              <td>Clickable multi-level navigation for ARB</td>
+              <td><code>web-artifacts-builder</code> skill</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4 style="margin-top:1.5rem;">Example: Mermaid C4 Context diagram</h4>
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">mermaid</span><button class="copy-btn">Copy</button></div>
+        <pre><code>C4Context
+  title System Context — Rogers Order Management
+
+  Person(customer, "Consumer Customer", "Buys and manages services")
+  Person(csr, "CSR Agent", "Rogers customer support")
+
+  System(oms, "Order Management System", "Orchestrates service orders")
+
+  System_Ext(crm, "Salesforce CRM", "Customer & account data")
+  System_Ext(prov, "Network Provisioning", "Activates services on network")
+  System_Ext(billing, "Billing Engine", "Rates and invoices orders")
+  System_Ext(payment, "Payment Gateway", "Processes payments")
+
+  Rel(customer, oms, "Places order via", "My Rogers app / web")
+  Rel(csr, oms, "Creates order via", "Agent Desktop")
+  Rel(oms, crm, "Reads/writes customer", "REST")
+  Rel(oms, prov, "Sends provisioning request", "Kafka")
+  Rel(oms, billing, "Triggers billing events", "Kafka")
+  Rel(oms, payment, "Initiates payment", "REST")</code></pre>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <!-- 6 · TELECOM                                            -->
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <h2 id="telecom">📡 6 · Telecom (Rogers-Relevant)</h2>
+      <p>Network topology, BSS/OSS systems, TM Forum Open APIs, service design, regulatory docs.</p>
+
+      <div class="callout callout-info animate-in animate-in-delay-1">
+        <span class="callout-icon">🇨🇦</span>
+        <div class="callout-body">
+          <div class="callout-title">Rogers-specific context tip</div>
+          <p class="callout-text">
+            Add a <a href="instructions.html"><code>COPILOT.md</code> instructions file</a> at the repo root with Rogers domain context —
+            bounded contexts (BSS, OSS, Digital, Network), TM Forum API mappings, and internal acronyms.
+            This context is injected into every session, making all skill outputs more relevant.
+          </p>
+        </div>
+      </div>
+
+      <div class="card-grid animate-in animate-in-delay-2">
+
+        <div class="card">
+          <div class="card-title">doc-coauthoring + mcp-builder</div>
+          <p><span class="badge badge-yellow">⭐ Primary combo</span> <span class="badge badge-purple">Skills</span></p>
+          <p>Use <strong>doc-coauthoring</strong> for TM Forum conformance docs, service design documents, and API specs. Use <strong>mcp-builder</strong> to build MCP wrappers around TM Forum Open APIs (e.g., TMF620 Product Catalog, TMF641 Service Ordering) so Copilot can query your BSS/OSS directly.</p>
+          <p><strong>Best for:</strong> TM Forum API docs, service design packs, BSS/OSS integration specs.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the doc-coauthoring skill to write an API specification
+for a TMF641 Service Order API implementation — covering
+endpoints, request/response schemas, error codes, and
+Rogers-specific extensions.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">xlsx + pdf</div>
+          <p><span class="badge badge-blue">Supporting</span> <span class="badge badge-purple">Skills</span></p>
+          <p>Network capacity planning spreadsheets, SLA/SLO tracking, spectrum allocation tables, and regulatory reporting — <strong>xlsx</strong> for data manipulation; <strong>pdf</strong> for generating submission-ready reports.</p>
+          <p><strong>Best for:</strong> Capacity plans, SLA reports, CRTC submission tables, network inventory exports.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the xlsx skill to build a network capacity planning
+spreadsheet — columns for node ID, region, current
+utilisation %, threshold alert, and projected growth.
+Add conditional formatting for utilisation > 80%.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">pptx + internal-comms</div>
+          <p><span class="badge badge-blue">Supporting</span> <span class="badge badge-purple">Skills</span></p>
+          <p>Telecom programme updates, service launch announcements, incident briefings — <strong>internal-comms</strong> for written comms, <strong>pptx</strong> for slide decks delivered to executives or cross-functional steering committees.</p>
+          <p><strong>Best for:</strong> Network outage post-mortems, service launch briefs, programme status to leadership.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the internal-comms skill to write a network incident
+post-mortem for the Ontario fibre outage on June 3 — 
+including impact, root cause, timeline, and corrective actions.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">skill-creator → rogers-telecom skill</div>
+          <p><span class="badge badge-orange">High value custom skill</span> <span class="badge badge-purple">Skill</span></p>
+          <p>The highest-value custom skill Rogers engineers could build: a <code>rogers-telecom</code> skill encoding TM Forum Open API patterns, Rogers bounded contexts, standard network element taxonomy, and BSS/OSS integration patterns. Share via a Rogers-internal plugin.</p>
+          <p><strong>Best for:</strong> Standardising telecom domain knowledge across all Rogers engineering teams.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the skill-creator skill to build a "rogers-telecom" skill
+that knows TM Forum Open APIs (TMF620, TMF641, TMF666),
+Rogers bounded contexts, OSS/BSS integration patterns, and
+Canadian telecom regulatory requirements (CRTC, ISED).</code></pre>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <!-- 7 · DEVOPS / PLATFORM                                  -->
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <h2 id="devops">⚙️ 7 · DevOps / Platform Engineering</h2>
+      <p>CI/CD pipeline design, IaC (Terraform, Helm), container orchestration docs, runbooks, SRE.</p>
+
+      <div class="card-grid animate-in animate-in-delay-1">
+
+        <div class="card">
+          <div class="card-title">mcp-builder</div>
+          <p><span class="badge badge-yellow">⭐ Primary</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Build MCP servers that wrap your DevOps toolchain — Kubernetes API, ArgoCD, Terraform Cloud, Jenkins, Dynatrace — giving Copilot CLI direct, queryable access to your platform. One MCP server per tool; combine via config.</p>
+          <p><strong>Best for:</strong> Kubernetes MCP, ArgoCD MCP, Terraform Cloud MCP, Jenkins MCP, observability MCP.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the mcp-builder skill to build an MCP server that wraps
+the Rogers OpenShift cluster API — tools for listing
+namespaces, pod health, deployment status, and scaling.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">doc-coauthoring</div>
+          <p><span class="badge badge-yellow">⭐ Primary</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Write runbooks, IaC module documentation, DR playbooks, SLO/SLA definitions, and on-call escalation guides using a structured co-authoring workflow that ensures completeness and audience clarity.</p>
+          <p><strong>Best for:</strong> Runbooks, IaC docs, DR plans, SLO definitions, incident response playbooks.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the doc-coauthoring skill to write a runbook for
+rotating Kubernetes TLS certificates in the Rogers
+production OpenShift cluster — step-by-step with
+rollback procedures and verification commands.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">internal-comms + pptx</div>
+          <p><span class="badge badge-blue">Supporting</span> <span class="badge badge-purple">Skills</span></p>
+          <p>Platform team communications — sprint demos, incident post-mortems, capacity review reports, and on-call metrics summaries. <strong>pptx</strong> for quarterly platform reviews delivered to engineering leadership.</p>
+          <p><strong>Best for:</strong> Platform team sprint demos, incident retrospectives, quarterly platform health reviews.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the pptx skill to create a quarterly platform health
+deck — covering cluster utilisation, deployment frequency,
+MTTR, SLO burn rates, and upcoming capacity investments.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">webapp-testing + xlsx</div>
+          <p><span class="badge badge-blue">Supporting</span> <span class="badge badge-purple">Skills</span></p>
+          <p><strong>webapp-testing</strong> validates developer portal and internal tooling UIs; <strong>xlsx</strong> tracks SLO/SLA data, incident metrics, change success rates, and capacity planning numbers in structured spreadsheets.</p>
+          <p><strong>Best for:</strong> Developer portal smoke tests, SLO tracking spreadsheets, change advisory board data.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the xlsx skill to build an SLO tracking workbook for
+five Rogers platform services — with 30-day rolling error
+budget, burn rate alerts, and incident count by severity.</code></pre>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <!-- 8 · DATA & ANALYTICS                                   -->
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <h2 id="data">📊 8 · Data &amp; Analytics</h2>
+      <p>CSV/Excel data manipulation, report generation, data visualization, data quality.</p>
+
+      <div class="card-grid animate-in animate-in-delay-1">
+
+        <div class="card">
+          <div class="card-title">xlsx</div>
+          <p><span class="badge badge-yellow">⭐ Primary</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Opens, reads, cleans, transforms, and creates Excel/CSV files — adding formulas, pivot-style summaries, conditional formatting, and charts. The right tool for any structured data deliverable that must ship as a spreadsheet.</p>
+          <p><strong>Best for:</strong> Data cleaning, KPI dashboards, financial models, network metrics reports, churn analysis.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the xlsx skill to clean the attached Rogers churn
+data CSV — standardise province codes, remove duplicates,
+add a calculated "days since activation" column, and
+produce a pivot summary by region and plan tier.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">pdf</div>
+          <p><span class="badge badge-blue">Supporting</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Generates polished PDF reports from data or text, merges multiple PDFs, extracts tables from scanned documents with OCR, and splits/rotates PDF pages. Ideal for distributing analytics results as read-only reports.</p>
+          <p><strong>Best for:</strong> Monthly analytics reports, board-ready summaries, merging quarterly data PDFs, OCR on legacy network docs.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the pdf skill to generate a Q2 network utilisation
+report PDF from the data in utilisation.xlsx — including
+charts, an executive summary, and regional breakdowns.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">web-artifacts-builder</div>
+          <p><span class="badge badge-blue">Supporting</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Build interactive data dashboards as self-contained HTML artifacts — charts, filters, drill-downs. No backend required; data is embedded in the artifact. Great for sharing analytics results with non-technical stakeholders.</p>
+          <p><strong>Best for:</strong> Interactive KPI dashboards, data exploration tools, shareable HTML analytics reports.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the web-artifacts-builder skill to build an interactive
+HTML dashboard showing Rogers subscriber growth by region —
+with line charts, YoY comparison toggles, and CSV export.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">pptx + canvas-design</div>
+          <p><span class="badge badge-blue">Supporting</span> <span class="badge badge-purple">Skills</span></p>
+          <p><strong>pptx</strong> for data storytelling presentations with charts embedded in slides; <strong>canvas-design</strong> for one-page infographic summaries suitable for internal newsletters or executive briefings.</p>
+          <p><strong>Best for:</strong> Data storytelling decks, quarterly results presentations, one-page infographics.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the pptx skill to create a data storytelling deck from
+the Q3 subscriber data — 6 slides, one insight per slide,
+each with a chart, headline stat, and business implication.</code></pre>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <!-- 9 · CODE REVIEW                                        -->
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <h2 id="review">🔍 9 · Code Review</h2>
+      <p>PR review workflows, code quality analysis, security, review standards documentation.</p>
+
+      <div class="callout callout-info animate-in animate-in-delay-1">
+        <span class="callout-icon">🔶</span>
+        <div class="callout-body">
+          <div class="callout-title">/review is the primary code review tool</div>
+          <p class="callout-text">
+            The built-in <code>/review</code> slash command runs Copilot's code review agent against your current
+            changes — no skill needed. It surfaces bugs, security issues, and logic errors with extremely
+            high signal-to-noise ratio. Combine with MCP servers for GitHub PR context.
+          </p>
+        </div>
+      </div>
+
+      <div class="card-grid animate-in animate-in-delay-2">
+
+        <div class="card">
+          <div class="card-title">/review (built-in)</div>
+          <p><span class="badge badge-yellow">⭐ Primary</span> <span class="badge badge-cyan">Slash command</span></p>
+          <p>Run Copilot's code review agent against staged/unstaged changes or a branch diff. Focuses exclusively on genuine issues — bugs, security vulnerabilities, logic errors — and never on style or formatting. Will not modify code.</p>
+          <p><strong>Best for:</strong> Pre-commit review, PR self-review, security scanning, logic validation.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">cli</span></div>
+            <pre><code><span class="token-cmd">/review</span>
+<span class="token-comment"># Reviews current staged/unstaged changes</span>
+
+<span class="token-cmd">/pr</span> review --number 142
+<span class="token-comment"># Reviews a specific GitHub PR via GitHub MCP</span></code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">GitHub MCP (built-in)</div>
+          <p><span class="badge badge-yellow">⭐ Primary</span> <span class="badge badge-cyan">MCP server</span></p>
+          <p>The built-in GitHub MCP server gives <code>/review</code> and <code>/pr</code> full access to PR diffs, comments, CI status, and code search — enabling rich PR review workflows without leaving the terminal.</p>
+          <p><strong>Best for:</strong> Reviewing open PRs, searching for similar patterns across repos, checking CI status before merging.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Review PR #142 in rogers-oss/provisioning-service — focus
+on the changes to the retry logic in RetryHandler.java and
+check for potential race conditions or resource leaks.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">doc-coauthoring</div>
+          <p><span class="badge badge-blue">Supporting</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Document your team's code review standards, PR checklist, and definition of done. A well-written review standard doc reduces review variance across the team and can be referenced as a <code>COPILOT.md</code> instruction file.</p>
+          <p><strong>Best for:</strong> Review guidelines, PR checklists, coding standards docs, definition of done.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the doc-coauthoring skill to write Rogers Platform Team
+code review guidelines — covering security checklist, test
+coverage requirements, API contract rules, and performance
+considerations for our Java/Spring Boot microservices.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">internal-comms</div>
+          <p><span class="badge badge-blue">Supporting</span> <span class="badge badge-purple">Skill</span></p>
+          <p>After a thorny review cycle, use <strong>internal-comms</strong> to write clear, constructive PR review summary comments, team-wide code quality updates, or retrospective notes on recurring review patterns.</p>
+          <p><strong>Best for:</strong> PR review summaries, quality retrospective notes, team-wide code standards announcements.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the internal-comms skill to write a team update
+summarising the top 3 code quality patterns we flagged
+in PR reviews this sprint and how to avoid them.</code></pre>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <!-- 10 · PROJECT MANAGEMENT                                -->
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <h2 id="pm">📅 10 · Project Management</h2>
+      <p>Sprint planning, project charters, RACI matrices, risk registers, status reports, and executive roadmaps.</p>
+
+      <div class="card-grid animate-in animate-in-delay-1">
+
+        <div class="card">
+          <div class="card-title">pptx</div>
+          <p><span class="badge badge-yellow">⭐ Essential</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Create sprint retrospective decks, roadmap presentations, and exec updates as fully formatted PowerPoint files ready to share.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the pptx skill to create a Sprint 14 retrospective
+presentation. Include: What Went Well, What Didn't,
+Action Items, team velocity chart placeholder, and a
+Kudos slide. Use a professional colour theme.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">docx</div>
+          <p><span class="badge badge-yellow">⭐ Essential</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Generate project charters, risk registers, meeting minutes, and hypercare plans as properly formatted Word documents.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the docx skill to generate a Project Charter for a
+new Digital Self-Serve Portal initiative. Include:
+Executive Summary, Scope, Objectives, Stakeholders,
+Assumptions &amp; Constraints, Budget placeholder,
+and Sign-off table.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">xlsx</div>
+          <p><span class="badge badge-yellow">⭐ Essential</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Build RACI matrices, milestone trackers, resource plans, and budget trackers as Excel spreadsheets with conditional formatting.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the xlsx skill to build a RACI matrix for a network
+infrastructure upgrade. Roles: Sponsor, PM, Architect,
+BA, QA Lead, Change Mgmt, Legal. Colour-code R/A/C/I
+cells and add a legend sheet.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">internal-comms</div>
+          <p><span class="badge badge-yellow">⭐ Essential</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Draft leadership status updates, project newsletters, incident communications, and hypercare reports in your company's preferred format.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the internal-comms skill to write a weekly project
+status update for VP-level stakeholders on the BSS
+migration. RAG status: Amber. Highlight risks, decisions
+needed, and wins from this week.</code></pre>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="callout callout-tip animate-in animate-in-delay-2">
+        <strong>💡 PM Custom Skill:</strong> Build a <code>rogers-pm-accelerator</code> skill (using <code>skill-creator</code>) that knows Rogers PMO templates, Stage Gate governance (1–4), approval chains, Rogers Business Unit names, and standard risk categories. Trigger: <em>"Create a Rogers Stage Gate 2 deck"</em>.
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <!-- 11 · BUSINESS ANALYST / BSA                            -->
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <h2 id="ba">📋 11 · Business Analyst / BSA</h2>
+      <p>Business Requirements Documents, user stories, process flows, gap analysis, stakeholder registers, and solution overview decks.</p>
+
+      <div class="card-grid animate-in animate-in-delay-1">
+
+        <div class="card">
+          <div class="card-title">doc-coauthoring</div>
+          <p><span class="badge badge-yellow">⭐ Essential</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Iteratively refine BRDs, user stories, and acceptance criteria through a guided back-and-forth workflow — great for turning rough meeting notes into polished requirements.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the doc-coauthoring skill to transform these
+high-level requirements into Agile user stories with
+Gherkin acceptance criteria (Given/When/Then):
+"Customers need to view and pay their bill online,
+set up autopay, and receive SMS payment alerts."</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">docx</div>
+          <p><span class="badge badge-yellow">⭐ Essential</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Generate BRDs, FRDs, use case documents, and gap analysis reports with proper section structure, compliance callouts, and sign-off matrices.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the docx skill to generate a BRD for a customer
+identity verification (KYC) feature. Include: Business
+Objectives, Current/Future State, Functional and
+Non-Functional Requirements, PIPEDA compliance
+callouts, Assumptions, Out of Scope, and sign-off matrix.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">web-artifacts-builder</div>
+          <p><span class="badge badge-green">Recommended</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Create interactive BPMN-style process flow diagrams with swim lanes as self-contained HTML artifacts — shareable without any tooling dependencies.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the web-artifacts-builder skill to create an
+interactive BPMN-style process flow for new customer
+onboarding. Swim lanes: Customer, Agent, BSS/OSS,
+Credit Check, Provisioning. Include decision diamonds
+for credit approval and plan selection.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Jira MCP + doc-coauthoring</div>
+          <p><span class="badge badge-green">Recommended</span> <span class="badge badge-cyan">MCP combo</span></p>
+          <p>Write user stories in Copilot CLI with <code>doc-coauthoring</code>, then push them directly into your Jira project via the Jira MCP server — no copy-paste.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use doc-coauthoring to write 5 user stories for the
+MyAccount billing feature, then use the Jira MCP to
+create them in project ROGDP-42 with story points,
+acceptance criteria, and labels: billing, self-serve.</code></pre>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="callout callout-tip animate-in animate-in-delay-2">
+        <strong>💡 BA Custom Skill:</strong> Build a <code>rogers-ba-toolkit</code> skill that embeds Rogers BRD/FSD templates, knows product vocabulary (Ignite TV, Infinite plans, Rogers for Business), auto-flags PIPEDA/CRTC compliance gaps, and converts meeting notes into structured user stories referencing Rogers systems (Salesforce, Siebel, ORCA, Harmony).
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <!-- 12 · REQUIREMENTS GATHERING                            -->
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <h2 id="requirements">🔎 12 · Requirements Gathering</h2>
+      <p>Elicitation templates, interview guides, workshop facilitation, and Requirements Traceability Matrices (RTM).</p>
+
+      <div class="card-grid animate-in animate-in-delay-1">
+
+        <div class="card">
+          <div class="card-title">xlsx — RTM</div>
+          <p><span class="badge badge-yellow">⭐ Essential</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Build a Requirements Traceability Matrix with Req ID, source stakeholder, MoSCoW priority, linked user story, test case ID, UAT status, and sign-off owner — with conditional formatting.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the xlsx skill to create an RTM for a self-serve
+billing feature. Columns: Req ID, Description, Source,
+MoSCoW Priority, User Story, Test Case ID, UAT Status,
+Sign-off Owner. Pre-populate 10 sample requirements.
+Red=untested, Yellow=in-progress, Green=passed.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">docx — Interview Guide</div>
+          <p><span class="badge badge-yellow">⭐ Essential</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Generate structured stakeholder interview guides with discovery questions, note-capture fields, and facilitator prompts — sized for 60–90 minute sessions.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the docx skill to create a requirements elicitation
+interview guide for a Director of Digital Products.
+Include: intro script, 15 open-ended discovery questions
+covering pain points, desired outcomes, constraints,
+and success metrics. Add a note-capture field per question.
+Format for a 60-minute session.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">docx — Workshop Guide</div>
+          <p><span class="badge badge-green">Recommended</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Create 3-hour cross-functional workshop facilitation guides with timed agenda blocks, facilitation techniques (dot voting, affinity mapping), and parking lot templates.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the docx skill to generate a requirements workshop
+facilitation guide for a 3-hour cross-functional
+discovery session. Attendees: PO, BA, Architect,
+Business Stakeholder, IT Lead. Include: timed agenda,
+dot voting exercise, parking lot template, and
+post-workshop action item table.</code></pre>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="callout callout-tip animate-in animate-in-delay-2">
+        <strong>💡 Requirements Custom Skill:</strong> Build a <code>rogers-requirements-coach</code> skill that knows Rogers regulatory context (CRTC, PIPEDA, Wireless Code, Accessibility), auto-detects ambiguous requirements and flags them, generates RTM entries from plain language, and produces MoSCoW tables pre-seeded with Rogers strategic pillars (Customer Experience, Network Leadership, Cost Efficiency, Digital First).
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <!-- 13 · SOFTWARE DEVELOPERS                               -->
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <h2 id="developers">👨‍💻 13 · Software Developers</h2>
+      <p>Skills and workflows by developer persona — backend, frontend, full-stack, Java/Quarkus, and DevOps/platform.</p>
+
+      <h3 style="margin: 1.5rem 0 0.75rem; font-size: 1.1rem; color: var(--text-secondary);">⚙️ Backend / API Developer</h3>
+      <div class="card-grid animate-in animate-in-delay-1">
+        <div class="card">
+          <div class="card-title">webapp-testing + doc-coauthoring</div>
+          <p><span class="badge badge-yellow">⭐ Essential</span></p>
+          <p>Generate contract tests with <code>webapp-testing</code> and write OpenAPI-aligned service documentation with <code>doc-coauthoring</code>. Use the GitHub MCP to link test results to PRs.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the webapp-testing skill to generate Playwright
+contract tests for the /v1/accounts REST endpoint.
+Cover: 200 happy path, 401 missing auth, 404 unknown
+account, and 422 invalid payload. Output as a
+Jest test file with fixtures.</code></pre>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Custom skill: rogers-backend</div>
+          <p><span class="badge badge-blue">Build with skill-creator</span></p>
+          <p>Enforce Rogers backend standards: RESTful naming conventions, RFC 7807 error bodies, <code>correlation-id</code> header propagation, Quarkus + OpenShift deployment patterns, and internal API catalogue registration.</p>
+        </div>
+      </div>
+
+      <h3 style="margin: 1.5rem 0 0.75rem; font-size: 1.1rem; color: var(--text-secondary);">🎨 Frontend Developer</h3>
+      <div class="card-grid animate-in animate-in-delay-1">
+        <div class="card">
+          <div class="card-title">frontend-design + webapp-testing</div>
+          <p><span class="badge badge-yellow">⭐ Essential</span></p>
+          <p>Prototype React/TypeScript components with <code>frontend-design</code>, apply brand tokens with <code>theme-factory</code>, then validate accessibility and interactions with <code>webapp-testing</code>.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the frontend-design skill to create a React
+TypeScript component for a Rogers bill summary card.
+Show: current balance, due date, autopay status, and
+a Pay Now button. Use Rogers red (#da291c) as the
+primary colour. Include WCAG 2.1 AA accessible markup.</code></pre>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Custom skill: rogers-ui</div>
+          <p><span class="badge badge-blue">Build with skill-creator</span></p>
+          <p>Embed Rogers design tokens, component library patterns, and AODA/WCAG accessibility requirements. Auto-generates Rogers-branded React components with correct colour palette and typography.</p>
+        </div>
+      </div>
+
+      <h3 style="margin: 1.5rem 0 0.75rem; font-size: 1.1rem; color: var(--text-secondary);">☕ Java / Quarkus Developer</h3>
+      <div class="card-grid animate-in animate-in-delay-1">
+        <div class="card">
+          <div class="card-title">doc-coauthoring + webapp-testing</div>
+          <p><span class="badge badge-yellow">⭐ Essential</span></p>
+          <p>Generate Quarkus service architecture docs with <code>doc-coauthoring</code> and create integration test scaffolding with <code>webapp-testing</code>. Use OpenShift MCP for cluster deployment validation.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use doc-coauthoring to write a technical design for
+a Quarkus reactive REST service consuming Kafka events
+from the Rogers provisioning topic. Include: component
+diagram, MicroProfile Config properties, health check
+endpoints, and OpenShift resource requirements.</code></pre>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Custom skill: rogers-quarkus</div>
+          <p><span class="badge badge-blue">Build with skill-creator</span></p>
+          <p>Know Rogers Quarkus standards: UBI9 base images, OpenShift resource limits, Kafka topic naming conventions, MicroProfile Health/Metrics patterns, and internal Nexus artifact coordinates.</p>
+        </div>
+      </div>
+
+      <h3 style="margin: 1.5rem 0 0.75rem; font-size: 1.1rem; color: var(--text-secondary);">🚀 DevOps / Platform Engineer</h3>
+      <div class="card-grid animate-in animate-in-delay-1">
+        <div class="card">
+          <div class="card-title">mcp-builder + doc-coauthoring</div>
+          <p><span class="badge badge-yellow">⭐ Essential</span></p>
+          <p>Build custom MCP servers for internal tooling with <code>mcp-builder</code>, and generate runbooks, incident playbooks, and IaC documentation with <code>doc-coauthoring</code>.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use mcp-builder to create an MCP server wrapping the
+Rogers ServiceNow REST API with tools: create_incident,
+update_incident, search_cmdb, and get_change_window.
+Include authentication via env vars and error handling
+for rate limits.</code></pre>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Custom skill: rogers-platform</div>
+          <p><span class="badge badge-blue">Build with skill-creator</span></p>
+          <p>Know Rogers platform standards: OpenShift namespace conventions, Tekton pipeline templates, ArgoCD application manifests, Vault secret paths, and SRE runbook formats.</p>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <!-- 14 · SOFTWARE ARCHITECTS                               -->
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <h2 id="architects">🏛 14 · Software Architects</h2>
+      <p>ADRs, HLD/TDD documents, ARB presentation decks, NFR catalogues, and technology radars.</p>
+
+      <div class="card-grid animate-in animate-in-delay-1">
+
+        <div class="card">
+          <div class="card-title">doc-coauthoring — ADRs</div>
+          <p><span class="badge badge-yellow">⭐ Essential</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Iteratively author Architecture Decision Records using the Nygard format (Context, Decision, Consequences) through a guided coauthoring workflow.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the doc-coauthoring skill to write an ADR for
+choosing Kafka over ActiveMQ for the Rogers event
+streaming platform. Use Nygard format. Include: context,
+decision drivers, considered options with pros/cons,
+decision, and consequences. Reference CAP theorem.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">pptx — ARB Deck</div>
+          <p><span class="badge badge-yellow">⭐ Essential</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Create Architecture Review Board presentation decks with solution overview, C4 diagrams, NFR analysis, risk assessment, and approval slides.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the pptx skill to create an ARB presentation for
+the Rogers order management microservices migration.
+Slides: executive summary, current vs target
+architecture, C4 context diagram placeholder, NFR
+table (availability/latency/scalability), risks,
+timeline, and approval gate.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">xlsx — NFR Catalogue</div>
+          <p><span class="badge badge-green">Recommended</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Build a Non-Functional Requirements catalogue with categories (availability, performance, security, scalability, compliance), target SLAs, measurement method, and owner.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the xlsx skill to build an NFR catalogue for a
+carrier-grade Rogers billing service. Categories:
+Availability (99.99% SLA), Latency (p99 &lt;200ms),
+Security (SOC2/PCI-DSS), Scalability (10x peak),
+PIPEDA compliance. Include measurement method and
+ownership columns.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">web-artifacts-builder — Tech Radar</div>
+          <p><span class="badge badge-green">Recommended</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Generate an interactive technology radar (Adopt / Trial / Assess / Hold) as a self-contained HTML artifact with clickable blips and filter controls.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the web-artifacts-builder skill to create an
+interactive technology radar for Rogers Engineering.
+Rings: Adopt, Trial, Assess, Hold. Blips include:
+Quarkus, OpenShift, Kafka, Tekton, ArgoCD, Podman,
+Prisma Cloud, Snyk. Add filter by category: Languages,
+Platforms, Tools, Techniques.</code></pre>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="callout callout-tip animate-in animate-in-delay-2">
+        <strong>💡 Architect Custom Skill:</strong> Build a <code>rogers-architecture</code> skill that auto-numbers ADRs (ROG-ADR-NNNN), includes carrier-grade NFR sections, adds CRTC/PIPEDA compliance callouts, knows Rogers system names (ORCA, Harmony, Siebel), and auto-publishes to the Rogers Architecture Confluence space.
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <!-- 15 · API SPECIFICATIONS                                -->
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <h2 id="api-specs">📡 15 · API Specifications</h2>
+      <p>OpenAPI 3.x specs, AsyncAPI event schemas, API design guidelines, mock server generation, and TM Forum Open API alignment.</p>
+
+      <div class="card-grid animate-in animate-in-delay-1">
+
+        <div class="card">
+          <div class="card-title">doc-coauthoring — OpenAPI</div>
+          <p><span class="badge badge-yellow">⭐ Essential</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Iteratively build OpenAPI 3.x specifications through a structured coauthoring workflow — describe endpoints in plain language, then refine schema, error codes, and security schemes.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the doc-coauthoring skill to build an OpenAPI 3.x
+spec for a Rogers customer account API. Endpoints:
+GET /v1/accounts/{id}, PATCH /v1/accounts/{id},
+POST /v1/accounts/{id}/payments. Include: bearer auth,
+RFC 7807 error responses, correlation-id header,
+pagination with cursor, and JSON Schema components.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">web-artifacts-builder — API Explorer</div>
+          <p><span class="badge badge-green">Recommended</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Generate an interactive API explorer (Swagger UI-style) as a self-contained HTML artifact — shareable with stakeholders without deploying a server.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the web-artifacts-builder skill to create an
+interactive API explorer for the Rogers Billing API
+based on this OpenAPI spec. Show endpoints grouped by
+tag, include try-it-out with mock responses, and render
+request/response schemas with examples.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">doc-coauthoring — AsyncAPI</div>
+          <p><span class="badge badge-green">Recommended</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Build AsyncAPI 2.x/3.x specifications for Kafka and event-driven services — channels, message schemas, bindings, and server definitions.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the doc-coauthoring skill to write an AsyncAPI 3.x
+spec for the Rogers provisioning event stream. Channels:
+customer.created, plan.changed, service.activated.
+Include: Kafka bindings, Avro schema references,
+CloudEvents envelope, and consumer group guidance.</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">webapp-testing — Mock Server</div>
+          <p><span class="badge badge-green">Recommended</span> <span class="badge badge-purple">Skill</span></p>
+          <p>Generate a Playwright-based mock server or use the testing skill to create API contract test suites that validate implementations against the spec.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>Use the webapp-testing skill to generate API contract
+tests from this OpenAPI spec. Create tests for every
+endpoint: validate status codes, response schema (using
+Ajv), required headers (correlation-id, content-type),
+and error response RFC 7807 structure.</code></pre>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="callout callout-tip animate-in animate-in-delay-2">
+        <strong>💡 API Custom Skill:</strong> Build a <code>rogers-openapi</code> skill that enforces Rogers API standards: TM Forum Open API alignment checker, RFC 7807 error bodies, mandatory <code>correlation-id</code> and <code>x-b3-traceid</code> headers, Apigee proxy scaffolding, versioning policy (URI versioning v1/v2), and auto-commit to the Rogers internal API catalogue.
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <!-- 16 · UNDERSTAND ANYTHING (ANTHROPIC PLUGIN)            -->
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <h2 id="understand-anything">🧠 16 · Understand Anything <span style="font-size:0.85rem;font-weight:400;color:var(--text-secondary)">— Anthropic Plugin</span></h2>
+      <p>Six codebase intelligence skills that build a knowledge graph of any repository, then let you query, visualise, diff, and onboard from it. Install with: <code>copilot plugin install understand-anything</code></p>
+
+      <div class="callout callout-info animate-in animate-in-delay-1">
+        <strong>How it works:</strong> Run <code>/understand</code> once to analyse the repo and produce a <code>.understand-anything/knowledge-graph.json</code> file. All other skills in this plugin read from that graph — so you only need to rebuild it when the codebase changes significantly. Use <code>/understand --full</code> to force a rebuild.
+      </div>
+
+      <div class="card-grid animate-in animate-in-delay-2">
+
+        <div class="card">
+          <div class="card-title">/understand</div>
+          <p><span class="badge badge-yellow">⭐ Run first</span> <span class="badge badge-orange">Anthropic</span></p>
+          <p>Analyses the current codebase and produces an interactive knowledge graph capturing architecture, components, files, functions, classes, and their relationships. Scoped analysis supported via directory path argument.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>/understand
+# or scope to a subdirectory:
+/understand src/billing
+# force full rebuild:
+/understand --full</code></pre>
+          </div>
+          <p><em>Best for: First step on any new codebase. Architects, senior devs, onboarding leads.</em></p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">/understand-chat</div>
+          <p><span class="badge badge-yellow">⭐ Essential</span> <span class="badge badge-orange">Anthropic</span></p>
+          <p>Ask natural language questions about the codebase using the knowledge graph as context. Answers questions about architecture, dependencies, data flow, and component relationships without reading every file.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>/understand-chat Where does the payment processing
+logic live and what does it depend on?
+
+/understand-chat Which services call the CustomerAccount
+class and what data do they pass in?
+
+/understand-chat What are the entry points for the
+order management module?</code></pre>
+          </div>
+          <p><em>Best for: All developers, architects, code reviewers joining an unfamiliar codebase.</em></p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">/understand-dashboard</div>
+          <p><span class="badge badge-yellow">⭐ Essential</span> <span class="badge badge-orange">Anthropic</span></p>
+          <p>Launches an interactive web dashboard that visualises the knowledge graph — browse architecture layers, explore component relationships, and navigate the codebase visually. Requires <code>/understand</code> to have been run first.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>/understand-dashboard
+# or for a specific project path:
+/understand-dashboard ~/src/rogers-billing-service</code></pre>
+          </div>
+          <p><em>Best for: Architects presenting system design, PMs understanding scope, new team members exploring the codebase.</em></p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">/understand-diff</div>
+          <p><span class="badge badge-yellow">⭐ Essential for code review</span> <span class="badge badge-orange">Anthropic</span></p>
+          <p>Analyses current git diffs or pull request changes against the knowledge graph — identifies what components were affected, surfaces ripple-effect risks, and explains the architectural impact of changes.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>/understand-diff
+# Automatically analyses staged/unstaged changes
+# against the knowledge graph and reports:
+# - affected components
+# - downstream dependencies at risk
+# - architectural concerns</code></pre>
+          </div>
+          <p><em>Best for: Code reviewers, architects doing impact analysis, DevOps engineers validating change risk before deploy.</em></p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">/understand-explain</div>
+          <p><span class="badge badge-green">Recommended</span> <span class="badge badge-orange">Anthropic</span></p>
+          <p>Provides a thorough, in-depth explanation of a specific file, function, class, or module using the knowledge graph context — much richer than just reading the code because it includes call graphs and dependency context.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>/understand-explain src/billing/PaymentProcessor.java
+
+/understand-explain src/api/AccountController.ts
+
+# Ask a follow-up with understand-chat:
+/understand-chat How does PaymentProcessor relate
+to the fraud detection module?</code></pre>
+          </div>
+          <p><em>Best for: Developers debugging unfamiliar code, architects reviewing implementations, BAs understanding what a system actually does.</em></p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">/understand-onboard</div>
+          <p><span class="badge badge-green">Recommended</span> <span class="badge badge-orange">Anthropic</span></p>
+          <p>Generates a comprehensive onboarding guide for new team members from the project's knowledge graph — covering architecture overview, key components, getting-started steps, and guided tour of the codebase.</p>
+          <div class="code-block" style="margin-top:0.75rem;">
+            <div class="code-block-header"><span class="lang-badge">prompt</span></div>
+            <pre><code>/understand-onboard
+# Produces a structured onboarding doc covering:
+# - Project overview and purpose
+# - Architecture layers
+# - Key components and where to find them
+# - Suggested reading order for new devs
+# - Common workflows and entry points</code></pre>
+          </div>
+          <p><em>Best for: Tech leads onboarding new hires, architects documenting systems, PMs who need to understand what the team built.</em></p>
+        </div>
+
+      </div>
+
+      <div class="compare-table-wrap animate-in animate-in-delay-2">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Skill</th>
+              <th>Run when…</th>
+              <th>Best roles</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>/understand</code></td><td>First time on a codebase, or after major changes</td><td>All roles — prerequisite for others</td></tr>
+            <tr><td><code>/understand-chat</code></td><td>You have a question about how the code works</td><td>Developers, Architects, BAs, Code Reviewers</td></tr>
+            <tr><td><code>/understand-dashboard</code></td><td>You want a visual map of the architecture</td><td>Architects, PMs, Onboarding leads</td></tr>
+            <tr><td><code>/understand-diff</code></td><td>Before or during a PR review</td><td>Code Reviewers, Architects, DevOps</td></tr>
+            <tr><td><code>/understand-explain</code></td><td>You need a deep-dive on a specific file or class</td><td>Developers, Architects, BAs</td></tr>
+            <tr><td><code>/understand-onboard</code></td><td>A new person is joining the team</td><td>Tech Leads, Architects, PMs</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <!-- MCP SERVERS FOR ENTERPRISE                             -->
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <h2 id="mcp-enterprise">🔌 Enterprise MCP Servers for Rogers Engineers</h2>
+      <p>
+        MCP servers connect Copilot CLI directly to your enterprise toolchain. Install once in
+        <code>~/.copilot/config.json</code> or bundle into a Rogers internal plugin.
+        See the <a href="mcp.html">MCP Servers page</a> for setup instructions.
+      </p>
+
+      <div class="compare-table-wrap animate-in animate-in-delay-1">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Server</th>
+              <th>Package / Command</th>
+              <th>What Copilot can do</th>
+              <th>Rogers use case</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>GitHub</strong> <span class="badge badge-green">Built-in</span></td>
+              <td><code>gh mcp serve</code></td>
+              <td>Read/write issues, PRs, code search, Actions</td>
+              <td>PR review, issue triage, CI debugging</td>
+            </tr>
+            <tr>
+              <td><strong>Jira / Confluence</strong></td>
+              <td><code>@atlassian/mcp-atlassian</code></td>
+              <td>Create/update Jira issues, read Confluence pages</td>
+              <td>Ticket creation from code, sprint planning, doc search</td>
+            </tr>
+            <tr>
+              <td><strong>Kubernetes</strong></td>
+              <td><code>mcp-server-kubernetes</code></td>
+              <td>Query pods, deployments, services, logs</td>
+              <td>OpenShift cluster health, incident investigation</td>
+            </tr>
+            <tr>
+              <td><strong>PostgreSQL / MySQL</strong></td>
+              <td><code>@modelcontextprotocol/server-postgres</code></td>
+              <td>Run queries, inspect schema, explain query plans</td>
+              <td>BSS/OSS database investigation, schema docs</td>
+            </tr>
+            <tr>
+              <td><strong>Slack</strong></td>
+              <td><code>@modelcontextprotocol/server-slack</code></td>
+              <td>Send messages, read channels, search history</td>
+              <td>Incident notifications, on-call escalation</td>
+            </tr>
+            <tr>
+              <td><strong>Figma</strong></td>
+              <td><code>figma-mcp-server</code></td>
+              <td>Read design files, inspect components, export specs</td>
+              <td>Design-to-code, component spec extraction</td>
+            </tr>
+            <tr>
+              <td><strong>Azure DevOps</strong></td>
+              <td><code>@azure-devops/mcp</code></td>
+              <td>Pipelines, boards, repos, release management</td>
+              <td>Rogers Azure-based CI/CD pipelines</td>
+            </tr>
+            <tr>
+              <td><strong>Terraform Cloud (HCP)</strong></td>
+              <td><code>hashicorp/mcp-terraform</code></td>
+              <td>Workspace runs, plan output, state queries</td>
+              <td>IaC change review, state validation</td>
+            </tr>
+            <tr>
+              <td><strong>ServiceNow</strong></td>
+              <td>Custom via <code>mcp-builder</code></td>
+              <td>Create/query incidents, change requests, CMDB</td>
+              <td>ITSM integration for platform team workflows</td>
+            </tr>
+            <tr>
+              <td><strong>Dynatrace / Datadog</strong></td>
+              <td>Custom via <code>mcp-builder</code></td>
+              <td>Query metrics, traces, alerts, SLO status</td>
+              <td>Incident investigation, performance analysis</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Installing MCP servers</h3>
+      <div class="code-block animate-in animate-in-delay-2">
+        <div class="code-block-header"><span class="lang-badge">bash</span><button class="copy-btn">Copy</button></div>
+        <pre><code><span class="token-comment"># Add directly from the CLI</span>
+<span class="token-cmd">/mcp</span> add jira -- npx @atlassian/mcp-atlassian --jira-url https://rogers.atlassian.net
+
+<span class="token-comment"># Or configure in ~/.copilot/config.json</span>
+{
+  "mcpServers": {
+    "jira": {
+      "command": "npx",
+      "args": ["-y", "@atlassian/mcp-atlassian", "--jira-url", "https://rogers.atlassian.net"],
+      "env": { "ATLASSIAN_TOKEN": "${ATLASSIAN_TOKEN}" }
+    },
+    "kubernetes": {
+      "command": "npx",
+      "args": ["-y", "mcp-server-kubernetes"],
+      "env": { "KUBECONFIG": "${HOME}/.kube/config" }
+    }
+  }
+}</code></pre>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <!-- SKILL-CREATOR                                          -->
+      <!-- ═══════════════════════════════════════════════════════ -->
+      <h2 id="skill-creator">🛠 The skill-creator Skill</h2>
+      <p>
+        <strong>skill-creator</strong> is the meta-skill — it creates, modifies, and evaluates other skills.
+        This is how Rogers teams can build custom skills encoding internal standards, domain knowledge,
+        and company-specific workflows into reusable, shareable Copilot extensions.
+      </p>
+
+      <div class="callout callout-tip animate-in animate-in-delay-1">
+        <span class="callout-icon">🌟</span>
+        <div class="callout-body">
+          <div class="callout-title">skill-creator capabilities</div>
+          <p class="callout-text">
+            skill-creator can: <strong>create</strong> a skill from a plain-language description,
+            <strong>edit</strong> existing skill definitions, <strong>run evals</strong> to test how well the skill
+            triggers and responds, <strong>benchmark performance</strong> with variance analysis, and
+            <strong>optimise the skill description</strong> for better auto-triggering accuracy.
+          </p>
+        </div>
+      </div>
+
+      <h3>How skill-creator works</h3>
+      <ol style="margin-left:1.5rem;line-height:2;">
+        <li>You describe what you want the skill to do (domain, behaviour, output format, constraints)</li>
+        <li>skill-creator generates the skill's <code>description</code>, <code>instructions</code>, and <code>tools</code> fields</li>
+        <li>It runs evaluation prompts to test triggering accuracy</li>
+        <li>You iterate — refine the description, add examples, tune the instructions</li>
+        <li>Package the skill JSON into a plugin and distribute to the team</li>
+      </ol>
+
+      <h3>Recommended custom skills for Rogers teams</h3>
+      <div class="compare-table-wrap animate-in animate-in-delay-2">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Skill Name</th>
+              <th>What it would encode</th>
+              <th>Value for Rogers</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>rogers-telecom</code></td>
+              <td>TM Forum APIs, BSS/OSS bounded contexts, network taxonomy</td>
+              <td>Every engineer gets telecom domain expertise instantly</td>
+            </tr>
+            <tr>
+              <td><code>rogers-c4</code></td>
+              <td>C4 templates, Rogers system names, preferred diagram format</td>
+              <td>Consistent architecture diagrams across all teams</td>
+            </tr>
+            <tr>
+              <td><code>rogers-tdd</code></td>
+              <td>Team test conventions, Spring Boot/pytest boilerplate, mock patterns</td>
+              <td>Standardised TDD scaffolding for Java and Python services</td>
+            </tr>
+            <tr>
+              <td><code>rogers-adr</code></td>
+              <td>ADR template, Rogers decision categories, ARB requirements</td>
+              <td>Consistent, ARB-ready ADRs from every team</td>
+            </tr>
+            <tr>
+              <td><code>rogers-runbook</code></td>
+              <td>SRE runbook format, OpenShift commands, escalation paths</td>
+              <td>Runbooks that match Rogers on-call standards</td>
+            </tr>
+            <tr>
+              <td><code>rogers-openapi</code></td>
+              <td>Rogers API standards, TM Forum extensions, security headers</td>
+              <td>API specs that pass Rogers API governance gate automatically</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Creating a custom skill with skill-creator</h3>
+      <div class="code-block animate-in animate-in-delay-3">
+        <div class="code-block-header"><span class="lang-badge">prompt</span><button class="copy-btn">Copy</button></div>
+        <pre><code><span class="token-comment"># Step 1 — create the skill</span>
+Use the skill-creator skill to create a "rogers-adr" skill that:
+- Generates Architecture Decision Records following the MADR template
+- Knows Rogers' six architecture domains (BSS, OSS, Digital, Network, Data, Platform)
+- Includes a section for TM Forum impact assessment
+- References Rogers API governance standards
+- Outputs a markdown file named ADR-NNNN-&lt;slug&gt;.md
+
+<span class="token-comment"># Step 2 — run evals to test triggering</span>
+Use the skill-creator skill to run evals for the rogers-adr skill.
+
+<span class="token-comment"># Step 3 — optimise the description</span>
+Use the skill-creator skill to optimise the rogers-adr skill description
+for better triggering accuracy.
+
+<span class="token-comment"># Step 4 — package into a plugin and share</span>
+<span class="token-cmd">/plugin</span> install github:rogers-digital/copilot-plugins</code></pre>
+      </div>
+
+      <!-- Quick-reference summary table -->
+      <h2 id="summary">📋 Quick Reference: All Skills by Category</h2>
+      <div class="compare-table-wrap animate-in animate-in-delay-1">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Use Case</th>
+              <th>Primary skill(s)</th>
+              <th>Supporting skills</th>
+              <th>MCP recommendation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Frontend Design</strong></td>
+              <td>frontend-design, web-artifacts-builder</td>
+              <td>theme-factory, canvas-design, webapp-testing</td>
+              <td>Figma MCP</td>
+            </tr>
+            <tr>
+              <td><strong>SDLC / Docs</strong></td>
+              <td>doc-coauthoring, internal-comms</td>
+              <td>pptx, docx, xlsx</td>
+              <td>Jira MCP, Confluence MCP</td>
+            </tr>
+            <tr>
+              <td><strong>TDD / Testing</strong></td>
+              <td>webapp-testing, Plan Mode</td>
+              <td>doc-coauthoring, skill-creator</td>
+              <td>GitHub MCP (PR CI status)</td>
+            </tr>
+            <tr>
+              <td><strong>Architecture</strong></td>
+              <td>doc-coauthoring</td>
+              <td>web-artifacts-builder, mcp-builder, pptx, docx</td>
+              <td>GitHub MCP, Confluence MCP</td>
+            </tr>
+            <tr>
+              <td><strong>C4 Diagrams</strong></td>
+              <td>web-artifacts-builder, Mermaid (built-in)</td>
+              <td>skill-creator (rogers-c4), mcp-builder (Structurizr)</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><strong>Telecom (Rogers)</strong></td>
+              <td>doc-coauthoring, mcp-builder</td>
+              <td>xlsx, pdf, pptx, internal-comms, skill-creator</td>
+              <td>Custom TM Forum API MCP</td>
+            </tr>
+            <tr>
+              <td><strong>DevOps / Platform</strong></td>
+              <td>mcp-builder, doc-coauthoring</td>
+              <td>internal-comms, pptx, webapp-testing, xlsx</td>
+              <td>Kubernetes MCP, Terraform MCP, ServiceNow MCP</td>
+            </tr>
+            <tr>
+              <td><strong>Data &amp; Analytics</strong></td>
+              <td>xlsx</td>
+              <td>pdf, web-artifacts-builder, pptx, canvas-design</td>
+              <td>PostgreSQL MCP, Azure Synapse MCP</td>
+            </tr>
+            <tr>
+              <td><strong>Code Review</strong></td>
+              <td>/review (built-in), GitHub MCP</td>
+              <td>doc-coauthoring, internal-comms</td>
+              <td>GitHub MCP (built-in)</td>
+            </tr>
+            <tr>
+              <td><strong>Project Management</strong></td>
+              <td>pptx, docx, xlsx, internal-comms</td>
+              <td>doc-coauthoring, skill-creator (rogers-pm-accelerator)</td>
+              <td>Jira MCP, Confluence MCP</td>
+            </tr>
+            <tr>
+              <td><strong>Business Analyst / BSA</strong></td>
+              <td>doc-coauthoring, docx</td>
+              <td>pptx, web-artifacts-builder, xlsx, skill-creator (rogers-ba-toolkit)</td>
+              <td>Jira MCP, Confluence MCP</td>
+            </tr>
+            <tr>
+              <td><strong>Requirements Gathering</strong></td>
+              <td>xlsx (RTM), docx</td>
+              <td>doc-coauthoring, pptx, skill-creator (rogers-requirements-coach)</td>
+              <td>Jira MCP, Confluence MCP</td>
+            </tr>
+            <tr>
+              <td><strong>Software Developers</strong></td>
+              <td>webapp-testing, frontend-design, doc-coauthoring</td>
+              <td>mcp-builder, skill-creator (rogers-backend / rogers-ui / rogers-quarkus)</td>
+              <td>GitHub MCP, Jira MCP, OpenShift MCP, Kafka MCP</td>
+            </tr>
+            <tr>
+              <td><strong>Software Architects</strong></td>
+              <td>doc-coauthoring (ADRs), pptx (ARB)</td>
+              <td>xlsx (NFR), web-artifacts-builder (tech radar), skill-creator (rogers-architecture)</td>
+              <td>GitHub MCP, Confluence MCP</td>
+            </tr>
+            <tr>
+              <td><strong>API Specifications</strong></td>
+              <td>doc-coauthoring (OpenAPI/AsyncAPI)</td>
+              <td>web-artifacts-builder (explorer), webapp-testing (contracts), skill-creator (rogers-openapi)</td>
+              <td>GitHub MCP, Jira MCP</td>
+            </tr>
+            <tr>
+              <td><strong>Understand Anything 🧠</strong></td>
+              <td>/understand, /understand-chat, /understand-explain, /understand-onboard</td>
+              <td>/understand-diff (PR review), /understand-dashboard (architecture viz)</td>
+              <td>GitHub MCP (diff context)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Page nav -->
+      <nav class="page-nav">
+        <a href="skills.html" class="page-nav-link">
+          <span class="page-nav-label">← Previous</span>
+          <span class="page-nav-title">Skills</span>
+        </a>
+        <a href="mcp.html" class="page-nav-link page-nav-link--next">
+          <span class="page-nav-label">Next →</span>
+          <span class="page-nav-title">MCP Servers</span>
+        </a>
+      </nav>
+
+    </div><!-- /content -->
+
+    <footer class="footer">
+      <span>GitHub Copilot CLI Training Guide</span>
+      <span>Not affiliated with GitHub · <a href="https://docs.github.com/copilot" target="_blank">Official Docs</a></span>
+    </footer>
+  </main>
+
+</div><!-- /layout -->
+
+<script src="js/site.js"></script>
+
+</body>
+</html>

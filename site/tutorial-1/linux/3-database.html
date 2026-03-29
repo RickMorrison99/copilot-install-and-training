@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Database Layer — Linux — Tutorial 1 — GitHub Copilot CLI Training</title>
+  <script>(function(){var t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.classList.add(t);})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/style.css" />
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to content</a>
+<div class="reading-progress" id="reading-progress"></div>
+<header class="nav">
+  <button class="nav-menu-btn" id="menu-btn" aria-label="Toggle menu">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  <a href="../../index.html" class="nav-logo">
+    <img src="../../images/Rogers_logo-OG.png" alt="Rogers" />
+    <span class="nav-logo-divider" aria-hidden="true"></span>
+    <span class="nav-logo-title">Copilot CLI Guide</span>
+  </a>
+  <div class="nav-spacer"></div>
+  <ul class="nav-links">
+    <li><a href="../../index.html">Home</a></li>
+    <li><a href="../../getting-started.html">Get Started</a></li>
+    <li><a href="../../mapping.html">Claude → Copilot</a></li>
+    <li><a href="../../cheatsheet.html">Cheatsheet</a></li>
+    <li><a href="https://docs.github.com/copilot" target="_blank" rel="noopener">Docs ↗</a></li>
+  </ul>
+  <button id="theme-btn" onclick="toggleTheme()" aria-label="Switch to light mode" title="Toggle light/dark mode">
+    <span class="theme-toggle-track" aria-hidden="true">
+      <span class="theme-toggle-thumb"></span>
+    </span>
+  </button>
+</header>
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <nav>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Home</div>
+        <ul class="sidebar-nav">
+          <li><a href="../../index.html">← Main Site</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Tutorial 1</div>
+        <ul class="sidebar-nav">
+          <li><a href="../index.html">Overview</a></li>
+          <li><a href="../architecture.html">Architecture</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">🪟 Windows Guide</div>
+        <ul class="sidebar-nav">
+          <li><a href="../windows/index.html">Hub</a></li>
+          <li><a href="../windows/1-prerequisites.html">1. Prerequisites</a></li>
+          <li><a href="../windows/2-minikube.html">2. Minikube Setup</a></li>
+          <li><a href="../windows/3-database.html">3. Database Layer</a></li>
+          <li><a href="../windows/4-logic.html">4. Logic Layer</a></li>
+          <li><a href="../windows/5-ui.html">5. UI Layer</a></li>
+          <li><a href="../windows/6-observability.html">6. Observability</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">🍎 macOS Guide</div>
+        <ul class="sidebar-nav">
+          <li><a href="../mac/index.html">Hub</a></li>
+          <li><a href="../mac/1-prerequisites.html">1. Prerequisites</a></li>
+          <li><a href="../mac/2-minikube.html">2. Minikube Setup</a></li>
+          <li><a href="../mac/3-database.html">3. Database Layer</a></li>
+          <li><a href="../mac/4-logic.html">4. Logic Layer</a></li>
+          <li><a href="../mac/5-ui.html">5. UI Layer</a></li>
+          <li><a href="../mac/6-observability.html">6. Observability</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">🐧 Linux Guide</div>
+        <ul class="sidebar-nav">
+          <li><a href="../linux/index.html">Hub</a></li>
+          <li><a href="../linux/1-prerequisites.html">1. Prerequisites</a></li>
+          <li><a href="../linux/2-minikube.html">2. Minikube Setup</a></li>
+          <li><a href="../linux/3-database.html" class="active">3. Database Layer</a></li>
+          <li><a href="../linux/4-logic.html">4. Logic Layer</a></li>
+          <li><a href="../linux/5-ui.html">5. UI Layer</a></li>
+          <li><a href="../linux/6-observability.html">6. Observability</a></li>
+        </ul>
+      </div>
+    </nav>
+  </aside>
+  <main class="main" id="main-content">
+    <div class="content">
+
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <a href="../index.html">Tutorial 1</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <a href="../linux/index.html">Linux</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span class="breadcrumb-current">Database Layer</span>
+      </nav>
+
+      <div class="page-header animate-in">
+        <div class="page-eyebrow">Tutorial 1 · Linux · Step 3</div>
+        <h1 class="page-title">Database Layer</h1>
+        <p class="page-subtitle">Deploy PostgreSQL on Kubernetes using Helm and seed it with sample data</p>
+        <div class="badge-row">
+          <span class="badge badge-purple">Step 3 of 6</span>
+          <span class="badge badge-cyan">PostgreSQL</span>
+          <span class="badge badge-green">Helm</span>
+        </div>
+      </div>
+
+      <h2>Add the Bitnami Helm Repository</h2>
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="lang-badge">bash</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code>helm repo add bitnami https://charts.bitnami.com/bitnami
+helm repo update</code></pre>
+      </div>
+
+      <h2>Deploy PostgreSQL</h2>
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="lang-badge">bash</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code>helm install postgres bitnami/postgresql \
+  --namespace tutorial-1 \
+  --set auth.postgresPassword=postgres \
+  --set auth.database=appdb \
+  --set primary.persistence.size=2Gi</code></pre>
+      </div>
+
+      <h2>Create the Schema</h2>
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="lang-badge">bash</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code># Wait for the pod to be ready
+kubectl wait pod --for=condition=ready -l app.kubernetes.io/name=postgresql --timeout=120s
+
+# Get the pod name
+PGPOD=$(kubectl get pod -l app.kubernetes.io/name=postgresql -o jsonpath='{.items[0].metadata.name}')
+
+# Create schema
+kubectl exec -it $PGPOD -- psql -U postgres -d appdb -c "
+CREATE TABLE IF NOT EXISTS items (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  description TEXT,
+  price DECIMAL(10,2),
+  created_at TIMESTAMP DEFAULT NOW()
+);"</code></pre>
+      </div>
+
+      <h2>Create a Seed Job</h2>
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="lang-badge">yaml</span>
+          <span>seed-job.yaml</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code>apiVersion: batch/v1
+kind: Job
+metadata:
+  name: db-seed
+  namespace: tutorial-1
+spec:
+  template:
+    spec:
+      containers:
+      - name: seed
+        image: postgres:15
+        env:
+        - name: PGPASSWORD
+          value: postgres
+        command:
+        - psql
+        - -h
+        - postgres-postgresql
+        - -U
+        - postgres
+        - -d
+        - appdb
+        - -c
+        - |
+          INSERT INTO items (name, description, price) VALUES
+            ('Rogers 5G Plan', 'Unlimited 5G data plan', 85.00),
+            ('Rogers Home Internet', 'Gigabit fibre internet', 99.99),
+            ('Rogers TV Package', 'Premium TV with 4K', 75.00),
+            ('Rogers Business Bundle', 'Business voice + data', 149.99),
+            ('Rogers Wireless Device', 'Latest smartphone', 999.99)
+          ON CONFLICT DO NOTHING;
+      restartPolicy: Never</code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="lang-badge">bash</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code>kubectl apply -f seed-job.yaml
+kubectl wait job/db-seed --for=condition=complete --timeout=60s</code></pre>
+      </div>
+
+      <h2>Verify the Data</h2>
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="lang-badge">bash</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code>PGPOD=$(kubectl get pod -l app.kubernetes.io/name=postgresql -o jsonpath='{.items[0].metadata.name}')
+kubectl exec -it $PGPOD -- psql -U postgres -d appdb -c "SELECT * FROM items;"</code></pre>
+      </div>
+
+      <div class="diagram-wrap">
+        <div class="diagram-title">Database Architecture</div>
+        <div class="diagram-box">
+          <pre class="mermaid">
+flowchart LR
+    HELM[Helm Chart\nbitnami/postgresql] --> PG[(PostgreSQL Pod\nappdb)]
+    JOB[Seed Job\npostgres:15] --> PG
+    SVC[postgresql Service\nClusterIP:5432] --> PG
+          </pre>
+        </div>
+        <div class="diagram-caption">PostgreSQL is accessed within the cluster via its Kubernetes Service.</div>
+      </div>
+
+      <nav class="page-nav" aria-label="Page navigation">
+        <a href="2-minikube.html" class="page-nav-link">← Minikube Setup</a>
+        <a href="4-logic.html" class="page-nav-link page-nav-link--next">Logic Layer →</a>
+      </nav>
+
+    </div>
+    <footer class="footer">
+      <span>GitHub Copilot CLI Training Guide</span>
+      <span>Not affiliated with GitHub · <a href="https://docs.github.com/copilot" target="_blank">Official Docs</a></span>
+    </footer>
+  </main>
+</div>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  window.mermaid = mermaid;
+  window.dispatchEvent(new Event('mermaid-ready'));
+</script>
+<script src="../../js/site.js"></script>
+</body>
+</html>

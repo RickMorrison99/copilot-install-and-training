@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tutorial 1 — Hello World Full Stack · GitHub Copilot CLI Training</title>
+  <script>/* Inline theme init — runs before first paint to prevent flash */
+  (function(){var t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.classList.add(t);})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<!-- Skip link -->
+<a href="#main-content" class="skip-link">Skip to content</a>
+<!-- Reading progress -->
+<div class="reading-progress" id="reading-progress"></div>
+
+<!-- ── Top Nav ──────────────────────────────────────────── -->
+<header class="nav">
+  <button class="nav-menu-btn" id="menu-btn" aria-label="Toggle menu">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  <a href="../index.html" class="nav-logo">
+    <img src="../images/Rogers_logo-OG.png" alt="Rogers" />
+    <span class="nav-logo-divider" aria-hidden="true"></span>
+    <span class="nav-logo-title">Copilot CLI Guide</span>
+  </a>
+  <div class="nav-spacer"></div>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../getting-started.html">Get Started</a></li>
+    <li><a href="../mapping.html">Claude → Copilot</a></li>
+    <li><a href="../cheatsheet.html">Cheatsheet</a></li>
+    <li><a href="https://docs.github.com/copilot" target="_blank" rel="noopener">Docs ↗</a></li>
+  </ul>
+  <button id="theme-btn" onclick="toggleTheme()" aria-label="Switch to light mode" title="Toggle light/dark mode">
+    <span class="theme-toggle-track" aria-hidden="true">
+      <span class="theme-toggle-thumb"></span>
+    </span>
+  </button>
+</header>
+
+<!-- Sidebar scrim for mobile -->
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+
+<div class="layout">
+
+  <!-- ── Sidebar ──────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <nav>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Home</div>
+        <ul class="sidebar-nav">
+          <li><a href="../index.html">← Main Site</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Tutorial 1</div>
+        <ul class="sidebar-nav">
+          <li><a href="index.html" class="active">Overview</a></li>
+          <li><a href="architecture.html">Architecture</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">🪟 Windows Guide</div>
+        <ul class="sidebar-nav">
+          <li><a href="windows/index.html">Hub</a></li>
+          <li><a href="windows/1-prerequisites.html">1. Prerequisites</a></li>
+          <li><a href="windows/2-minikube.html">2. Minikube Setup</a></li>
+          <li><a href="windows/3-database.html">3. Database Layer</a></li>
+          <li><a href="windows/4-logic.html">4. Logic Layer</a></li>
+          <li><a href="windows/5-ui.html">5. UI Layer</a></li>
+          <li><a href="windows/6-observability.html">6. Observability</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">🍎 macOS Guide</div>
+        <ul class="sidebar-nav">
+          <li><a href="mac/index.html">Hub</a></li>
+          <li><a href="mac/1-prerequisites.html">1. Prerequisites</a></li>
+          <li><a href="mac/2-minikube.html">2. Minikube Setup</a></li>
+          <li><a href="mac/3-database.html">3. Database Layer</a></li>
+          <li><a href="mac/4-logic.html">4. Logic Layer</a></li>
+          <li><a href="mac/5-ui.html">5. UI Layer</a></li>
+          <li><a href="mac/6-observability.html">6. Observability</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">🐧 Linux Guide</div>
+        <ul class="sidebar-nav">
+          <li><a href="linux/index.html">Hub</a></li>
+          <li><a href="linux/1-prerequisites.html">1. Prerequisites</a></li>
+          <li><a href="linux/2-minikube.html">2. Minikube Setup</a></li>
+          <li><a href="linux/3-database.html">3. Database Layer</a></li>
+          <li><a href="linux/4-logic.html">4. Logic Layer</a></li>
+          <li><a href="linux/5-ui.html">5. UI Layer</a></li>
+          <li><a href="linux/6-observability.html">6. Observability</a></li>
+        </ul>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- ── Main Content ──────────────────────────────────────── -->
+  <main class="main" id="main-content">
+    <div class="content">
+
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <span>Tutorial 1</span>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-current">Overview</span>
+      </nav>
+
+      <!-- Page Header -->
+      <header class="page-header animate-in">
+        <div class="page-eyebrow">Tutorial 1</div>
+        <h1 class="page-title">Hello World: React + FastAPI + PostgreSQL on Minikube</h1>
+        <p class="page-subtitle">
+          A complete hands-on tutorial building and observing a 3-tier app on a local Kubernetes cluster
+        </p>
+        <div class="badge-row">
+          <span class="badge badge-purple">Tutorial 1</span>
+          <span class="badge badge-cyan">Minikube</span>
+          <span class="badge badge-green">OpenTelemetry</span>
+          <span class="badge badge-orange">Jaeger + Kiali</span>
+        </div>
+      </header>
+
+      <!-- What You'll Build -->
+      <div class="callout callout-tip animate-in animate-in-delay-1">
+        <span class="callout-icon">🚀</span>
+        <div class="callout-body">
+          <div class="callout-title">What You'll Build</div>
+          <p class="callout-text">
+            A Hello World app with React frontend, FastAPI backend, and PostgreSQL database. Every HTTP request
+            is traced end-to-end with OpenTelemetry spans, visualised in Jaeger (trace timeline) and Kiali
+            (service mesh graph). All running locally on Minikube — no cloud account needed.
+          </p>
+        </div>
+      </div>
+
+      <!-- Architecture Overview -->
+      <h2 id="architecture-overview">Architecture Overview</h2>
+      <div class="diagram-wrap animate-in animate-in-delay-2">
+        <div class="diagram-title">Full Stack Architecture</div>
+        <div class="diagram-box">
+          <div class="mermaid">
+flowchart LR
+    B([Browser]) --> R[React App\nnginx · port 3000]
+    R -->|HTTP /api/greetings| F[FastAPI\nport 8000]
+    F -->|SQL| P[(PostgreSQL\nport 5432)]
+    F -->|OTLP gRPC| C[OTel Collector\nport 4317]
+    C -->|Jaeger format| J[Jaeger\nport 16686]
+    K[Kiali\nport 20001] -.->|service mesh graph| R
+    K -.-> F
+    style B fill:#da291c,color:#fff
+    style J fill:#60a5fa,color:#111
+    style K fill:#34d399,color:#111
+          </div>
+        </div>
+        <p class="diagram-caption">Every layer runs as a Kubernetes Deployment. OpenTelemetry auto-instruments FastAPI — no code changes needed for basic tracing.</p>
+      </div>
+
+      <!-- Tech Stack -->
+      <h2 id="tech-stack">Tech Stack</h2>
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Layer</th>
+              <th>Technology</th>
+              <th>Role</th>
+              <th>K8s Port</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>UI</strong></td>
+              <td>React 18 + nginx</td>
+              <td>Serves the frontend; proxies /api to FastAPI</td>
+              <td>3000</td>
+            </tr>
+            <tr>
+              <td><strong>Logic</strong></td>
+              <td>Python 3.11 + FastAPI</td>
+              <td>REST API; auto-instrumented with OTel</td>
+              <td>8000</td>
+            </tr>
+            <tr>
+              <td><strong>Database</strong></td>
+              <td>PostgreSQL 16</td>
+              <td>Stores greetings; seeded with mock data</td>
+              <td>5432</td>
+            </tr>
+            <tr>
+              <td><strong>Tracing</strong></td>
+              <td>OpenTelemetry Collector</td>
+              <td>Receives OTel spans; exports to Jaeger</td>
+              <td>4317 / 55681</td>
+            </tr>
+            <tr>
+              <td><strong>Trace UI</strong></td>
+              <td>Jaeger</td>
+              <td>Visualises distributed traces</td>
+              <td>16686</td>
+            </tr>
+            <tr>
+              <td><strong>Mesh UI</strong></td>
+              <td>Kiali</td>
+              <td>Service mesh topology &amp; health</td>
+              <td>20001</td>
+            </tr>
+            <tr>
+              <td><strong>Cluster</strong></td>
+              <td>Minikube</td>
+              <td>Local Kubernetes — runs everything</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Choose Your Platform -->
+      <h2 id="choose-platform">Choose Your Platform</h2>
+      <div class="card-grid">
+        <div class="card">
+          <div style="font-size:2rem;margin-bottom:0.75rem">🪟</div>
+          <h3 style="margin:0 0 0.5rem">Windows</h3>
+          <p style="color:var(--color-text-secondary);font-size:0.9rem;margin:0 0 1rem">
+            Hyper-V or Docker driver, PowerShell commands, winget installs
+          </p>
+          <a href="windows/index.html" class="page-nav-link page-nav-link--next" style="display:inline-flex;padding:0.5rem 1rem;font-size:0.875rem">
+            <span class="page-nav-title">Start Windows Guide →</span>
+          </a>
+        </div>
+        <div class="card">
+          <div style="font-size:2rem;margin-bottom:0.75rem">🍎</div>
+          <h3 style="margin:0 0 0.5rem">macOS</h3>
+          <p style="color:var(--color-text-secondary);font-size:0.9rem;margin:0 0 1rem">
+            Podman or Docker driver, Homebrew installs, Apple Silicon ready
+          </p>
+          <a href="mac/index.html" class="page-nav-link page-nav-link--next" style="display:inline-flex;padding:0.5rem 1rem;font-size:0.875rem">
+            <span class="page-nav-title">Start macOS Guide →</span>
+          </a>
+        </div>
+        <div class="card">
+          <div style="font-size:2rem;margin-bottom:0.75rem">🐧</div>
+          <h3 style="margin:0 0 0.5rem">Linux</h3>
+          <p style="color:var(--color-text-secondary);font-size:0.9rem;margin:0 0 1rem">
+            Docker (rootless) or KVM2 driver, apt/dnf/pacman installs
+          </p>
+          <a href="linux/index.html" class="page-nav-link page-nav-link--next" style="display:inline-flex;padding:0.5rem 1rem;font-size:0.875rem">
+            <span class="page-nav-title">Start Linux Guide →</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Prerequisites -->
+      <h2 id="prerequisites">Prerequisites (All Platforms)</h2>
+      <ul>
+        <li>VS Code with Kubernetes + Python + ESLint extensions</li>
+        <li>minikube v1.33+, kubectl v1.29+, Helm v3.14+</li>
+        <li>Docker Desktop (Windows/Mac) or Docker Engine (Linux) — OR Podman Desktop</li>
+        <li>Python 3.11+, Node.js 20+</li>
+        <li>8 GB RAM and 4 CPU cores available for the cluster</li>
+      </ul>
+
+      <!-- How Observability Works -->
+      <h2 id="observability">How Observability Works</h2>
+      <div class="callout callout-info">
+        <span class="callout-icon">🔭</span>
+        <div class="callout-body">
+          <div class="callout-title">OTel SDK + Collector + Jaeger / Kiali</div>
+          <p class="callout-text">
+            <strong>OTel SDK:</strong> <code>opentelemetry-instrument</code> wraps FastAPI automatically — captures HTTP request/response, DB query spans, and timing without any code changes.<br /><br />
+            <strong>OTel Collector:</strong> receives spans from FastAPI, batches them, and forwards to Jaeger. Kiali reads Envoy/Prometheus metrics for the service mesh graph, updating in real-time as requests flow through the cluster.
+          </p>
+        </div>
+      </div>
+
+      <div class="diagram-wrap">
+        <div class="diagram-title">Request + Trace Flow</div>
+        <div class="diagram-box">
+          <div class="mermaid">
+sequenceDiagram
+    participant B as Browser
+    participant R as React
+    participant F as FastAPI
+    participant P as PostgreSQL
+    participant C as OTel Collector
+    participant J as Jaeger
+
+    B->>R: GET /
+    R->>F: GET /api/greetings
+    F->>P: SELECT * FROM greetings
+    P-->>F: rows
+    F-->>R: JSON response
+    R-->>B: Rendered page
+
+    Note over F,C: OTel SDK auto-creates spans
+    F->>C: OTLP export (HTTP spans + DB spans)
+    C->>J: Jaeger format
+    Note over J: Trace visible at :16686
+          </div>
+        </div>
+        <p class="diagram-caption">Every layer in the request chain produces a span. The OTel Collector batches them before forwarding to Jaeger for visualisation.</p>
+      </div>
+
+      <!-- Page Nav -->
+      <nav class="page-nav">
+        <a href="architecture.html" class="page-nav-link page-nav-link--next">
+          <span class="page-nav-label">Next →</span>
+          <span class="page-nav-title">Architecture Deep Dive</span>
+        </a>
+      </nav>
+
+    </div><!-- /content -->
+
+    <footer class="footer">
+      <span>GitHub Copilot CLI Training Guide</span>
+      <span>Not affiliated with GitHub · <a href="https://docs.github.com/copilot" target="_blank">Official Docs</a></span>
+    </footer>
+  </main>
+
+</div><!-- /layout -->
+
+<!-- Mermaid.js -->
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  window.mermaid = mermaid;
+  window.dispatchEvent(new Event('mermaid-ready'));
+</script>
+<script src="../js/site.js"></script>
+
+</body>
+</html>

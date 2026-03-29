@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Architecture Deep Dive — Tutorial 1 · GitHub Copilot CLI Training</title>
+  <script>/* Inline theme init — runs before first paint to prevent flash */
+  (function(){var t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.classList.add(t);})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to content</a>
+<div class="reading-progress" id="reading-progress"></div>
+
+<header class="nav">
+  <button class="nav-menu-btn" id="menu-btn" aria-label="Toggle menu">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  <a href="../index.html" class="nav-logo">
+    <img src="../images/Rogers_logo-OG.png" alt="Rogers" />
+    <span class="nav-logo-divider" aria-hidden="true"></span>
+    <span class="nav-logo-title">Copilot CLI Guide</span>
+  </a>
+  <div class="nav-spacer"></div>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../getting-started.html">Get Started</a></li>
+    <li><a href="../mapping.html">Claude → Copilot</a></li>
+    <li><a href="../cheatsheet.html">Cheatsheet</a></li>
+    <li><a href="https://docs.github.com/copilot" target="_blank" rel="noopener">Docs ↗</a></li>
+  </ul>
+  <button id="theme-btn" onclick="toggleTheme()" aria-label="Switch to light mode" title="Toggle light/dark mode">
+    <span class="theme-toggle-track" aria-hidden="true">
+      <span class="theme-toggle-thumb"></span>
+    </span>
+  </button>
+</header>
+
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+
+<div class="layout">
+
+  <aside class="sidebar" id="sidebar">
+    <nav>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Home</div>
+        <ul class="sidebar-nav">
+          <li><a href="../index.html">← Main Site</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Tutorial 1</div>
+        <ul class="sidebar-nav">
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="architecture.html" class="active">Architecture</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">🪟 Windows Guide</div>
+        <ul class="sidebar-nav">
+          <li><a href="windows/index.html">Hub</a></li>
+          <li><a href="windows/1-prerequisites.html">1. Prerequisites</a></li>
+          <li><a href="windows/2-minikube.html">2. Minikube Setup</a></li>
+          <li><a href="windows/3-database.html">3. Database Layer</a></li>
+          <li><a href="windows/4-logic.html">4. Logic Layer</a></li>
+          <li><a href="windows/5-ui.html">5. UI Layer</a></li>
+          <li><a href="windows/6-observability.html">6. Observability</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">🍎 macOS Guide</div>
+        <ul class="sidebar-nav">
+          <li><a href="mac/index.html">Hub</a></li>
+          <li><a href="mac/1-prerequisites.html">1. Prerequisites</a></li>
+          <li><a href="mac/2-minikube.html">2. Minikube Setup</a></li>
+          <li><a href="mac/3-database.html">3. Database Layer</a></li>
+          <li><a href="mac/4-logic.html">4. Logic Layer</a></li>
+          <li><a href="mac/5-ui.html">5. UI Layer</a></li>
+          <li><a href="mac/6-observability.html">6. Observability</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">🐧 Linux Guide</div>
+        <ul class="sidebar-nav">
+          <li><a href="linux/index.html">Hub</a></li>
+          <li><a href="linux/1-prerequisites.html">1. Prerequisites</a></li>
+          <li><a href="linux/2-minikube.html">2. Minikube Setup</a></li>
+          <li><a href="linux/3-database.html">3. Database Layer</a></li>
+          <li><a href="linux/4-logic.html">4. Logic Layer</a></li>
+          <li><a href="linux/5-ui.html">5. UI Layer</a></li>
+          <li><a href="linux/6-observability.html">6. Observability</a></li>
+        </ul>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="main" id="main-content">
+    <div class="content">
+
+      <nav class="breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <a href="index.html">Tutorial 1</a>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-current">Architecture</span>
+      </nav>
+
+      <header class="page-header animate-in">
+        <div class="page-eyebrow">Tutorial 1</div>
+        <h1 class="page-title">Architecture Deep Dive</h1>
+        <p class="page-subtitle">
+          3-tier application design, Kubernetes deployment layout, and the full observability pipeline
+        </p>
+        <div class="badge-row">
+          <span class="badge badge-purple">Architecture</span>
+          <span class="badge badge-cyan">Kubernetes</span>
+          <span class="badge badge-green">OTel Pipeline</span>
+        </div>
+      </header>
+
+      <!-- Application Architecture -->
+      <h2 id="app-architecture">Application Architecture</h2>
+      <p>The application is divided into four logical layers: UI, Logic, Database, and Observability. Each layer is independently deployable as a Kubernetes workload.</p>
+
+      <div class="diagram-wrap animate-in animate-in-delay-1">
+        <div class="diagram-title">Logical 3-Tier Design</div>
+        <div class="diagram-box">
+          <div class="mermaid">
+flowchart TB
+    subgraph UI ["UI Layer"]
+        direction LR
+        R[React 18\nApp.jsx] --> N[nginx\nreverse proxy]
+    end
+    subgraph Logic ["Logic Layer"]
+        direction LR
+        FA[FastAPI\nmain.py] --> SA[SQLAlchemy\nasync session]
+        FA --> OI[OTel SDK\nauto-instrument]
+    end
+    subgraph DB ["Database Layer"]
+        PG[(PostgreSQL 16\ngreetings table)]
+        SJ[Seed Job\nmock data]
+    end
+    subgraph Observability ["Observability"]
+        OC[OTel Collector]
+        JA[Jaeger]
+        KI[Kiali]
+    end
+    UI --> Logic
+    Logic --> DB
+    OI --> OC
+    OC --> JA
+    KI -.->|metrics| Logic
+    KI -.->|metrics| UI
+          </div>
+        </div>
+        <p class="diagram-caption">All four logical groups become separate Kubernetes Deployments with Services for inter-pod communication.</p>
+      </div>
+
+      <!-- Kubernetes Deployment Layout -->
+      <h2 id="k8s-layout">Kubernetes Deployment Layout</h2>
+      <p>Inside the <code>tutorial-1</code> namespace, each component runs as a Deployment backed by a Service. Ingress routes external HTTP traffic into the cluster.</p>
+
+      <div class="diagram-wrap animate-in animate-in-delay-2">
+        <div class="diagram-title">Pods, Services &amp; Ingress</div>
+        <div class="diagram-box">
+          <div class="mermaid">
+flowchart LR
+    I[Ingress\nnginx] --> RS[react-svc\n:3000]
+    RS --> RP[react pod]
+    RP --> FS[fastapi-svc\n:8000]
+    FS --> FP[fastapi pod]
+    FP --> PS[postgres-svc\n:5432]
+    PS --> PP[postgres pod]
+    FP --> OCS[otelcollector-svc\n:4317]
+    OCS --> OCP[otelcollector pod]
+    OCP --> JS[jaeger-svc\n:16686]
+    JS --> JP[jaeger pod]
+    KS[kiali-svc\n:20001] --> KP[kiali pod]
+          </div>
+        </div>
+        <p class="diagram-caption">Services provide stable DNS names inside the cluster (e.g. <code>fastapi-svc:8000</code>). Ingress routes external traffic to react-svc.</p>
+      </div>
+
+      <!-- OpenTelemetry Pipeline -->
+      <h2 id="otel-pipeline">OpenTelemetry Pipeline</h2>
+      <p>The OTel Collector acts as a telemetry broker — it decouples the application from the tracing backend, handles batching, and enables backend swaps without application changes.</p>
+
+      <div class="diagram-wrap">
+        <div class="diagram-title">Span Collection Pipeline</div>
+        <div class="diagram-box">
+          <div class="mermaid">
+flowchart LR
+    SDK[OTel SDK\nin FastAPI pod] -->|OTLP gRPC\n:4317| COL[OTel Collector]
+    COL --> BAT[Batch Processor\nbuffer &amp; retry]
+    BAT --> EXP[Jaeger Exporter\nOTLP HTTP]
+    EXP --> JAE[Jaeger\n:14268]
+    JAE --> UI[Jaeger UI\n:16686]
+    style SDK fill:#f59e0b,color:#111
+    style COL fill:#6366f1,color:#fff
+    style JAE fill:#60a5fa,color:#111
+    style UI fill:#34d399,color:#111
+          </div>
+        </div>
+        <p class="diagram-caption">The OTel Collector decouples instrumentation from the backend — swap Jaeger for any OTLP-compatible backend without changing application code.</p>
+      </div>
+
+      <!-- Kiali Service Mesh View -->
+      <h2 id="kiali">Kiali Service Mesh View</h2>
+      <p>Kiali provides a real-time service topology graph based on Prometheus metrics. No Istio service mesh is required for basic service graph visualisation — Kiali reads traffic patterns directly.</p>
+
+      <div style="border:1px solid var(--color-border);border-radius:12px;padding:1.5rem;background:var(--color-surface);font-family:var(--font-mono);font-size:0.8rem;margin-bottom:1rem">
+        <div style="color:var(--color-text-secondary);margin-bottom:1rem">Kiali Service Graph — tutorial-1 namespace</div>
+        <div style="display:flex;gap:2rem;align-items:center;flex-wrap:wrap">
+          <div style="text-align:center"><div style="background:#da291c;color:#fff;border-radius:50%;width:60px;height:60px;display:flex;align-items:center;justify-content:center;margin:0 auto 0.5rem">react</div><div style="color:var(--color-success)">● healthy</div></div>
+          <div style="font-size:1.5rem;color:var(--color-text-secondary)">→</div>
+          <div style="text-align:center"><div style="background:#6366f1;color:#fff;border-radius:50%;width:60px;height:60px;display:flex;align-items:center;justify-content:center;margin:0 auto 0.5rem">fastapi</div><div style="color:var(--color-success)">● healthy</div></div>
+          <div style="font-size:1.5rem;color:var(--color-text-secondary)">→</div>
+          <div style="text-align:center"><div style="background:#0ea5e9;color:#fff;border-radius:50%;width:60px;height:60px;display:flex;align-items:center;justify-content:center;margin:0 auto 0.5rem">postgres</div><div style="color:var(--color-success)">● healthy</div></div>
+        </div>
+        <div style="margin-top:1rem;color:var(--color-text-secondary);font-size:0.75rem">Request rate: 2.3 rps · Error rate: 0% · P99 latency: 42ms</div>
+      </div>
+      <p class="diagram-caption">Kiali's service graph updates in real-time as requests flow through the cluster.</p>
+
+      <!-- Port Reference -->
+      <h2 id="port-reference">Port Reference</h2>
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Internal DNS</th>
+              <th>Host Port (via port-forward)</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>React UI</td>
+              <td><code>react-svc:3000</code></td>
+              <td><code>localhost:3000</code></td>
+              <td>Frontend</td>
+            </tr>
+            <tr>
+              <td>FastAPI</td>
+              <td><code>fastapi-svc:8000</code></td>
+              <td><code>localhost:8000</code></td>
+              <td>REST API</td>
+            </tr>
+            <tr>
+              <td>PostgreSQL</td>
+              <td><code>postgres-svc:5432</code></td>
+              <td><code>localhost:5432</code></td>
+              <td>Database</td>
+            </tr>
+            <tr>
+              <td>OTel Collector</td>
+              <td><code>otelcollector-svc:4317</code></td>
+              <td>— (internal only)</td>
+              <td>Span receiver</td>
+            </tr>
+            <tr>
+              <td>Jaeger UI</td>
+              <td><code>jaeger-svc:16686</code></td>
+              <td><code>localhost:16686</code></td>
+              <td>Trace viewer</td>
+            </tr>
+            <tr>
+              <td>Kiali</td>
+              <td><code>kiali-svc:20001</code></td>
+              <td><code>localhost:20001</code></td>
+              <td>Service mesh UI</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Namespaces -->
+      <h2 id="namespaces">K8s Namespaces</h2>
+      <div class="callout callout-info">
+        <span class="callout-icon">☸️</span>
+        <div class="callout-body">
+          <div class="callout-title">Namespace Isolation</div>
+          <p class="callout-text">
+            All workloads run in a dedicated <code>tutorial-1</code> namespace. Create it with:
+            <code>kubectl create namespace tutorial-1</code>. This keeps everything isolated and easy to
+            clean up when done: <code>kubectl delete namespace tutorial-1</code>
+          </p>
+        </div>
+      </div>
+
+      <!-- Page Nav -->
+      <nav class="page-nav">
+        <a href="index.html" class="page-nav-link">
+          <span class="page-nav-label">← Previous</span>
+          <span class="page-nav-title">Overview</span>
+        </a>
+        <a href="windows/index.html" class="page-nav-link page-nav-link--next">
+          <span class="page-nav-label">Next →</span>
+          <span class="page-nav-title">Choose your platform (Windows / Mac / Linux from sidebar)</span>
+        </a>
+      </nav>
+
+    </div><!-- /content -->
+
+    <footer class="footer">
+      <span>GitHub Copilot CLI Training Guide</span>
+      <span>Not affiliated with GitHub · <a href="https://docs.github.com/copilot" target="_blank">Official Docs</a></span>
+    </footer>
+  </main>
+
+</div><!-- /layout -->
+
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  window.mermaid = mermaid;
+  window.dispatchEvent(new Event('mermaid-ready'));
+</script>
+<script src="../js/site.js"></script>
+
+</body>
+</html>

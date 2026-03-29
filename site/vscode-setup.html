@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VS Code &amp; Copilot Setup — GitHub Copilot CLI Training</title>
+  <script>/* Inline theme init — runs before first paint to prevent flash */
+  (function(){var t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.classList.add(t);})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- Skip link -->
+<a href="#main-content" class="skip-link">Skip to content</a>
+<!-- Reading progress -->
+<div class="reading-progress" id="reading-progress"></div>
+
+<!-- ── Top Nav ──────────────────────────────────────────── -->
+<header class="nav">
+  <button class="nav-menu-btn" id="menu-btn" aria-label="Toggle menu">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  <a href="index.html" class="nav-logo">
+    <img src="images/Rogers_logo-OG.png" alt="Rogers" />
+    <span class="nav-logo-divider" aria-hidden="true"></span>
+    <span class="nav-logo-title">Copilot CLI Guide</span>
+  </a>
+  <div class="nav-spacer"></div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="getting-started.html">Get Started</a></li>
+    <li><a href="mapping.html">Claude → Copilot</a></li>
+    <li><a href="cheatsheet.html">Cheatsheet</a></li>
+    <li><a href="https://docs.github.com/copilot" target="_blank" rel="noopener">Docs ↗</a></li>
+  </ul>
+  <button id="theme-btn" onclick="toggleTheme()" aria-label="Switch to light mode" title="Toggle light/dark mode">
+    <span class="theme-toggle-track" aria-hidden="true">
+      <span class="theme-toggle-thumb"></span>
+    </span>
+  </button>
+</header>
+
+<!-- Sidebar scrim for mobile -->
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+
+<div class="layout">
+
+  <!-- ── Sidebar ──────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Home</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4.5a.5.5 0 0 0 .5-.5v-4h2v4a.5.5 0 0 0 .5.5H14a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.354 1.146z"/></svg>
+          Home
+        </a></li>
+      </ul>
+    </div>
+
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Getting Started</div>
+      <ul class="sidebar-nav">
+        <li><a href="getting-started.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zM4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 1 0-.708.708L10.293 7.5H4.5z"/></svg>
+          Installation
+        </a></li>
+        <li><a href="instructions.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M14.5 3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h13zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2h-13z"/><path d="M3 5.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5zM3 8a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9A.5.5 0 0 1 3 8zm0 2.5a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5z"/></svg>
+          Instructions Files
+        </a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Core Features</div>
+      <ul class="sidebar-nav">
+        <li><a href="permissions.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2zm3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/></svg>
+          Permissions
+        </a></li>
+        <li><a href="plan-mode.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M1.5 0A1.5 1.5 0 0 0 0 1.5V13a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V1.5A1.5 1.5 0 0 0 14.5 0h-13zm1 2h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1 0-1zm0 3h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1 0-1zm0 3h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1 0-1z"/></svg>
+          Plan Mode
+        </a></li>
+        <li><a href="rewind.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 3a5 5 0 1 1-4.546 2.914.5.5 0 0 0-.908-.417A6 6 0 1 0 8 2v1z"/><path d="M8 4.466V.534a.25.25 0 0 0-.41-.192L5.23 2.308a.25.25 0 0 0 0 .384l2.36 1.966A.25.25 0 0 0 8 4.466z"/></svg>
+          Rewind &amp; Undo
+        </a></li>
+        <li><a href="skills.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M9.405 1.05c-.413-1.4-2.397-1.4-2.81 0l-.1.34a1.464 1.464 0 0 1-2.105.872l-.31-.17c-1.283-.698-2.686.705-1.987 1.987l.169.311c.446.82.023 1.841-.872 2.105l-.34.1c-1.4.413-1.4 2.397 0 2.81l.34.1a1.464 1.464 0 0 1 .872 2.105l-.17.31c-.698 1.283.705 2.686 1.987 1.987l.311-.169a1.464 1.464 0 0 1 2.105.872l.1.34c.413 1.4 2.397 1.4 2.81 0l.1-.34a1.464 1.464 0 0 1 2.105-.872l.31.17c1.283.698 2.686-.705 1.987-1.987l-.169-.311a1.464 1.464 0 0 1 .872-2.105l.34-.1c1.4-.413 1.4-2.397 0-2.81l-.34-.1a1.464 1.464 0 0 1-.872-2.105l.17-.31c.698-1.283-.705-2.686-1.987-1.987l-.311.169a1.464 1.464 0 0 1-2.105-.872l-.1-.34zM8 10.93a2.929 2.929 0 1 1 0-5.86 2.929 2.929 0 0 1 0 5.858z"/></svg>
+          Skills
+        </a></li>
+        <li><a href="skills-by-use-case.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v13.5a.5.5 0 0 1-.777.416L8 13.101l-5.223 2.815A.5.5 0 0 1 2 15.5V2zm2-1a1 1 0 0 0-1 1v12.566l4.723-2.482a.5.5 0 0 1 .554 0L13 14.566V2a1 1 0 0 0-1-1H4z"/></svg>
+          Skills by Use Case
+        </a></li>
+        <li><a href="mcp.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-5 6s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H1zM11 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 1-.5-.5zm.5 2.5a.5.5 0 0 0 0 1h4a.5.5 0 0 0 0-1h-4zm2 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1h-2z"/></svg>
+          MCP Servers
+        </a></li>
+        <li><a href="plugins.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M6 0a.5.5 0 0 1 .5.5V3h3V.5a.5.5 0 0 1 1 0V3h1a.5.5 0 0 1 .5.5v3A3.5 3.5 0 0 1 8.5 10c-.002.434-.01.845-.04 1.22-.041.514-.126 1.003-.317 1.424a2.083 2.083 0 0 1-.97 1.028C6.725 13.9 6.169 14 5.5 14c-.998 0-1.61.33-1.960.67-.338.327-.54.77-.54 1.33a.5.5 0 0 1-1 0c0-.84.302-1.56.835-2.077.51-.496 1.247-.923 2.665-.923.498 0 .787-.07.988-.164.18-.084.305-.196.407-.42.14-.313.216-.766.253-1.253.028-.354.036-.742.038-1.163A2.5 2.5 0 0 1 4 6.5v-3a.5.5 0 0 1 .5-.5h1V.5A.5.5 0 0 1 6 0z"/></svg>
+          Plugins
+        </a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Context &amp; Commands</div>
+      <ul class="sidebar-nav">
+        <li><a href="context.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M0 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2H2a2 2 0 0 1-2-2V2z"/></svg>
+          Context &amp; Compact
+        </a></li>
+        <li><a href="slash-commands.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h12zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2z"/><path d="M6.854 4.646a.5.5 0 0 1 0 .708L4.207 8l2.647 2.646a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 0 1 .708 0zm2.292 0a.5.5 0 0 0 0 .708L11.793 8l-2.647 2.646a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708 0z"/></svg>
+          Slash Commands
+        </a></li>
+        <li><a href="subagents.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v12l-5-2.5L3 14V2z"/></svg>
+          Sub Agents &amp; Fleet
+        </a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Reference</div>
+      <ul class="sidebar-nav">
+        <li><a href="mapping.html">Claude → Copilot Map</a></li>
+        <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Dev Containers</div>
+      <ul class="sidebar-nav">
+        <li><a href="devcontainers.html">Overview</a></li>
+        <li><a href="devcontainers-windows.html">Windows</a></li>
+        <li><a href="devcontainers-mac.html">macOS</a></li>
+        <li><a href="devcontainers-linux.html">Linux</a></li>
+        <li><a href="devcontainers-isolation.html">Workload Isolation</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">VS Code Setup</div>
+      <ul class="sidebar-nav">
+        <li><a href="vscode-setup.html" class="active">Install &amp; Configure</a></li>
+        <li><a href="vscode-extensions.html">Recommended Extensions</a></li>
+      </ul>
+    </div>
+
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Tutorials</div>
+      <ul class="sidebar-nav">
+        <li><a href="tutorial-1/index.html">Tutorial 1: Hello World</a></li>
+        <li><a href="tutorial-2/index.html">Tutorial 2: Jupyter Finance</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">AI Impact</div>
+      <ul class="sidebar-nav">
+        <li><a href="ai-impact.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+          Impact of AI
+        </a></li>
+        <li><a href="ai-fatigue.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z"/><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0z"/></svg>
+          Avoiding AI Fatigue
+        </a></li>
+        <li><a href="jr-developers.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1H7zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path fill-rule="evenodd" d="M5.216 14A2.238 2.238 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.325 6.325 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1h4.216z"/><path d="M4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>
+          Impact on Jr Devs
+        </a></li>
+      </ul>
+    </div>
+
+  </aside>
+
+  <!-- ── Main Content ──────────────────────────────────────── -->
+  <main class="main" id="main-content">
+    <div class="content">
+
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <a href="vscode-setup.html">VS Code Setup</a>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-current">Install &amp; Configure</span>
+      </nav>
+
+      <!-- Page Header -->
+      <header class="page-header animate-in">
+        <div class="page-eyebrow">Developer Environment</div>
+        <h1 class="page-title">VS Code &amp; Copilot Setup</h1>
+        <p class="page-subtitle">
+          Install VS Code, authenticate with GitHub, and configure Copilot for maximum productivity.
+        </p>
+        <div class="badge-row">
+          <span class="badge badge-green">VS Code</span>
+          <span class="badge badge-red">GitHub Copilot</span>
+          <span class="badge badge-blue">Authentication</span>
+          <span class="badge badge-purple">Settings</span>
+        </div>
+      </header>
+
+      <!-- ── Why VS Code + Copilot ───────────────────────────── -->
+      <div class="callout callout-tip animate-in animate-in-delay-1">
+        <span class="callout-icon">💡</span>
+        <div class="callout-body">
+          <div class="callout-title">Why VS Code + Copilot?</div>
+          <p class="callout-text">
+            VS Code is the primary IDE for GitHub Copilot. The Copilot extension is natively
+            integrated and powers inline completions, Copilot Chat, agent mode, and terminal
+            assistance — all in the same environment you use to write code.
+          </p>
+        </div>
+      </div>
+
+      <!-- ── Installing VS Code ─────────────────────────────── -->
+      <h2 id="install-vscode" class="animate-in animate-in-delay-1">Installing VS Code</h2>
+      <p>
+        Download VS Code from <a href="https://code.visualstudio.com/download" target="_blank" rel="noopener">code.visualstudio.com/download</a>
+        or use your platform's package manager.
+      </p>
+
+      <div class="tab-group animate-in animate-in-delay-2">
+        <div class="tab-btns">
+          <button class="tab-btn active" data-tab="windows">Windows</button>
+          <button class="tab-btn" data-tab="macos">macOS</button>
+          <button class="tab-btn" data-tab="linux">Linux</button>
+        </div>
+
+        <div class="tab-panel active" id="tab-windows">
+          <ol>
+            <li>Download the <strong>System Installer</strong> from <a href="https://code.visualstudio.com/download" target="_blank" rel="noopener">code.visualstudio.com/download</a></li>
+            <li>Run the installer and enable <strong>"Add to PATH"</strong> during setup</li>
+            <li>Restart your terminal so <code>code</code> is available</li>
+          </ol>
+          <p>Or install via <strong>winget</strong>:</p>
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">powershell</span><button class="copy-btn">Copy</button></div>
+            <pre><code>winget install Microsoft.VisualStudioCode</code></pre>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-macos">
+          <ol>
+            <li>Download the <strong>.dmg</strong> from <a href="https://code.visualstudio.com/download" target="_blank" rel="noopener">code.visualstudio.com/download</a></li>
+            <li>Drag VS Code to <strong>Applications</strong></li>
+            <li>Install the <code>code</code> CLI: press <kbd>Cmd+Shift+P</kbd> → type <strong>"Shell Command: Install 'code' command in PATH"</strong></li>
+          </ol>
+          <p>Or install via <strong>Homebrew</strong>:</p>
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">bash</span><button class="copy-btn">Copy</button></div>
+            <pre><code>brew install --cask visual-studio-code</code></pre>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-linux">
+          <p><strong>Ubuntu / Debian</strong> — via Microsoft repo:</p>
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">bash</span><button class="copy-btn">Copy</button></div>
+            <pre><code>sudo apt update
+sudo apt install software-properties-common apt-transport-https wget
+wget -qO- https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > packages.microsoft.gpg
+sudo install -D -o root -g root -m 644 packages.microsoft.gpg /usr/share/keyrings/
+echo "deb [arch=amd64,arm64 signed-by=/usr/share/keyrings/packages.microsoft.gpg] https://packages.microsoft.com/repos/code stable main" \
+  | sudo tee /etc/apt/sources.list.d/vscode.list
+sudo apt update &amp;&amp; sudo apt install code</code></pre>
+          </div>
+          <p><strong>Fedora / RHEL</strong>:</p>
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">bash</span><button class="copy-btn">Copy</button></div>
+            <pre><code>sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc
+sudo sh -c 'echo -e "[code]\nname=Visual Studio Code\nbaseurl=https://packages.microsoft.com/yumrepos/vscode\nenabled=1\ngpgcheck=1\ngpgkey=https://packages.microsoft.com/keys/microsoft.asc" > /etc/yum.repos.d/vscode.repo'
+sudo dnf install code</code></pre>
+          </div>
+          <p><strong>Arch Linux</strong>:</p>
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">bash</span><button class="copy-btn">Copy</button></div>
+            <pre><code>yay -S visual-studio-code-bin</code></pre>
+          </div>
+          <p><strong>Snap</strong> (any distro):</p>
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">bash</span><button class="copy-btn">Copy</button></div>
+            <pre><code>sudo snap install code --classic</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Installing Extensions ──────────────────────────── -->
+      <h2 id="install-extensions" class="animate-in animate-in-delay-1">Installing GitHub Copilot Extensions</h2>
+      <p>Two essential extensions power the entire Copilot workflow in VS Code:</p>
+
+      <div class="card-grid animate-in animate-in-delay-2">
+        <div class="card">
+          <div class="card-title">GitHub Copilot</div>
+          <p><code>GitHub.copilot</code></p>
+          <p>Inline AI code completions and tab-accept suggestions — the foundation of the Copilot workflow.</p>
+          <p><span class="badge badge-green">Free tier available</span> <span class="badge badge-orange">Paid for higher limits</span></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=GitHub.copilot" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+        <div class="card">
+          <div class="card-title">GitHub Copilot Chat</div>
+          <p><code>GitHub.copilot-chat</code></p>
+          <p>Conversational AI, agent mode, multi-file edits, and terminal commands — the Copilot CLI's IDE companion.</p>
+          <p><span class="badge badge-green">Free tier available</span> <span class="badge badge-orange">Paid</span></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+      </div>
+
+      <p>Install via the Command Palette (<kbd>Ctrl/Cmd+Shift+P</kbd>):</p>
+      <div class="code-block animate-in animate-in-delay-2">
+        <div class="code-block-header"><span class="lang-badge">cli</span><button class="copy-btn">Copy</button></div>
+        <pre><code>ext install GitHub.copilot
+ext install GitHub.copilot-chat</code></pre>
+      </div>
+
+      <p>Or install directly from the terminal:</p>
+      <div class="code-block animate-in animate-in-delay-2">
+        <div class="code-block-header"><span class="lang-badge">bash</span><button class="copy-btn">Copy</button></div>
+        <pre><code>code --install-extension GitHub.copilot &amp;&amp; code --install-extension GitHub.copilot-chat</code></pre>
+      </div>
+
+      <!-- ── Authentication ─────────────────────────────────── -->
+      <h2 id="authentication" class="animate-in animate-in-delay-1">Authentication</h2>
+      <p>After installing the extensions, sign in to GitHub to activate Copilot:</p>
+
+      <ol class="animate-in animate-in-delay-2">
+        <li>Open the Command Palette: <kbd>Ctrl/Cmd+Shift+P</kbd></li>
+        <li>Type and select <strong>"GitHub Copilot: Sign in"</strong></li>
+        <li>Your browser opens — authorize with your GitHub account</li>
+        <li>Return to VS Code and verify: the <strong>Copilot icon</strong> appears in the status bar (bottom right)</li>
+      </ol>
+
+      <div class="callout callout-tip animate-in animate-in-delay-2">
+        <span class="callout-icon">🏢</span>
+        <div class="callout-body">
+          <div class="callout-title">GitHub Enterprise users</div>
+          <p class="callout-text">
+            Set <code>github.copilot.advanced.authProvider</code> in your VS Code settings to
+            your GHE instance URL (e.g. <code>https://github.yourcompany.com</code>) before signing in.
+          </p>
+        </div>
+      </div>
+
+      <!-- ── Recommended Settings ───────────────────────────── -->
+      <h2 id="settings" class="animate-in animate-in-delay-1">Recommended VS Code Settings</h2>
+      <p>
+        Add these to your workspace <code>.vscode/settings.json</code> to get the most out of Copilot
+        and general VS Code productivity:
+      </p>
+      <div class="code-block animate-in animate-in-delay-2">
+        <div class="code-block-header"><span class="lang-badge">json</span> .vscode/settings.json<button class="copy-btn">Copy</button></div>
+        <pre><code>{
+  "editor.inlineSuggest.enabled": true,
+  "github.copilot.enable": {
+    "*": true,
+    "plaintext": false,
+    "markdown": true
+  },
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.bracketPairColorization.enabled": true,
+  "editor.guides.bracketPairs": "active",
+  "editor.minimap.enabled": false,
+  "editor.stickyScroll.enabled": true,
+  "workbench.editor.enablePreview": false,
+  "terminal.integrated.defaultProfile.linux": "bash",
+  "git.autofetch": true,
+  "git.confirmSync": false
+}</code></pre>
+      </div>
+
+      <!-- ── Custom Instructions ────────────────────────────── -->
+      <h2 id="custom-instructions" class="animate-in animate-in-delay-1">Custom Instructions for Copilot</h2>
+      <p>
+        Create <code>.github/copilot-instructions.md</code> at the root of your repository to give
+        Copilot persistent project context — coding standards, architecture decisions, and team
+        conventions that apply to every interaction.
+      </p>
+      <div class="code-block animate-in animate-in-delay-2">
+        <div class="code-block-header"><span class="lang-badge">markdown</span> .github/copilot-instructions.md<button class="copy-btn">Copy</button></div>
+        <pre><code># Copilot Instructions
+
+## Project Context
+This is a Java/Spring Boot microservice using Vaadin for the frontend.
+
+## Coding Standards
+- Use Java 21 features where appropriate
+- Follow Google Java Style Guide
+- Prefer constructor injection over field injection
+- All public APIs must have Javadoc
+
+## Testing
+- Use JUnit 5 and Mockito
+- Aim for 80%+ coverage on service layer
+- Integration tests use Testcontainers</code></pre>
+      </div>
+
+      <!-- ── Chat Custom Instructions ───────────────────────── -->
+      <h2 id="chat-instructions" class="animate-in animate-in-delay-1">Copilot Chat Custom Instructions</h2>
+      <p>
+        Wire your instructions file into Copilot Chat at the workspace level via
+        <code>.vscode/settings.json</code>:
+      </p>
+      <div class="code-block animate-in animate-in-delay-2">
+        <div class="code-block-header"><span class="lang-badge">json</span> .vscode/settings.json<button class="copy-btn">Copy</button></div>
+        <pre><code>{
+  "github.copilot.chat.codeGeneration.instructions": [
+    { "file": ".github/copilot-instructions.md" }
+  ]
+}</code></pre>
+      </div>
+
+      <!-- ── Verifying Setup ────────────────────────────────── -->
+      <h2 id="verify" class="animate-in animate-in-delay-1">Verifying the Setup</h2>
+
+      <div class="callout callout-tip animate-in animate-in-delay-2">
+        <span class="callout-icon">✅</span>
+        <div class="callout-body">
+          <div class="callout-title">Setup checklist</div>
+          <ul class="callout-text" style="margin:0; padding-left: 1.2em; line-height: 2;">
+            <li>VS Code installed and <code>code</code> command works in terminal</li>
+            <li>GitHub Copilot extension shows in Extensions panel</li>
+            <li>GitHub Copilot Chat extension shows in Extensions panel</li>
+            <li>Copilot icon visible in status bar (bottom right)</li>
+            <li>Inline suggestion appears when typing code (Tab to accept)</li>
+            <li>Chat panel opens with <kbd>Ctrl/Cmd+Alt+I</kbd></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ── Page Nav ────────────────────────────────────────── -->
+      <nav class="page-nav">
+        <a href="devcontainers-isolation.html" class="page-nav-link">
+          <span class="page-nav-label">← Previous</span>
+          <span class="page-nav-title">Workload Isolation</span>
+        </a>
+        <a href="vscode-extensions.html" class="page-nav-link page-nav-link--next">
+          <span class="page-nav-label">Next →</span>
+          <span class="page-nav-title">Recommended Extensions</span>
+        </a>
+      </nav>
+
+    </div><!-- /content -->
+
+    <footer class="footer">
+      <span>GitHub Copilot CLI Training Guide</span>
+      <span>Not affiliated with GitHub · <a href="https://docs.github.com/copilot" target="_blank">Official Docs</a></span>
+    </footer>
+  </main>
+
+</div><!-- /layout -->
+
+<!-- Mermaid.js -->
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  window.mermaid = mermaid;
+  window.dispatchEvent(new Event('mermaid-ready'));
+</script>
+<script src="js/site.js"></script>
+
+</body>
+</html>

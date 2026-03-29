@@ -1,0 +1,548 @@
+[
+  {
+    "category": "GitHub & Git",
+    "id": "GitHub.vscode-pull-request-github",
+    "name": "GitHub Pull Requests",
+    "description": "Review and manage PRs and issues directly in VS Code with inline diff comments, checkout PR branches, and merge—eliminates constant browser switching.",
+    "essential": true,
+    "paid": false,
+    "notes": "Sign in with GitHub OAuth. Enable 'githubPullRequests.pullBranch' setting to auto-pull when checking out PR branches."
+  },
+  {
+    "category": "GitHub & Git",
+    "id": "eamodio.gitlens",
+    "name": "GitLens",
+    "description": "Supercharges Git with inline blame, file/line history, visual commit graphs, and powerful diff tools—indispensable for understanding code authorship and change history.",
+    "essential": true,
+    "paid": false,
+    "notes": "Free tier covers most features. GitLens+ (paid) adds visual file history, worktrees, and AI features. Set 'gitlens.codeLens.enabled' to true for inline authorship. Consider 'gitlens.currentLine.enabled' for inline blame on the current line."
+  },
+  {
+    "category": "GitHub & Git",
+    "id": "GitHub.vscode-github-actions",
+    "name": "GitHub Actions",
+    "description": "Provides workflow syntax highlighting, validation, autocompletion for action inputs/secrets, and lets you view/trigger/manage workflow runs from VS Code.",
+    "essential": true,
+    "paid": false,
+    "notes": "Requires GitHub authentication. Gives in-editor logs for failed runs which saves huge amounts of time debugging CI."
+  },
+  {
+    "category": "GitHub & Git",
+    "id": "mhutchie.git-graph",
+    "name": "Git Graph",
+    "description": "Visualizes your repository's Git history as a beautiful, interactive graph with branch/merge visualization and commit details.",
+    "essential": false,
+    "paid": false,
+    "notes": "Overlaps with GitLens commit graph (GitLens+ feature), but Git Graph is fully free. Great complement if you don't pay for GitLens+."
+  },
+  {
+    "category": "GitHub & Git",
+    "id": "donjayamanne.githistory",
+    "name": "Git History",
+    "description": "Browse file and line history with a searchable GUI, compare branches, and view commit details with diffs.",
+    "essential": false,
+    "paid": false
+  },
+  {
+    "category": "GitHub & Git",
+    "id": "github.remotehub",
+    "name": "GitHub Repositories",
+    "description": "Browse, search, and edit any GitHub repository directly in VS Code without cloning—great for quick code reviews and exploration.",
+    "essential": false,
+    "paid": false
+  },
+
+  {
+    "category": "GitHub Copilot",
+    "id": "GitHub.copilot",
+    "name": "GitHub Copilot",
+    "description": "AI-powered code completion that suggests whole lines, functions, and blocks—dramatically accelerates coding across all languages.",
+    "essential": true,
+    "paid": true,
+    "notes": "Requires GitHub Copilot subscription (Individual $10/mo, Business $19/mo, Enterprise $39/mo). Free tier available for verified students, teachers, and popular OSS maintainers."
+  },
+  {
+    "category": "GitHub Copilot",
+    "id": "GitHub.copilot-chat",
+    "name": "GitHub Copilot Chat",
+    "description": "Conversational AI assistant integrated into VS Code for explaining code, generating tests, fixing bugs, and refactoring with full workspace context.",
+    "essential": true,
+    "paid": true,
+    "notes": "Included with Copilot subscription. Use @workspace to ask questions about your entire codebase. Use /tests, /fix, /explain slash commands for targeted actions. Supports agent mode for multi-step autonomous tasks."
+  },
+
+  {
+    "category": "Python",
+    "id": "ms-python.python",
+    "name": "Python",
+    "description": "Microsoft's core Python extension providing IntelliSense, debugging, linting integration, Jupyter support, and virtual environment management—the foundation for all Python development in VS Code.",
+    "essential": true,
+    "paid": false,
+    "notes": "Set 'python.defaultInterpreterPath' to your venv. Use Ctrl+Shift+P > 'Python: Select Interpreter' to switch environments. This extension now bundles Pylance and the Python Debugger."
+  },
+  {
+    "category": "Python",
+    "id": "ms-python.vscode-pylance",
+    "name": "Pylance",
+    "description": "Fast, feature-rich Python language server with deep type checking, auto-imports, code navigation, and IntelliSense powered by Pyright.",
+    "essential": true,
+    "paid": false,
+    "notes": "Set 'python.analysis.typeCheckingMode' to 'basic' or 'strict' for type checking. 'python.analysis.autoImportCompletions' should be true. Bundled with the Python extension but can be installed separately for updates."
+  },
+  {
+    "category": "Python",
+    "id": "ms-python.debugpy",
+    "name": "Python Debugger",
+    "description": "Full-featured Python debugger (debugpy) with breakpoints, watch expressions, call stack inspection, and remote debugging support.",
+    "essential": true,
+    "paid": false,
+    "notes": "Now ships separately from the Python extension. Supports Django/Flask debugging via launch.json configurations. Use 'justMyCode': false to step into library code."
+  },
+  {
+    "category": "Python",
+    "id": "charliermarsh.ruff",
+    "name": "Ruff",
+    "description": "Extremely fast Python linter and formatter (written in Rust) that replaces Flake8, isort, pycodestyle, and Black in a single tool—10-100x faster than alternatives.",
+    "essential": true,
+    "paid": false,
+    "notes": "Add to settings: 'editor.defaultFormatter': 'charliermarsh.ruff' for Python files, enable 'editor.formatOnSave'. Configure via pyproject.toml [tool.ruff] section. Ruff can now fully replace Black for formatting."
+  },
+  {
+    "category": "Python",
+    "id": "ms-python.black-formatter",
+    "name": "Black Formatter",
+    "description": "The uncompromising Python code formatter—enforces a consistent style with minimal configuration, ending style debates.",
+    "essential": false,
+    "paid": false,
+    "notes": "LARGELY SUPERSEDED by Ruff's formatter which is a drop-in replacement and much faster. Only install if your project specifically requires Black. If using Ruff, skip this."
+  },
+  {
+    "category": "Python",
+    "id": "ms-python.mypy-type-checker",
+    "name": "Mypy Type Checker",
+    "description": "Integrates mypy for static type checking with inline error reporting—catches type bugs before runtime.",
+    "essential": false,
+    "paid": false,
+    "notes": "Pylance provides type checking via Pyright. Use Mypy only if your project's CI uses mypy and you need matching behavior. They can coexist but may show duplicate/conflicting errors."
+  },
+  {
+    "category": "Python",
+    "id": "KevinRose.vsc-python-indent",
+    "name": "Python Indent",
+    "description": "Automatically corrects Python indentation when pressing Enter—handles continuation lines, brackets, and dedents correctly.",
+    "essential": false,
+    "paid": false,
+    "notes": "Small quality-of-life improvement. The built-in Python extension has improved indentation, but this still handles edge cases better."
+  },
+  {
+    "category": "Python",
+    "id": "ms-toolsai.jupyter",
+    "name": "Jupyter",
+    "description": "Run Jupyter notebooks natively in VS Code with full cell execution, variable explorer, and rich output rendering.",
+    "essential": false,
+    "paid": false,
+    "notes": "Essential if you do data science or exploratory work. Pairs well with Pylance for notebook IntelliSense."
+  },
+
+  {
+    "category": "Java",
+    "id": "vscjava.vscode-java-pack",
+    "name": "Extension Pack for Java",
+    "description": "Microsoft's official Java bundle including Language Support, Debugger, Test Runner, Maven, Gradle, and IntelliCode—install this one extension to get a complete Java IDE.",
+    "essential": true,
+    "paid": false,
+    "notes": "This pack installs: redhat.java, vscjava.vscode-java-debug, vscjava.vscode-java-test, vscjava.vscode-maven, vscjava.vscode-java-dependency, and visualstudioexptteam.intellicode-api-usage-examples. Requires JDK 17+ for the language server itself (java.jdt.ls.java.home)."
+  },
+  {
+    "category": "Java",
+    "id": "redhat.java",
+    "name": "Language Support for Java (Red Hat)",
+    "description": "Core Java language server (Eclipse JDT.LS) providing IntelliSense, refactoring, code navigation, error detection, and code actions.",
+    "essential": true,
+    "paid": false,
+    "notes": "Installed via the Extension Pack. Set 'java.jdt.ls.java.home' to your JDK path. For multi-module projects, ensure 'java.configuration.updateBuildConfiguration' is set to 'automatic'."
+  },
+  {
+    "category": "Java",
+    "id": "vmware.vscode-spring-boot",
+    "name": "Spring Boot Tools",
+    "description": "Rich Spring Boot support with live application information, @RequestMapping navigation, Bean awareness, and Spring-specific code validation.",
+    "essential": true,
+    "paid": false,
+    "notes": "Part of the VMware/Broadcom Spring Boot Extension Pack (vmware.vscode-boot-dev-pack). Install the pack to also get Spring Initializr and Spring Dashboard."
+  },
+  {
+    "category": "Java",
+    "id": "vmware.vscode-boot-dev-pack",
+    "name": "Spring Boot Extension Pack",
+    "description": "Complete Spring Boot development bundle including Spring Boot Tools, Spring Initializr, and Spring Dashboard for project creation and management.",
+    "essential": true,
+    "paid": false,
+    "notes": "Includes vmware.vscode-spring-boot, vscjava.vscode-spring-initializr, and vscjava.vscode-spring-boot-dashboard."
+  },
+  {
+    "category": "Java",
+    "id": "vscjava.vscode-lombok",
+    "name": "Lombok Annotations Support",
+    "description": "Enables VS Code's Java language server to understand Lombok-generated code (@Data, @Builder, @Slf4j, etc.) so you get proper IntelliSense and no false errors.",
+    "essential": true,
+    "paid": false,
+    "notes": "Requires lombok.jar on the project classpath. The extension configures the JDT language server agent automatically. Without this, all Lombok-generated getters/setters/builders show as errors."
+  },
+  {
+    "category": "Java",
+    "id": "vscjava.vscode-gradle",
+    "name": "Gradle for Java",
+    "description": "Gradle build tool integration with task running, dependency management, and build file support.",
+    "essential": false,
+    "paid": false,
+    "notes": "Essential if your project uses Gradle. For Maven projects, vscjava.vscode-maven (included in Java Pack) covers you."
+  },
+  {
+    "category": "Java",
+    "id": "SonarSource.sonarlint-vscode",
+    "name": "SonarLint",
+    "description": "Real-time static analysis detecting bugs, vulnerabilities, and code smells in Java (and 15+ other languages) with fix suggestions—catches issues before they reach CI.",
+    "essential": false,
+    "paid": false,
+    "notes": "Free for local analysis. Can connect to SonarQube/SonarCloud (paid) for team-shared rulesets. Supports Java, Python, TypeScript, and more."
+  },
+
+  {
+    "category": "Vaadin UI / Web Frontend",
+    "id": "nicolo-ribaudo.vscode-vaadin",
+    "name": "Vaadin",
+    "description": "Provides Vaadin-specific tooling including component palette hints and Vaadin project support.",
+    "essential": false,
+    "paid": false,
+    "notes": "Vaadin ecosystem support in VS Code is limited compared to IntelliJ. Most Vaadin development relies on Java extensions + web component tooling below."
+  },
+  {
+    "category": "Vaadin UI / Web Frontend",
+    "id": "nicolo-ribaudo.vscode-lit-html",
+    "name": "lit-html",
+    "description": "Syntax highlighting, IntelliSense, and error checking inside lit-html template literals—essential for LitElement/Vaadin web components.",
+    "essential": true,
+    "paid": false,
+    "notes": "Vaadin's frontend is built on Lit/LitElement. This extension makes editing HTML templates inside TypeScript/JavaScript tagged templates much more productive."
+  },
+  {
+    "category": "Vaadin UI / Web Frontend",
+    "id": "AlanRynworker.lit-plugin",
+    "name": "lit-plugin",
+    "description": "Advanced Lit support with type checking in templates, custom element completion, attribute validation, and CSS part suggestions.",
+    "essential": true,
+    "paid": false,
+    "notes": "Provides deeper analysis than lit-html alone. Validates custom element attributes and catches template errors at edit time."
+  },
+  {
+    "category": "Vaadin UI / Web Frontend",
+    "id": "AlanRynworker.web-component-analyzer",
+    "name": "Web Component Analyzer",
+    "description": "Analyzes web component definitions and provides IntelliSense for custom elements, attributes, properties, and events.",
+    "essential": false,
+    "paid": false
+  },
+  {
+    "category": "Vaadin UI / Web Frontend",
+    "id": "AlanRynworker.ts-lit-plugin",
+    "name": "ts-lit-plugin",
+    "description": "TypeScript plugin for Lit that provides type checking, completion, and diagnostics inside Lit templates via the TypeScript language service.",
+    "essential": true,
+    "paid": false,
+    "notes": "Add to tsconfig.json: { \"compilerOptions\": { \"plugins\": [{ \"name\": \"ts-lit-plugin\" }] } }. More reliable than standalone lit-plugin for TypeScript projects."
+  },
+  {
+    "category": "Vaadin UI / Web Frontend",
+    "id": "dbaeumer.vscode-eslint",
+    "name": "ESLint",
+    "description": "Integrates ESLint for JavaScript/TypeScript linting with auto-fix on save—essential for consistent frontend code quality.",
+    "essential": true,
+    "paid": false,
+    "notes": "Set 'editor.codeActionsOnSave': { 'source.fixAll.eslint': 'explicit' }. Works with Vaadin's TypeScript frontend files."
+  },
+  {
+    "category": "Vaadin UI / Web Frontend",
+    "id": "AlanRynworker.css-template-string-converter",
+    "name": "CSS Template String Converter",
+    "description": "Provides CSS IntelliSense inside tagged template literals (css`...`)—useful for LitElement/Vaadin component styles.",
+    "essential": false,
+    "paid": false
+  },
+
+  {
+    "category": "Docker & Dev Containers",
+    "id": "ms-azuretools.vscode-docker",
+    "name": "Docker",
+    "description": "Full Docker integration with Dockerfile/Compose IntelliSense, image/container management, one-click run/debug, and Docker Hub browsing.",
+    "essential": true,
+    "paid": false,
+    "notes": "Provides syntax highlighting, linting, and autocompletion for Dockerfiles and docker-compose.yml. The explorer panel lets you manage containers, images, volumes, and networks visually."
+  },
+  {
+    "category": "Docker & Dev Containers",
+    "id": "ms-vscode-remote.remote-containers",
+    "name": "Dev Containers",
+    "description": "Develop inside Docker containers with a full VS Code experience—ensures consistent, reproducible dev environments across the team.",
+    "essential": true,
+    "paid": false,
+    "notes": "Create a .devcontainer/devcontainer.json to define your environment. Supports pre-built images, Dockerfiles, and Docker Compose. Use 'features' for modular tool installation (e.g., Java, Node, Python)."
+  },
+  {
+    "category": "Docker & Dev Containers",
+    "id": "ms-vscode-remote.remote-ssh",
+    "name": "Remote - SSH",
+    "description": "Develop on remote machines over SSH with full VS Code functionality—edit, debug, and run terminals on remote servers seamlessly.",
+    "essential": true,
+    "paid": false,
+    "notes": "Pairs well with Dev Containers for remote Docker-based development. Set 'remote.SSH.defaultExtensions' to auto-install extensions on remote hosts."
+  },
+  {
+    "category": "Docker & Dev Containers",
+    "id": "ms-vscode-remote.remote-wsl",
+    "name": "WSL",
+    "description": "Develop in Windows Subsystem for Linux with full VS Code integration—essential for Windows developers targeting Linux environments.",
+    "essential": false,
+    "paid": false,
+    "notes": "Only needed on Windows. Provides near-native Linux development experience from Windows."
+  },
+  {
+    "category": "Docker & Dev Containers",
+    "id": "ms-vscode.remote-explorer",
+    "name": "Remote Explorer",
+    "description": "Unified sidebar for managing all remote connections (SSH, containers, WSL, tunnels) in one place.",
+    "essential": false,
+    "paid": false
+  },
+  {
+    "category": "Docker & Dev Containers",
+    "id": "exiasr.hadolint",
+    "name": "Hadolint",
+    "description": "Dockerfile linter that validates best practices and catches common mistakes like missing version pinning or using latest tags.",
+    "essential": false,
+    "paid": false,
+    "notes": "Requires hadolint binary installed. Pairs with the Docker extension for comprehensive Dockerfile quality."
+  },
+
+  {
+    "category": "General Productivity",
+    "id": "usernamehw.errorlens",
+    "name": "Error Lens",
+    "description": "Displays errors, warnings, and info inline at the end of the line where they occur—dramatically faster feedback loop than checking the Problems panel.",
+    "essential": true,
+    "paid": false,
+    "notes": "Can be visually noisy. Consider 'errorLens.delay': 500 to add a small delay, and 'errorLens.enabledDiagnosticLevels' to show only errors/warnings."
+  },
+  {
+    "category": "General Productivity",
+    "id": "esbenp.prettier-vscode",
+    "name": "Prettier - Code Formatter",
+    "description": "Opinionated code formatter for JavaScript, TypeScript, HTML, CSS, JSON, YAML, and more—ensures consistent formatting across the team.",
+    "essential": true,
+    "paid": false,
+    "notes": "Set as default formatter: 'editor.defaultFormatter': 'esbenp.prettier-vscode'. Enable 'editor.formatOnSave'. Configure via .prettierrc file. For Python, use Ruff/Black instead."
+  },
+  {
+    "category": "General Productivity",
+    "id": "EditorConfig.EditorConfig",
+    "name": "EditorConfig for VS Code",
+    "description": "Applies .editorconfig file settings (indent style/size, charset, trailing whitespace) ensuring consistent editor behavior across different IDEs and developers.",
+    "essential": true,
+    "paid": false,
+    "notes": "Zero config—just reads .editorconfig files. Create one at project root to enforce basic formatting standards that work across VS Code, IntelliJ, vim, etc."
+  },
+  {
+    "category": "General Productivity",
+    "id": "humao.rest-client",
+    "name": "REST Client",
+    "description": "Send HTTP requests and view responses directly in VS Code using simple .http files—lightweight alternative to Postman with version-controllable request collections.",
+    "essential": true,
+    "paid": false,
+    "notes": "Create .http files with requests. Supports variables, environments, authentication, and GraphQL. Great for API development and testing. Files can be committed to repo for team sharing."
+  },
+  {
+    "category": "General Productivity",
+    "id": "rangav.vscode-thunder-client",
+    "name": "Thunder Client",
+    "description": "Full-featured REST API client with a GUI similar to Postman—collections, environments, tests, and request chaining built into VS Code.",
+    "essential": false,
+    "paid": false,
+    "notes": "Free for basic use. Thunder Client Premium adds team features and Git sync. Choose either REST Client (file-based) or Thunder Client (GUI-based) based on preference—REST Client is more developer-friendly."
+  },
+  {
+    "category": "General Productivity",
+    "id": "oderwat.indent-rainbow",
+    "name": "indent-rainbow",
+    "description": "Colorizes indentation levels with subtle rainbow colors making it easy to visually track nesting depth—especially helpful in Python and YAML.",
+    "essential": false,
+    "paid": false,
+    "notes": "Works well with default settings. Particularly useful for Python where indentation is syntactically significant."
+  },
+  {
+    "category": "General Productivity",
+    "id": "christian-kohler.path-intellisense",
+    "name": "Path Intellisense",
+    "description": "Autocompletes file paths in import statements and strings—eliminates typos in file references and speeds up imports.",
+    "essential": true,
+    "paid": false
+  },
+  {
+    "category": "General Productivity",
+    "id": "streetsidesoftware.code-spell-checker",
+    "name": "Code Spell Checker",
+    "description": "Catches spelling mistakes in code, comments, and strings with camelCase-aware word splitting—prevents embarrassing typos in public APIs and documentation.",
+    "essential": true,
+    "paid": false,
+    "notes": "Add project-specific words to cSpell.json or workspace settings. Install language packs for non-English content."
+  },
+  {
+    "category": "General Productivity",
+    "id": "wayou.vscode-todo-highlight",
+    "name": "TODO Highlight",
+    "description": "Highlights TODO, FIXME, HACK, and other annotation comments with configurable colors making them impossible to miss.",
+    "essential": false,
+    "paid": false,
+    "notes": "VS Code has basic TODO highlighting built-in now, but this extension adds customizable colors and a list command to find all TODOs."
+  },
+  {
+    "category": "General Productivity",
+    "id": "Gruntfuggly.todo-tree",
+    "name": "Todo Tree",
+    "description": "Displays all TODO/FIXME/HACK comments in a searchable tree view in the sidebar—better than TODO Highlight for tracking outstanding work.",
+    "essential": true,
+    "paid": false,
+    "notes": "Prefer this over TODO Highlight—it provides both highlighting AND a tree view. Customizable tags and filtering by file/tag."
+  },
+  {
+    "category": "General Productivity",
+    "id": "CoenraadS.bracket-pair-colorizer-2",
+    "name": "Bracket Pair Colorizer 2",
+    "description": "DEPRECATED—do not install. VS Code now has native bracket pair colorization that is faster and better maintained.",
+    "essential": false,
+    "paid": false,
+    "notes": "DEPRECATED: Use VS Code's built-in setting instead: 'editor.bracketPairColorization.enabled': true and 'editor.guides.bracketPairs': 'active'. The native implementation is significantly faster."
+  },
+  {
+    "category": "General Productivity",
+    "id": "aaron-bond.better-comments",
+    "name": "Better Comments",
+    "description": "Color-codes comments by type (!, ?, TODO, *) making important annotations, questions, and warnings visually distinct in any language.",
+    "essential": false,
+    "paid": false
+  },
+  {
+    "category": "General Productivity",
+    "id": "eamodio.gitlens",
+    "name": "GitLens (also listed in Git)",
+    "description": "Listed in GitHub & Git category—cross-referenced here as it's also a major productivity tool.",
+    "essential": true,
+    "paid": false,
+    "notes": "See GitHub & Git category for details."
+  },
+  {
+    "category": "General Productivity",
+    "id": "PKief.material-icon-theme",
+    "name": "Material Icon Theme",
+    "description": "Beautiful, comprehensive file/folder icons that make the Explorer sidebar much easier to scan—distinguishes file types at a glance.",
+    "essential": false,
+    "paid": false,
+    "notes": "Activate via File > Preferences > File Icon Theme. The most popular icon theme with excellent coverage of file types."
+  },
+  {
+    "category": "General Productivity",
+    "id": "alefragnani.project-manager",
+    "name": "Project Manager",
+    "description": "Save and quickly switch between projects with keyboard shortcuts—essential if you work across many repositories.",
+    "essential": false,
+    "paid": false
+  },
+  {
+    "category": "General Productivity",
+    "id": "wmaurer.change-case",
+    "name": "change-case",
+    "description": "Quickly convert selected text between camelCase, snake_case, PascalCase, CONSTANT_CASE, and more via command palette.",
+    "essential": false,
+    "paid": false
+  },
+  {
+    "category": "General Productivity",
+    "id": "mikestead.dotenv",
+    "name": "DotENV",
+    "description": "Syntax highlighting for .env files—simple but essential for readability when managing environment variables.",
+    "essential": true,
+    "paid": false
+  },
+
+  {
+    "category": "Database",
+    "id": "cweijan.vscode-database-client2",
+    "name": "Database Client (Weijan Chen)",
+    "description": "Full-featured database GUI supporting MySQL, PostgreSQL, SQLite, MongoDB, Redis, and more—browse tables, run queries, and export data without leaving VS Code.",
+    "essential": true,
+    "paid": false,
+    "notes": "Free tier is very capable. Premium adds features like SSH tunneling and team sharing. Supports most databases you'll encounter."
+  },
+  {
+    "category": "Database",
+    "id": "mtxr.sqltools",
+    "name": "SQLTools",
+    "description": "Lightweight SQL client with IntelliSense, query runner, and connection management—install driver extensions for your specific database.",
+    "essential": false,
+    "paid": false,
+    "notes": "Requires separate driver extensions: mtxr.sqltools-driver-pg (PostgreSQL), mtxr.sqltools-driver-mysql (MySQL), mtxr.sqltools-driver-sqlite (SQLite). More modular than Database Client."
+  },
+  {
+    "category": "Database",
+    "id": "mtxr.sqltools-driver-pg",
+    "name": "SQLTools PostgreSQL Driver",
+    "description": "PostgreSQL driver for SQLTools—required if using SQLTools with PostgreSQL databases.",
+    "essential": false,
+    "paid": false,
+    "notes": "Install alongside mtxr.sqltools. Other drivers: mtxr.sqltools-driver-mysql, mtxr.sqltools-driver-sqlite."
+  },
+  {
+    "category": "Database",
+    "id": "ckolkman.vscode-postgres",
+    "name": "PostgreSQL",
+    "description": "Dedicated PostgreSQL client with IntelliSense, syntax highlighting, and query execution—focused and well-maintained for Postgres-specific work.",
+    "essential": false,
+    "paid": false,
+    "notes": "Good alternative if you primarily use PostgreSQL and want a lighter-weight extension than a full database client."
+  },
+
+  {
+    "category": "YAML / JSON / TOML",
+    "id": "redhat.vscode-yaml",
+    "name": "YAML",
+    "description": "YAML language support with schema validation (including Kubernetes, GitHub Actions, Docker Compose), autocompletion, hover docs, and formatting—essential for modern DevOps workflows.",
+    "essential": true,
+    "paid": false,
+    "notes": "Configure schema associations in settings: 'yaml.schemas': { 'https://json.schemastore.org/github-workflow.json': '.github/workflows/*.yml' }. Auto-detects many schemas via SchemaStore."
+  },
+  {
+    "category": "YAML / JSON / TOML",
+    "id": "tamasfe.even-better-toml",
+    "name": "Even Better TOML",
+    "description": "TOML language support with schema validation, syntax highlighting, formatting, and error detection—essential for Rust (Cargo.toml), Python (pyproject.toml), and other TOML-based configs.",
+    "essential": true,
+    "paid": false,
+    "notes": "Automatically validates pyproject.toml, Cargo.toml, and other well-known TOML files. Supersedes the older 'Better TOML' extension."
+  },
+  {
+    "category": "YAML / JSON / TOML",
+    "id": "ZainChen.json",
+    "name": "JSON",
+    "description": "Enhanced JSON editing with tree view, formatting, validation, and JSON path display—useful for large JSON files.",
+    "essential": false,
+    "paid": false,
+    "notes": "VS Code has excellent built-in JSON support. This adds a tree view explorer which helps with large/complex JSON files."
+  },
+  {
+    "category": "YAML / JSON / TOML",
+    "id": "richie5um2.vscode-sort-json",
+    "name": "Sort JSON Objects",
+    "description": "Sort JSON object keys alphabetically—useful for keeping package.json, tsconfig.json, and other config files tidy and diff-friendly.",
+    "essential": false,
+    "paid": false
+  }
+]

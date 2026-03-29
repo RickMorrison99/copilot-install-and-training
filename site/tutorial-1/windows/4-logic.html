@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logic Layer — Windows · Tutorial 1 · GitHub Copilot CLI Training</title>
+  <script>/* Inline theme init — runs before first paint to prevent flash */
+  (function(){var t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.classList.add(t);})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/style.css" />
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to content</a>
+<div class="reading-progress" id="reading-progress"></div>
+
+<header class="nav">
+  <button class="nav-menu-btn" id="menu-btn" aria-label="Toggle menu">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  <a href="../../index.html" class="nav-logo">
+    <img src="../../images/Rogers_logo-OG.png" alt="Rogers" />
+    <span class="nav-logo-divider" aria-hidden="true"></span>
+    <span class="nav-logo-title">Copilot CLI Guide</span>
+  </a>
+  <div class="nav-spacer"></div>
+  <ul class="nav-links">
+    <li><a href="../../index.html">Home</a></li>
+    <li><a href="../../getting-started.html">Get Started</a></li>
+    <li><a href="../../mapping.html">Claude → Copilot</a></li>
+    <li><a href="../../cheatsheet.html">Cheatsheet</a></li>
+    <li><a href="https://docs.github.com/copilot" target="_blank" rel="noopener">Docs ↗</a></li>
+  </ul>
+  <button id="theme-btn" onclick="toggleTheme()" aria-label="Switch to light mode" title="Toggle light/dark mode">
+    <span class="theme-toggle-track" aria-hidden="true">
+      <span class="theme-toggle-thumb"></span>
+    </span>
+  </button>
+</header>
+
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+
+<div class="layout">
+
+  <aside class="sidebar" id="sidebar">
+    <nav>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Home</div>
+        <ul class="sidebar-nav">
+          <li><a href="../../index.html">← Main Site</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Tutorial 1</div>
+        <ul class="sidebar-nav">
+          <li><a href="../index.html">Overview</a></li>
+          <li><a href="../architecture.html">Architecture</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">🪟 Windows Guide</div>
+        <ul class="sidebar-nav">
+          <li><a href="../windows/index.html">Hub</a></li>
+          <li><a href="../windows/1-prerequisites.html">1. Prerequisites</a></li>
+          <li><a href="../windows/2-minikube.html">2. Minikube Setup</a></li>
+          <li><a href="../windows/3-database.html">3. Database Layer</a></li>
+          <li><a href="../windows/4-logic.html" class="active">4. Logic Layer</a></li>
+          <li><a href="../windows/5-ui.html">5. UI Layer</a></li>
+          <li><a href="../windows/6-observability.html">6. Observability</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">🍎 macOS Guide</div>
+        <ul class="sidebar-nav">
+          <li><a href="../mac/index.html">Hub</a></li>
+          <li><a href="../mac/1-prerequisites.html">1. Prerequisites</a></li>
+          <li><a href="../mac/2-minikube.html">2. Minikube Setup</a></li>
+          <li><a href="../mac/3-database.html">3. Database Layer</a></li>
+          <li><a href="../mac/4-logic.html">4. Logic Layer</a></li>
+          <li><a href="../mac/5-ui.html">5. UI Layer</a></li>
+          <li><a href="../mac/6-observability.html">6. Observability</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">🐧 Linux Guide</div>
+        <ul class="sidebar-nav">
+          <li><a href="../linux/index.html">Hub</a></li>
+          <li><a href="../linux/1-prerequisites.html">1. Prerequisites</a></li>
+          <li><a href="../linux/2-minikube.html">2. Minikube Setup</a></li>
+          <li><a href="../linux/3-database.html">3. Database Layer</a></li>
+          <li><a href="../linux/4-logic.html">4. Logic Layer</a></li>
+          <li><a href="../linux/5-ui.html">5. UI Layer</a></li>
+          <li><a href="../linux/6-observability.html">6. Observability</a></li>
+        </ul>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="main" id="main-content">
+    <div class="content">
+
+      <nav class="breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <a href="../index.html">Tutorial 1</a>
+        <span class="breadcrumb-sep">›</span>
+        <span>Windows</span>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-current">Logic Layer</span>
+      </nav>
+
+      <header class="page-header animate-in">
+        <div class="page-eyebrow">Tutorial 1 · Windows · Step 4</div>
+        <h1 class="page-title">Logic Layer (FastAPI)</h1>
+        <p class="page-subtitle">
+          Deploy the FastAPI REST API with PostgreSQL connectivity and OpenTelemetry auto-instrumentation
+        </p>
+        <div class="badge-row">
+          <span class="badge badge-purple">Step 4 of 6</span>
+          <span class="badge badge-cyan">FastAPI</span>
+          <span class="badge badge-green">OpenTelemetry</span>
+          <span class="badge badge-orange">Python 3.11</span>
+        </div>
+      </header>
+
+      <!-- Project Structure -->
+      <h2 id="project-structure">Project Structure</h2>
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">text</span><button class="copy-btn">Copy</button></div>
+        <pre><code>fastapi-app/
+├── main.py
+├── models.py
+├── requirements.txt
+├── Dockerfile
+└── k8s/
+    ├── deployment.yaml
+    ├── service.yaml
+    └── otel-collector.yaml</code></pre>
+      </div>
+
+      <!-- main.py -->
+      <h2 id="main-py">main.py</h2>
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">python</span><button class="copy-btn">Copy</button></div>
+        <pre><code>from fastapi import FastAPI, Depends, HTTPException
+from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
+from sqlalchemy.orm import sessionmaker
+from sqlalchemy import select
+from models import Greeting, Base
+import os
+
+DATABASE_URL = os.getenv("DATABASE_URL", "postgresql+asyncpg://postgres:tutorialpass@postgres-postgresql:5432/greetingsdb")
+
+engine = create_async_engine(DATABASE_URL)
+AsyncSessionLocal = sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
+
+app = FastAPI(title="Greetings API", version="1.0.0")
+
+async def get_db():
+    async with AsyncSessionLocal() as session:
+        yield session
+
+@app.on_event("startup")
+async def startup():
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
+
+@app.get("/health")
+async def health():
+    return {"status": "ok"}
+
+@app.get("/api/greetings")
+async def list_greetings(db: AsyncSession = Depends(get_db)):
+    result = await db.execute(select(Greeting))
+    return result.scalars().all()
+
+@app.post("/api/greetings")
+async def add_greeting(message: str, author: str = "anonymous", db: AsyncSession = Depends(get_db)):
+    g = Greeting(message=message, author=author)
+    db.add(g)
+    await db.commit()
+    await db.refresh(g)
+    return g</code></pre>
+      </div>
+
+      <!-- requirements.txt -->
+      <h2 id="requirements">requirements.txt</h2>
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">text</span><button class="copy-btn">Copy</button></div>
+        <pre><code>fastapi==0.111.0
+uvicorn[standard]==0.30.1
+sqlalchemy==2.0.30
+asyncpg==0.29.0
+opentelemetry-distro==0.45b0
+opentelemetry-exporter-otlp==1.24.0
+opentelemetry-instrumentation-fastapi
+opentelemetry-instrumentation-sqlalchemy</code></pre>
+      </div>
+
+      <!-- Dockerfile -->
+      <h2 id="dockerfile">Dockerfile</h2>
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">dockerfile</span><button class="copy-btn">Copy</button></div>
+        <pre><code>FROM python:3.11-slim
+WORKDIR /app
+RUN useradd -m appuser &amp;&amp; chown appuser /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt &amp;&amp; \
+    opentelemetry-bootstrap -a install
+COPY --chown=appuser . .
+USER appuser
+ENV OTEL_SERVICE_NAME=fastapi-greetings
+ENV OTEL_EXPORTER_OTLP_ENDPOINT=http://otelcollector-svc:4317
+EXPOSE 8000
+CMD ["opentelemetry-instrument", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]</code></pre>
+      </div>
+
+      <div class="callout callout-tip">
+        <span class="callout-icon">🔭</span>
+        <div class="callout-body">
+          <div class="callout-title">Zero-Code Tracing</div>
+          <p class="callout-text">
+            The <code>opentelemetry-instrument</code> command wraps uvicorn and auto-patches FastAPI,
+            SQLAlchemy, and all HTTP clients — zero code changes needed for distributed tracing.
+          </p>
+        </div>
+      </div>
+
+      <!-- OTel Collector ConfigMap -->
+      <h2 id="otel-collector">OTel Collector ConfigMap</h2>
+      <p>Save as <code>k8s/otel-collector.yaml</code>. This deploys the Collector as a Deployment and Service in the <code>tutorial-1</code> namespace:</p>
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">yaml</span><button class="copy-btn">Copy</button></div>
+        <pre><code>apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: otelcollector-config
+  namespace: tutorial-1
+data:
+  config.yaml: |
+    receivers:
+      otlp:
+        protocols:
+          grpc:
+            endpoint: 0.0.0.0:4317
+          http:
+            endpoint: 0.0.0.0:4318
+    processors:
+      batch:
+        timeout: 1s
+    exporters:
+      jaeger:
+        endpoint: jaeger-collector:14250
+        tls:
+          insecure: true
+      logging:
+        loglevel: info
+    service:
+      pipelines:
+        traces:
+          receivers: [otlp]
+          processors: [batch]
+          exporters: [jaeger, logging]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: otelcollector
+  namespace: tutorial-1
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: otelcollector}
+  template:
+    metadata:
+      labels: {app: otelcollector}
+    spec:
+      containers:
+      - name: otelcollector
+        image: otel/opentelemetry-collector:latest
+        args: ["--config=/conf/config.yaml"]
+        ports:
+        - containerPort: 4317
+        - containerPort: 4318
+        volumeMounts:
+        - name: config
+          mountPath: /conf
+      volumes:
+      - name: config
+        configMap:
+          name: otelcollector-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: otelcollector-svc
+  namespace: tutorial-1
+spec:
+  selector: {app: otelcollector}
+  ports:
+  - name: grpc
+    port: 4317
+  - name: http
+    port: 4318</code></pre>
+      </div>
+
+      <!-- K8s Deployment & Service -->
+      <h2 id="k8s-deployment">K8s Deployment &amp; Service</h2>
+      <p>Save as <code>k8s/deployment.yaml</code>:</p>
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">yaml</span><button class="copy-btn">Copy</button></div>
+        <pre><code>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fastapi
+  namespace: tutorial-1
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: fastapi}
+  template:
+    metadata:
+      labels: {app: fastapi}
+    spec:
+      containers:
+      - name: fastapi
+        image: fastapi-greetings:1.0
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 8000
+        env:
+        - name: DATABASE_URL
+          value: "postgresql+asyncpg://postgres:tutorialpass@postgres-postgresql:5432/greetingsdb"
+        - name: OTEL_SERVICE_NAME
+          value: "fastapi-greetings"
+        - name: OTEL_EXPORTER_OTLP_ENDPOINT
+          value: "http://otelcollector-svc:4317"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fastapi-svc
+  namespace: tutorial-1
+spec:
+  selector: {app: fastapi}
+  ports:
+  - port: 8000
+    targetPort: 8000</code></pre>
+      </div>
+
+      <!-- Build and Deploy -->
+      <h2 id="build-deploy">Build and Deploy</h2>
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">powershell</span><button class="copy-btn">Copy</button></div>
+        <pre><code># Point Docker at minikube's daemon (builds directly into the cluster)
+minikube docker-env | Invoke-Expression
+
+# Build the FastAPI image inside minikube
+cd fastapi-app
+docker build -t fastapi-greetings:1.0 .
+
+# Deploy OTel Collector first
+kubectl apply -f k8s/otel-collector.yaml
+
+# Deploy FastAPI
+kubectl apply -f k8s/deployment.yaml
+
+# Watch pods come up
+kubectl get pods -n tutorial-1 -w</code></pre>
+      </div>
+
+      <!-- Test the API -->
+      <h2 id="test-api">Test the API</h2>
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">powershell</span><button class="copy-btn">Copy</button></div>
+        <pre><code>kubectl port-forward svc/fastapi-svc 8000:8000 -n tutorial-1 &amp;
+
+# Test health
+Invoke-RestMethod http://localhost:8000/health
+# {"status":"ok"}
+
+# List greetings
+Invoke-RestMethod http://localhost:8000/api/greetings
+# Returns the 5 seeded rows as JSON
+
+# Add a greeting
+Invoke-RestMethod -Method Post "http://localhost:8000/api/greetings?message=Hello+from+Windows&amp;author=Me"</code></pre>
+      </div>
+
+      <!-- OTel Flow at This Stage -->
+      <h2 id="otel-flow">OTel Flow at This Stage</h2>
+      <div class="diagram-wrap animate-in animate-in-delay-1">
+        <div class="diagram-title">Span Pipeline (Step 4)</div>
+        <div class="diagram-box">
+          <div class="mermaid">
+flowchart LR
+    FA[fastapi pod\nopentelemetry-instrument] -->|OTLP gRPC :4317| OC[otelcollector pod]
+    OC -->|batch| JA[jaeger pod\n— not yet deployed]
+    style JA fill:#21262d,color:#6e7681,stroke-dasharray:4
+          </div>
+        </div>
+        <p class="diagram-caption">Spans are being generated and reaching the OTel Collector. Jaeger will be deployed in Step 6 to receive and display them.</p>
+      </div>
+
+      <!-- Page Nav -->
+      <nav class="page-nav">
+        <a href="3-database.html" class="page-nav-link">
+          <span class="page-nav-label">← Previous</span>
+          <span class="page-nav-title">Database Layer</span>
+        </a>
+        <a href="5-ui.html" class="page-nav-link page-nav-link--next">
+          <span class="page-nav-label">Next →</span>
+          <span class="page-nav-title">UI Layer</span>
+        </a>
+      </nav>
+
+    </div><!-- /content -->
+
+    <footer class="footer">
+      <span>GitHub Copilot CLI Training Guide</span>
+      <span>Not affiliated with GitHub · <a href="https://docs.github.com/copilot" target="_blank">Official Docs</a></span>
+    </footer>
+  </main>
+
+</div><!-- /layout -->
+
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  window.mermaid = mermaid;
+  window.dispatchEvent(new Event('mermaid-ready'));
+</script>
+<script src="../../js/site.js"></script>
+
+</body>
+</html>

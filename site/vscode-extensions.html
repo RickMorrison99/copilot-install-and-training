@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recommended VS Code Extensions — GitHub Copilot CLI Training</title>
+  <script>/* Inline theme init — runs before first paint to prevent flash */
+  (function(){var t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.classList.add(t);})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- Skip link -->
+<a href="#main-content" class="skip-link">Skip to content</a>
+<!-- Reading progress -->
+<div class="reading-progress" id="reading-progress"></div>
+
+<!-- ── Top Nav ──────────────────────────────────────────── -->
+<header class="nav">
+  <button class="nav-menu-btn" id="menu-btn" aria-label="Toggle menu">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  <a href="index.html" class="nav-logo">
+    <img src="images/Rogers_logo-OG.png" alt="Rogers" />
+    <span class="nav-logo-divider" aria-hidden="true"></span>
+    <span class="nav-logo-title">Copilot CLI Guide</span>
+  </a>
+  <div class="nav-spacer"></div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="getting-started.html">Get Started</a></li>
+    <li><a href="mapping.html">Claude → Copilot</a></li>
+    <li><a href="cheatsheet.html">Cheatsheet</a></li>
+    <li><a href="https://docs.github.com/copilot" target="_blank" rel="noopener">Docs ↗</a></li>
+  </ul>
+  <button id="theme-btn" onclick="toggleTheme()" aria-label="Switch to light mode" title="Toggle light/dark mode">
+    <span class="theme-toggle-track" aria-hidden="true">
+      <span class="theme-toggle-thumb"></span>
+    </span>
+  </button>
+</header>
+
+<!-- Sidebar scrim for mobile -->
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+
+<div class="layout">
+
+  <!-- ── Sidebar ──────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Home</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4.5a.5.5 0 0 0 .5-.5v-4h2v4a.5.5 0 0 0 .5.5H14a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.354 1.146z"/></svg>
+          Home
+        </a></li>
+      </ul>
+    </div>
+
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Getting Started</div>
+      <ul class="sidebar-nav">
+        <li><a href="getting-started.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zM4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5H4.5z"/></svg>
+          Installation
+        </a></li>
+        <li><a href="instructions.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M14.5 3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h13zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2h-13z"/><path d="M3 5.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5zM3 8a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9A.5.5 0 0 1 3 8zm0 2.5a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5z"/></svg>
+          Instructions Files
+        </a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Core Features</div>
+      <ul class="sidebar-nav">
+        <li><a href="permissions.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2zm3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/></svg>
+          Permissions
+        </a></li>
+        <li><a href="plan-mode.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M1.5 0A1.5 1.5 0 0 0 0 1.5V13a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V1.5A1.5 1.5 0 0 0 14.5 0h-13zm1 2h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1 0-1zm0 3h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1 0-1zm0 3h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1 0-1z"/></svg>
+          Plan Mode
+        </a></li>
+        <li><a href="rewind.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 3a5 5 0 1 1-4.546 2.914.5.5 0 0 0-.908-.417A6 6 0 1 0 8 2v1z"/><path d="M8 4.466V.534a.25.25 0 0 0-.41-.192L5.23 2.308a.25.25 0 0 0 0 .384l2.36 1.966A.25.25 0 0 0 8 4.466z"/></svg>
+          Rewind &amp; Undo
+        </a></li>
+        <li><a href="skills.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M9.405 1.05c-.413-1.4-2.397-1.4-2.81 0l-.1.34a1.464 1.464 0 0 1-2.105.872l-.31-.17c-1.283-.698-2.686.705-1.987 1.987l.169.311c.446.82.023 1.841-.872 2.105l-.34.1c-1.4.413-1.4 2.397 0 2.81l.34.1a1.464 1.464 0 0 1 .872 2.105l-.17.31c-.698 1.283.705 2.686 1.987 1.987l.311-.169a1.464 1.464 0 0 1 2.105.872l.1.34c.413 1.4 2.397 1.4 2.81 0l.1-.34a1.464 1.464 0 0 1 2.105-.872l.31.17c1.283.698 2.686-.705 1.987-1.987l-.169-.311a1.464 1.464 0 0 1 .872-2.105l.34-.1c1.4-.413 1.4-2.397 0-2.81l-.34-.1a1.464 1.464 0 0 1-.872-2.105l.17-.31c.698-1.283-.705-2.686-1.987-1.987l-.311.169a1.464 1.464 0 0 1-2.105-.872l-.1-.34zM8 10.93a2.929 2.929 0 1 1 0-5.86 2.929 2.929 0 0 1 0 5.858z"/></svg>
+          Skills
+        </a></li>
+        <li><a href="skills-by-use-case.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v13.5a.5.5 0 0 1-.777.416L8 13.101l-5.223 2.815A.5.5 0 0 1 2 15.5V2zm2-1a1 1 0 0 0-1 1v12.566l4.723-2.482a.5.5 0 0 1 .554 0L13 14.566V2a1 1 0 0 0-1-1H4z"/></svg>
+          Skills by Use Case
+        </a></li>
+        <li><a href="mcp.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-5 6s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H1zM11 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 1-.5-.5zm.5 2.5a.5.5 0 0 0 0 1h4a.5.5 0 0 0 0-1h-4zm2 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1h-2z"/></svg>
+          MCP Servers
+        </a></li>
+        <li><a href="plugins.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M6 0a.5.5 0 0 1 .5.5V3h3V.5a.5.5 0 0 1 1 0V3h1a.5.5 0 0 1 .5.5v3A3.5 3.5 0 0 1 8.5 10c-.002.434-.01.845-.04 1.22-.041.514-.126 1.003-.317 1.424a2.083 2.083 0 0 1-.97 1.028C6.725 13.9 6.169 14 5.5 14c-.998 0-1.61.33-1.960.67-.338.327-.54.77-.54 1.33a.5.5 0 0 1-1 0c0-.84.302-1.56.835-2.077.51-.496 1.247-.923 2.665-.923.498 0 .787-.07.988-.164.18-.084.305-.196.407-.42.14-.313.216-.766.253-1.253.028-.354.036-.742.038-1.163A2.5 2.5 0 0 1 4 6.5v-3a.5.5 0 0 1 .5-.5h1V.5A.5.5 0 0 1 6 0z"/></svg>
+          Plugins
+        </a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Context &amp; Commands</div>
+      <ul class="sidebar-nav">
+        <li><a href="context.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M0 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2H2a2 2 0 0 1-2-2V2z"/></svg>
+          Context &amp; Compact
+        </a></li>
+        <li><a href="slash-commands.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h12zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2z"/><path d="M6.854 4.646a.5.5 0 0 1 0 .708L4.207 8l2.647 2.646a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 0 1 .708 0zm2.292 0a.5.5 0 0 0 0 .708L11.793 8l-2.647 2.646a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708 0z"/></svg>
+          Slash Commands
+        </a></li>
+        <li><a href="subagents.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v12l-5-2.5L3 14V2z"/></svg>
+          Sub Agents &amp; Fleet
+        </a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Reference</div>
+      <ul class="sidebar-nav">
+        <li><a href="mapping.html">Claude → Copilot Map</a></li>
+        <li><a href="cheatsheet.html">Cheatsheet</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Dev Containers</div>
+      <ul class="sidebar-nav">
+        <li><a href="devcontainers.html">Overview</a></li>
+        <li><a href="devcontainers-windows.html">Windows</a></li>
+        <li><a href="devcontainers-mac.html">macOS</a></li>
+        <li><a href="devcontainers-linux.html">Linux</a></li>
+        <li><a href="devcontainers-isolation.html">Workload Isolation</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">VS Code Setup</div>
+      <ul class="sidebar-nav">
+        <li><a href="vscode-setup.html">Install &amp; Configure</a></li>
+        <li><a href="vscode-extensions.html" class="active">Recommended Extensions</a></li>
+      </ul>
+    </div>
+
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Tutorials</div>
+      <ul class="sidebar-nav">
+        <li><a href="tutorial-1/index.html">Tutorial 1: Hello World</a></li>
+        <li><a href="tutorial-2/index.html">Tutorial 2: Jupyter Finance</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">AI Impact</div>
+      <ul class="sidebar-nav">
+        <li><a href="ai-impact.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+          Impact of AI
+        </a></li>
+        <li><a href="ai-fatigue.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z"/><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0z"/></svg>
+          Avoiding AI Fatigue
+        </a></li>
+        <li><a href="jr-developers.html">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1H7zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path fill-rule="evenodd" d="M5.216 14A2.238 2.238 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.325 6.325 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1h4.216z"/><path d="M4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>
+          Impact on Jr Devs
+        </a></li>
+      </ul>
+    </div>
+
+  </aside>
+
+  <!-- ── Main Content ──────────────────────────────────────── -->
+  <main class="main" id="main-content">
+    <div class="content">
+
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <a href="vscode-setup.html">VS Code Setup</a>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-current">Recommended Extensions</span>
+      </nav>
+
+      <!-- Page Header -->
+      <header class="page-header animate-in">
+        <div class="page-eyebrow">Developer Environment</div>
+        <h1 class="page-title">Recommended Extensions</h1>
+        <p class="page-subtitle">
+          Curated VS Code extensions for GitHub, Python, Java/Quarkus, Red Hat, OpenShift, Azure, CI/CD, SonarQube, Security, Atlassian, Vaadin UI, and general productivity
+          — reviewed by multiple AI models.
+        </p>
+        <div class="badge-row">
+          <span class="badge badge-blue">GitHub</span>
+          <span class="badge badge-yellow">Python</span>
+          <span class="badge badge-orange">Java / Quarkus</span>
+          <span class="badge badge-red">Red Hat</span>
+          <span class="badge badge-red">OpenShift</span>
+          <span class="badge badge-blue">Azure</span>
+          <span class="badge badge-green">CI/CD</span>
+          <span class="badge badge-purple">Security</span>
+          <span class="badge badge-orange">Atlassian</span>
+          <span class="badge badge-cyan">Vaadin</span>
+        </div>
+      </header>
+
+      <!-- Source callout -->
+      <div class="callout callout-info animate-in animate-in-delay-1">
+        <span class="callout-icon">🤖</span>
+        <div class="callout-body">
+          <div class="callout-title">Synthesized from two AI models</div>
+          <p class="callout-text">
+            Recommendations synthesized from multiple AI models independently queried and their outputs merged. Extensions marked
+            <strong>⭐ Essential</strong> are agreed-upon by both models.
+          </p>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════ -->
+      <!-- 🤖 GitHub Copilot                                  -->
+      <!-- ═══════════════════════════════════════════════════ -->
+      <h2 id="copilot" class="animate-in animate-in-delay-1">🤖 GitHub Copilot</h2>
+      <p>Both models agree these are essential.</p>
+
+      <div class="card-grid animate-in animate-in-delay-2">
+
+        <div class="card">
+          <div class="card-title">GitHub Copilot</div>
+          <p><code>GitHub.copilot</code></p>
+          <p>
+            <span class="badge badge-yellow">⭐ Essential</span>
+            <span class="badge badge-orange">💰 Free tier / Paid</span>
+          </p>
+          <p>Inline AI code completions — the foundation of the entire Copilot workflow.</p>
+          <p><em>Config: Enable <code>editor.inlineSuggest.enabled: true</code>. Set per-language enablement in <code>github.copilot.enable</code> if needed.</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=GitHub.copilot" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">GitHub Copilot Chat</div>
+          <p><code>GitHub.copilot-chat</code></p>
+          <p>
+            <span class="badge badge-yellow">⭐ Essential</span>
+            <span class="badge badge-orange">💰 Free tier / Paid</span>
+          </p>
+          <p>Conversational AI, agent mode, multi-file edits, and terminal commands — the Copilot CLI's IDE companion.</p>
+          <p><em>Config: Point to custom instructions file via <code>github.copilot.chat.codeGeneration.instructions</code>.</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════ -->
+      <!-- 🐙 GitHub & Git                                    -->
+      <!-- ═══════════════════════════════════════════════════ -->
+      <h2 id="github-git" class="animate-in animate-in-delay-1">🐙 GitHub &amp; Git</h2>
+
+      <div class="card-grid animate-in animate-in-delay-2">
+
+        <div class="card">
+          <div class="card-title">GitHub Pull Requests and Issues</div>
+          <p><code>GitHub.vscode-pull-request-github</code></p>
+          <p><span class="badge badge-yellow">⭐ Essential</span></p>
+          <p>Review PRs, manage issues, and comment inline without leaving VS Code.</p>
+          <p><em>Config: Set <code>githubPullRequests.queries</code> to customise your review dashboard.</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=GitHub.vscode-pull-request-github" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">GitLens</div>
+          <p><code>eamodio.gitlens</code></p>
+          <p><span class="badge badge-yellow">⭐ Essential</span></p>
+          <p>Best all-around Git power tool for blame, history, authorship, and code archaeology.</p>
+          <p><em>Config: Enable current-line blame; some advanced graph features require GitLens Pro.</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">GitHub Actions</div>
+          <p><code>GitHub.vscode-github-actions</code></p>
+          <p><span class="badge badge-green">Nice-to-have</span></p>
+          <p>Workflow authoring, schema validation, run history, and log access for GitHub Actions.</p>
+          <p><em>Config: Pairs well with <code>redhat.vscode-yaml</code> for schema validation.</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=GitHub.vscode-github-actions" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Git Graph</div>
+          <p><code>mhutchie.git-graph</code></p>
+          <p><span class="badge badge-green">Nice-to-have</span></p>
+          <p>Fast visual commit graph — great for branch-heavy repos and rebases.</p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=mhutchie.git-graph" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">GitHub Repositories</div>
+          <p><code>GitHub.remotehub</code></p>
+          <p><span class="badge badge-green">Nice-to-have</span></p>
+          <p>Browse and lightly edit GitHub repos without cloning — great for quick reviews.</p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=GitHub.remotehub" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════ -->
+      <!-- 🐍 Python                                          -->
+      <!-- ═══════════════════════════════════════════════════ -->
+      <h2 id="python" class="animate-in animate-in-delay-1">🐍 Python</h2>
+      <p>Both models agree on the core four. GPT-5 strongly recommends Ruff over Black+Flake8.</p>
+
+      <div class="card-grid animate-in animate-in-delay-2">
+
+        <div class="card">
+          <div class="card-title">Python</div>
+          <p><code>ms-python.python</code></p>
+          <p><span class="badge badge-yellow">⭐ Essential</span></p>
+          <p>Core Python extension: interpreter selection, testing, environments, and workflow integration.</p>
+          <p><em>Config: Set <code>python.testing.pytestEnabled: true</code> and use the workspace interpreter selector.</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=ms-python.python" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Pylance</div>
+          <p><code>ms-python.vscode-pylance</code></p>
+          <p><span class="badge badge-yellow">⭐ Essential</span></p>
+          <p>Fast IntelliSense, type-aware diagnostics, import management, and navigation.</p>
+          <p><em>Config: Set <code>python.analysis.typeCheckingMode</code> to <code>basic</code> or <code>strict</code>.</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=ms-python.vscode-pylance" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Ruff</div>
+          <p><code>charliermarsh.ruff</code></p>
+          <p><span class="badge badge-yellow">⭐ Essential</span></p>
+          <p>The fastest Python linter + formatter — replaces Flake8, isort, pyupgrade, and often Black in one tool.</p>
+          <p><strong>GPT-5 note:</strong> <em>"Strong preference for Ruff over the old Black+Flake8+isort stack."</em></p>
+          <p><em>Config: Set as both linter and formatter. Use alongside Pylance, not instead of it.</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=charliermarsh.ruff" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Python Debugger</div>
+          <p><code>ms-python.debugpy</code></p>
+          <p><span class="badge badge-yellow">⭐ Essential</span></p>
+          <p>Modern Python debugger with breakpoints, remote debug, attach, and web app support.</p>
+          <p><em>Config: Create <code>launch.json</code> configs for Django, FastAPI, Celery, or remote attach scenarios.</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=ms-python.debugpy" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Black Formatter</div>
+          <p><code>ms-python.black-formatter</code></p>
+          <p><span class="badge badge-blue">Optional</span></p>
+          <p>Still the right choice if your repo has already standardised on Black.</p>
+          <p><em>Note: If starting fresh, use Ruff instead — it formats and lints in one pass.</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=ms-python.black-formatter" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Python Environments</div>
+          <p><code>ms-python.vscode-python-envs</code></p>
+          <p><span class="badge badge-green">Nice-to-have</span></p>
+          <p>Improved virtual environment creation and management, especially in monorepos.</p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=ms-python.vscode-python-envs" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════ -->
+      <!-- ☕ Java                                             -->
+      <!-- ═══════════════════════════════════════════════════ -->
+      <h2 id="java" class="animate-in animate-in-delay-1">☕ Java</h2>
+
+      <div class="card-grid animate-in animate-in-delay-2">
+
+        <div class="card">
+          <div class="card-title">Extension Pack for Java</div>
+          <p><code>vscjava.vscode-java-pack</code></p>
+          <p><span class="badge badge-yellow">⭐ Essential</span></p>
+          <p>The one-stop Java bundle: language support, debugging, testing, Maven, Gradle, and project management.</p>
+          <p><em>Config: Install this first — it pulls in most other Java extensions automatically.</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-pack" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Quarkus Tools</div>
+          <p><code>redhat.vscode-quarkus</code></p>
+          <p><span class="badge badge-yellow">⭐ Essential</span></p>
+          <p>Full Quarkus development lifecycle: project scaffolding, property completion, dev mode integration, and Panache entity support. Auto-installs MicroProfile Tools.</p>
+          <p><em>Config: Works with Maven and Gradle. Run <code>quarkus dev</code> in the integrated terminal for hot reload.</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=redhat.vscode-quarkus" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Tools for MicroProfile</div>
+          <p><code>redhat.vscode-microprofile</code></p>
+          <p><span class="badge badge-yellow">⭐ Essential</span></p>
+          <p>MicroProfile API completion, diagnostics, and snippets for Config, Health, Metrics, Rest Client, and more. Installed automatically by Quarkus Tools.</p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=redhat.vscode-microprofile" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Maven for Java</div>
+          <p><code>vscjava.vscode-maven</code></p>
+          <p><span class="badge badge-yellow">⭐ Essential for Maven</span></p>
+          <p>Maven project browsing, goal execution, archetypes, and POM assistance. (Included in Java Pack)</p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-maven" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Gradle for Java</div>
+          <p><code>vscjava.vscode-gradle</code></p>
+          <p><span class="badge badge-yellow">⭐ Essential for Gradle</span></p>
+          <p>Gradle task discovery, dependency browsing, and build file authoring. (Included in Java Pack)</p>
+          <p><em>Config: Set <code>gradle.nestedProjects: true</code> for complex monorepos.</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-gradle" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════ -->
+      <!-- ☁️ OpenShift & Kubernetes                          -->
+      <!-- ═══════════════════════════════════════════════════ -->
+      <h2 id="openshift" class="animate-in animate-in-delay-1">☁️ OpenShift &amp; Kubernetes</h2>
+      <p>Manage OpenShift clusters, deploy applications, and author Kubernetes manifests without leaving VS Code.</p>
+
+      <div class="card-grid animate-in animate-in-delay-2">
+
+        <div class="card">
+          <div class="card-title">OpenShift Toolkit</div>
+          <p><code>redhat.vscode-openshift-connector</code></p>
+          <p><span class="badge badge-yellow">⭐ Essential</span></p>
+          <p>Deploy applications to OpenShift directly from VS Code. Browse clusters, manage projects, streams logs, and launch dev sessions with <code>odo</code> integration.</p>
+          <p><em>Config: Sign in via the OpenShift panel — supports both CRC local clusters and remote OpenShift.</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=redhat.vscode-openshift-connector" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Kubernetes</div>
+          <p><code>ms-kubernetes-tools.vscode-kubernetes-tools</code></p>
+          <p><span class="badge badge-yellow">⭐ Essential</span></p>
+          <p>Cluster explorer, kubectl integration, Helm chart authoring, manifest validation, and port-forwarding — works with any Kubernetes or OpenShift cluster.</p>
+          <p><em>Config: Set <code>vs-kubernetes.kubectl-path</code> if kubectl is not on your PATH.</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=ms-kubernetes-tools.vscode-kubernetes-tools" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">YAML</div>
+          <p><code>redhat.vscode-yaml</code></p>
+          <p><span class="badge badge-yellow">⭐ Essential</span></p>
+          <p>Schema-driven YAML validation and completion. Required companion for Kubernetes manifests, OpenShift configs, and Tekton pipelines.</p>
+          <p><em>Config: Add CRD schemas to <code>yaml.schemas</code> for custom resource completion.</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=redhat.vscode-yaml" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════ -->
+      <!-- 🎩 Red Hat Ecosystem                               -->
+      <!-- ═══════════════════════════════════════════════════ -->
+      <h2 id="redhat" class="animate-in animate-in-delay-1">🎩 Red Hat Ecosystem</h2>
+      <p>XML tooling, application server management, and Red Hat account integration for enterprise Java and OpenShift teams.</p>
+
+      <div class="card-grid animate-in animate-in-delay-2">
+
+        <div class="card">
+          <div class="card-title">XML Language Support</div>
+          <p><code>redhat.vscode-xml</code></p>
+          <p><span class="badge badge-yellow">⭐ Essential</span></p>
+          <p>XSD/DTD-driven validation, completion, hover, and formatting for XML files. Essential for <code>pom.xml</code>, <code>persistence.xml</code>, <code>beans.xml</code>, and JBoss/WildFly server config files.</p>
+          <p><em>Note: Ships a binary language server — no Java runtime required since v0.15.0.</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=redhat.vscode-xml" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Red Hat Server Connector</div>
+          <p><code>redhat.vscode-server-connector</code></p>
+          <p><span class="badge badge-green">Nice-to-have</span></p>
+          <p>Start, stop, debug, and deploy to local JBoss EAP (4.3–8.0) and WildFly (8–33) instances directly from VS Code. Supports auto-publish and VM arg overrides for remote debugging.</p>
+          <p><em>Requires: <code>redhat.vscode-rsp-ui</code> (auto-installed as a dependency).</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=redhat.vscode-server-connector" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Community Server Connector</div>
+          <p><code>redhat.vscode-community-server-connector</code></p>
+          <p><span class="badge badge-blue">Install if needed</span></p>
+          <p>Manage local Apache Tomcat (5.5–9), Karaf, Felix, Jetty, Glassfish, and WebSphere Liberty instances. Useful for teams running community runtimes alongside OpenShift workloads.</p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=redhat.vscode-community-server-connector" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Red Hat Authentication</div>
+          <p><code>redhat.vscode-redhat-account</code></p>
+          <p><span class="badge badge-blue">Install if needed</span></p>
+          <p>Authenticates VS Code against <code>sso.redhat.com</code> so you can pull images from <code>registry.redhat.io</code> and access Red Hat Developer Hub. Often auto-installed by the OpenShift Connector.</p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=redhat.vscode-redhat-account" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+      </div>
+
+      <div class="callout callout-info animate-in animate-in-delay-2">
+        <strong>Containerfile tip:</strong> VS Code does not auto-detect files named <code>Containerfile</code> (Podman's Dockerfile equivalent). Add this to your <code>settings.json</code> to get full IntelliSense: <code>"files.associations": { "Containerfile": "dockerfile", "Containerfile.*": "dockerfile" }</code>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════ -->
+      <!-- 🎨 Vaadin UI & Web Frontend                        -->
+      <!-- ═══════════════════════════════════════════════════ -->
+      <h2 id="vaadin" class="animate-in animate-in-delay-1">🎨 Vaadin UI &amp; Web Frontend</h2>
+      <p>Both models agree: strong Java + Lit/TypeScript tooling is the winning Vaadin setup. No single "Vaadin extension" dominates.</p>
+
+      <div class="card-grid animate-in animate-in-delay-2">
+
+        <div class="card">
+          <div class="card-title">lit-plugin</div>
+          <p><code>runem.lit-plugin</code></p>
+          <p><span class="badge badge-yellow">⭐ Essential for Vaadin Hilla</span></p>
+          <p>Template intelligence, type-checking, and validation for Lit/web components — the core of Vaadin Hilla's frontend.</p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=runem.lit-plugin" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">ESLint</div>
+          <p><code>dbaeumer.vscode-eslint</code></p>
+          <p><span class="badge badge-yellow">⭐ Essential</span></p>
+          <p>Surfaces correctness issues early in TypeScript-heavy Vaadin/Hilla projects, with fix-on-save support.</p>
+          <p><em>Config: Use <code>editor.codeActionsOnSave</code> with <code>source.fixAll.eslint</code>. Let one tool own formatting to avoid ESLint/Prettier conflicts.</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">HTML CSS Support</div>
+          <p><code>ecmel.vscode-html-css</code></p>
+          <p><span class="badge badge-green">Nice-to-have</span></p>
+          <p>CSS class and ID IntelliSense in HTML-like templates.</p>
+          <p><em>Config: Set <code>css.enabledLanguages</code> if you want completions in Lit templates.</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=ecmel.vscode-html-css" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Tailwind CSS IntelliSense</div>
+          <p><code>bradlc.vscode-tailwindcss</code></p>
+          <p><span class="badge badge-blue">Install if needed</span></p>
+          <p>Class autocomplete, linting, and hover previews — only worth it if Tailwind is in your stack.</p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=bradlc.vscode-tailwindcss" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">TypeScript</div>
+          <p><em>Built into VS Code</em></p>
+          <p><span class="badge badge-purple">Built-in</span></p>
+          <p>Built into VS Code; no extra extension needed. Ensure your workspace <code>tsconfig.json</code> is present.</p>
+        </div>
+
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════ -->
+      <!-- 🐳 Docker & Dev Containers                         -->
+      <!-- ═══════════════════════════════════════════════════ -->
+      <h2 id="docker" class="animate-in animate-in-delay-1">🐳 Docker &amp; Dev Containers</h2>
+
+      <div class="card-grid animate-in animate-in-delay-2">
+
+        <div class="card">
+          <div class="card-title">Dev Containers</div>
+          <p><code>ms-vscode-remote.remote-containers</code></p>
+          <p><span class="badge badge-yellow">⭐ Essential</span></p>
+          <p>Reproducible local development inside containers — the foundation of the devcontainer workflow.</p>
+          <p><em>Config: Treat <code>.devcontainer/devcontainer.json</code> as part of the build system, not a personal convenience.</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Container Tools</div>
+          <p><code>ms-azuretools.vscode-containers</code></p>
+          <p><span class="badge badge-yellow">⭐ Essential</span></p>
+          <p>Container management, Dockerfile/Compose IntelliSense, registry browsing, and debug support for Node.js, Python, and .NET. Supports both Docker and Podman as the container runtime.</p>
+          <p><em>Config: Set <code>"containers.containerClient": "Podman"</code> and <code>"dev.containers.dockerPath": "podman"</code> to use Podman. Replaces the legacy <code>ms-azuretools.vscode-docker</code>.</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-containers" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Remote - SSH</div>
+          <p><code>ms-vscode-remote.remote-ssh</code></p>
+          <p><span class="badge badge-green">Nice-to-have</span></p>
+          <p>Connect to remote Linux boxes for development — often part of the container workflow for server-side teams.</p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-ssh" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════ -->
+      <!-- ☁️ Azure                                           -->
+      <!-- ═══════════════════════════════════════════════════ -->
+      <h2 id="azure" class="animate-in animate-in-delay-1">☁️ Azure</h2>
+      <p>Build, deploy, and manage Azure resources from VS Code. The Azure Tools pack covers most scenarios; install individual extensions for specific services.</p>
+
+      <div class="callout callout-warning animate-in animate-in-delay-1">
+        <strong>⚠️ Deprecation Notice:</strong> <code>ms-vscode.azure-account</code> was deprecated in January 2025. Do <em>not</em> install it. Use <code>ms-azuretools.vscode-azureresourcegroups</code> (included in the pack below) for account and subscription management.
+      </div>
+
+      <div class="card-grid animate-in animate-in-delay-2">
+
+        <div class="card">
+          <div class="card-title">Azure Tools</div>
+          <p><code>ms-vscode.vscode-node-azure-pack</code></p>
+          <p><span class="badge badge-yellow">⭐ Start Here</span></p>
+          <p>Meta-pack that installs the most popular Azure extensions: App Service, Functions, Storage, Databases, Resource Groups, and more in one click.</p>
+          <p><em>Config: Sign in to Azure via the Accounts menu in the Activity Bar.</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=ms-vscode.vscode-node-azure-pack" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Azure Pipelines</div>
+          <p><code>ms-azure-devops.azure-pipelines</code></p>
+          <p><span class="badge badge-yellow">⭐ Essential for ADO</span></p>
+          <p>Syntax highlighting, schema validation, and IntelliSense for Azure DevOps pipeline YAML files. Essential when your CI/CD lives in Azure DevOps.</p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=ms-azure-devops.azure-pipelines" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Azure Functions</div>
+          <p><code>ms-azuretools.vscode-azurefunctions</code></p>
+          <p><span class="badge badge-green">Nice-to-have</span></p>
+          <p>Create, debug, and deploy Azure Functions locally. Includes local emulator support and direct publish to Azure.</p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-azurefunctions" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Bicep</div>
+          <p><code>ms-azuretools.vscode-bicep</code></p>
+          <p><span class="badge badge-green">Nice-to-have</span></p>
+          <p>IntelliSense, validation, and refactoring for Azure Bicep IaC templates. Much better authoring experience than raw ARM JSON.</p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-bicep" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Azure CLI Tools</div>
+          <p><code>ms-vscode.azurecli</code></p>
+          <p><span class="badge badge-green">Nice-to-have</span></p>
+          <p>Run <code>az</code> commands in the integrated terminal with IntelliSense for commands, parameters, and ARM resource IDs.</p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=ms-vscode.azurecli" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Azure Container Apps</div>
+          <p><code>ms-azuretools.vscode-azurecontainerapps</code></p>
+          <p><span class="badge badge-green">Nice-to-have</span></p>
+          <p>Deploy and manage Azure Container Apps — useful when moving containerised microservices to Azure without full Kubernetes overhead.</p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-azurecontainerapps" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════ -->
+      <!-- ⚡ General Productivity                             -->
+      <!-- ═══════════════════════════════════════════════════ -->
+      <h2 id="productivity" class="animate-in animate-in-delay-1">⚡ General Productivity</h2>
+
+      <div class="card-grid animate-in animate-in-delay-2">
+
+        <div class="card">
+          <div class="card-title">Error Lens</div>
+          <p><code>usernamehw.errorlens</code></p>
+          <p><span class="badge badge-yellow">⭐ Essential</span></p>
+          <p>Displays errors and warnings inline where they occur — never miss a diagnostic in the Problems panel again.</p>
+          <p><em>Config: Tune <code>errorLens.enabledDiagnosticLevels</code> to reduce noise if needed.</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=usernamehw.errorlens" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Prettier</div>
+          <p><code>esbenp.prettier-vscode</code></p>
+          <p><span class="badge badge-yellow">⭐ Essential</span></p>
+          <p>The safest formatter for JS, TS, JSON, CSS, HTML, YAML, and Markdown in mixed-language repos.</p>
+          <p><em>Config: Set as <code>editor.defaultFormatter</code> per language, not globally if Ruff or ESLint own some files.</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">EditorConfig</div>
+          <p><code>EditorConfig.EditorConfig</code></p>
+          <p><span class="badge badge-yellow">⭐ Essential</span></p>
+          <p>Enforces whitespace, newlines, and indentation consistency across the whole team with zero drama.</p>
+          <p><em>Config: Commit <code>.editorconfig</code> to the repo and treat it as the source of truth for basic style.</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=EditorConfig.EditorConfig" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">REST Client</div>
+          <p><code>humao.rest-client</code></p>
+          <p><span class="badge badge-yellow">⭐ Essential</span></p>
+          <p>Send HTTP requests from <code>.http</code> files in plain text — reviewable in git, shareable in PRs.</p>
+          <p><strong>GPT-5 note:</strong> <em>"Preferred over Thunder Client for team workflows — request files diff cleanly."</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=humao.rest-client" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Thunder Client</div>
+          <p><code>rangav.vscode-thunder-client</code></p>
+          <p><span class="badge badge-green">Nice-to-have</span></p>
+          <p>Polished GUI API client — easier for exploratory work if you prefer a GUI over <code>.http</code> files.</p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=rangav.vscode-thunder-client" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Path Intellisense</div>
+          <p><code>christian-kohler.path-intellisense</code></p>
+          <p><span class="badge badge-green">Nice-to-have</span></p>
+          <p>Autocompletes file paths in imports and config — saves time in import-heavy frontend work.</p>
+          <p><em>Config: If completions duplicate TS built-ins, disable <code>typescript.suggest.paths</code>.</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=christian-kohler.path-intellisense" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">indent-rainbow</div>
+          <p><code>oderwat.indent-rainbow</code></p>
+          <p><span class="badge badge-green">Nice-to-have</span></p>
+          <p>Colour-codes indentation depth — especially helpful in Python, YAML, and nested configs.</p>
+          <p><em>Note: Do NOT install old Bracket Pair Colorizer — bracket colorization is built into VS Code now.</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=oderwat.indent-rainbow" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">TODO Highlight</div>
+          <p><code>wayou.vscode-todo-highlight</code></p>
+          <p><span class="badge badge-green">Nice-to-have</span></p>
+          <p>Makes TODO, FIXME, HACK, and NOTE markers visible enough they don't disappear into comments.</p>
+          <p><em>Config: Customise <code>todohighlight.keywords</code> for your team's vocabulary.</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=wayou.vscode-todo-highlight" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════ -->
+      <!-- 🗄️ Database                                        -->
+      <!-- ═══════════════════════════════════════════════════ -->
+      <h2 id="database" class="animate-in animate-in-delay-1">🗄️ Database</h2>
+
+      <div class="card-grid animate-in animate-in-delay-2">
+
+        <div class="card">
+          <div class="card-title">SQLTools</div>
+          <p><code>mtxr.sqltools</code></p>
+          <p><span class="badge badge-yellow">⭐ Essential (if using SQL)</span></p>
+          <p>Best general-purpose database extension: query UI, connection explorer, driver-based model.</p>
+          <p><em>Config: Install only the drivers you need (see below).</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=mtxr.sqltools" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">SQLTools PostgreSQL Driver</div>
+          <p><code>mtxr.sqltools-driver-pg</code></p>
+          <p><span class="badge badge-blue">Install if needed</span></p>
+          <p>The cleanest way to query Postgres without leaving VS Code.</p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=mtxr.sqltools-driver-pg" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">SQLTools SQLite Driver</div>
+          <p><code>mtxr.sqltools-driver-sqlite</code></p>
+          <p><span class="badge badge-blue">Install if needed</span></p>
+          <p>Perfect for local SQLite inspection and test databases.</p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=mtxr.sqltools-driver-sqlite" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">SQLTools MySQL/MariaDB Driver</div>
+          <p><code>mtxr.sqltools-driver-mysql</code></p>
+          <p><span class="badge badge-blue">Install if needed</span></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=mtxr.sqltools-driver-mysql" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">MSSQL</div>
+          <p><code>ms-mssql.mssql</code></p>
+          <p><span class="badge badge-blue">Install if needed</span></p>
+          <p>First-party extension for SQL Server and Azure SQL with the richest SQL Server workflow.</p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=ms-mssql.mssql" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">MongoDB for VS Code</div>
+          <p><code>mongodb.mongodb-vscode</code></p>
+          <p><span class="badge badge-blue">Install if needed</span></p>
+          <p>Official MongoDB extension for browsing collections, playgrounds, and Atlas integration.</p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=mongodb.mongodb-vscode" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════ -->
+      <!-- 📄 YAML / JSON / TOML                              -->
+      <!-- ═══════════════════════════════════════════════════ -->
+      <h2 id="yaml-json-toml" class="animate-in animate-in-delay-1">📄 YAML / JSON / TOML</h2>
+
+      <div class="card-grid animate-in animate-in-delay-2">
+
+        <div class="card">
+          <div class="card-title">YAML</div>
+          <p><code>redhat.vscode-yaml</code></p>
+          <p><span class="badge badge-yellow">⭐ Essential</span></p>
+          <p>Best YAML extension available: schemas, validation, formatting, hover docs, Kubernetes, and GitHub Actions.</p>
+          <p><em>Config: Configure <code>yaml.schemas</code> to map custom files (e.g., <code>docker-compose.yml</code>, Helm charts).</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=redhat.vscode-yaml" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Even Better TOML</div>
+          <p><code>tamasfe.even-better-toml</code></p>
+          <p><span class="badge badge-yellow">⭐ Essential for TOML</span></p>
+          <p>Best TOML extension: formatting, validation, schema support — great for <code>pyproject.toml</code> and modern toolchain configs.</p>
+          <p><em>Note: Supersedes "Better TOML".</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=tamasfe.even-better-toml" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">JSON</div>
+          <p><em>Built into VS Code</em></p>
+          <p><span class="badge badge-purple">Built-in</span></p>
+          <p>Built into VS Code with full schema and IntelliSense support. No extension needed.</p>
+        </div>
+
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════ -->
+      <!-- 🔧 CI/CD                                           -->
+      <!-- ═══════════════════════════════════════════════════ -->
+      <h2 id="cicd" class="animate-in animate-in-delay-1">🔧 CI/CD Pipelines</h2>
+      <p>Author, lint, and debug Jenkins, Tekton, and ArgoCD pipelines without context-switching to a browser.</p>
+
+      <h3 style="margin: 1.5rem 0 1rem; font-size: 1.1rem; color: var(--text-secondary);">Jenkins</h3>
+      <div class="card-grid animate-in animate-in-delay-2">
+
+        <div class="card">
+          <div class="card-title">Groovy Lint, Format and Fix</div>
+          <p><code>nicolasvuillamy.vscode-groovy-lint</code></p>
+          <p><span class="badge badge-yellow">⭐ Essential for Jenkins</span></p>
+          <p>Lints, formats, and auto-fixes Groovy code including Jenkinsfiles. Catches syntax errors and enforces style before committing pipeline changes.</p>
+          <p><em>Config: Add a <code>.groovylintrc.json</code> to your repo root to customise rules and severity levels.</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=nicolasvuillamy.vscode-groovy-lint" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Jenkins Pipeline Linter Connector</div>
+          <p><code>janjoerke.jenkins-pipeline-linter-connector</code></p>
+          <p><span class="badge badge-green">Nice-to-have</span></p>
+          <p>Sends your Jenkinsfile to a live Jenkins server for server-side validation via the Pipeline Linter API. Catches issues that static linting misses, such as missing credentials or invalid step parameters.</p>
+          <p><em>Config: Set <code>jenkins.pipeline.linter.connector.url</code> to your Jenkins server URL.</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=janjoerke.jenkins-pipeline-linter-connector" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+      </div>
+
+      <h3 style="margin: 1.5rem 0 1rem; font-size: 1.1rem; color: var(--text-secondary);">Tekton</h3>
+      <div class="card-grid animate-in animate-in-delay-2">
+
+        <div class="card">
+          <div class="card-title">Tekton Pipelines</div>
+          <p><code>redhat.vscode-tekton-pipelines</code></p>
+          <p><span class="badge badge-yellow">⭐ Essential for Tekton</span></p>
+          <p>IntelliSense, validation, and a visual tree view for Tekton Pipelines, Tasks, PipelineRuns, and TaskRuns. The only dedicated Tekton IDE extension — essential if your CI runs on Tekton/OpenShift Pipelines.</p>
+          <p><em>Requires: <code>redhat.vscode-yaml</code> and <code>ms-kubernetes-tools.vscode-kubernetes-tools</code> as companions.</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=redhat.vscode-tekton-pipelines" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+      </div>
+
+      <h3 style="margin: 1.5rem 0 1rem; font-size: 1.1rem; color: var(--text-secondary);">ArgoCD</h3>
+      <div class="callout callout-info animate-in animate-in-delay-1">
+        <strong>ℹ️ No dedicated ArgoCD extension exists.</strong> ArgoCD manifests are standard Kubernetes YAML — use the YAML + Kubernetes + GitLens trifecta. For CRD-aware completion, add ArgoCD schemas to <code>yaml.schemas</code> in your <code>settings.json</code>: <code>"https://raw.githubusercontent.com/argoproj/argo-cd/master/manifests/crds/application-crd.yaml": ["*.yaml"]</code>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════ -->
+      <!-- 🔍 Code Quality & SonarQube                        -->
+      <!-- ═══════════════════════════════════════════════════ -->
+      <h2 id="sonarqube" class="animate-in animate-in-delay-1">🔍 Code Quality &amp; SonarQube</h2>
+      <p>Catch bugs, code smells, and security vulnerabilities as you type — before they reach the pipeline.</p>
+
+      <div class="card-grid animate-in animate-in-delay-2">
+
+        <div class="card">
+          <div class="card-title">SonarQube for IDE</div>
+          <p><code>SonarSource.sonarlint-vscode</code></p>
+          <p><span class="badge badge-yellow">⭐ Essential</span></p>
+          <p>Real-time static analysis for 25+ languages including Java, JS/TS, Python, C#, Go, Kotlin, Kubernetes, and Docker. Previously called SonarLint — the extension ID is unchanged.</p>
+          <p><em>Config: Enable <strong>Connected Mode</strong> to sync quality profiles and issue suppressions from your SonarQube server: set <code>sonarlint.connectedMode.connections.sonarqube</code> with your server URL and a user token generated at <code>/account/security</code>. Commit a <code>.sonarlint/connectedMode.json</code> to share the project binding with your team.</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=SonarSource.sonarlint-vscode" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════ -->
+      <!-- 🛡️ Security Scanning                              -->
+      <!-- ═══════════════════════════════════════════════════ -->
+      <h2 id="security" class="animate-in animate-in-delay-1">🛡️ Security Scanning</h2>
+      <p>Shift-left security scanning for dependencies, IaC, secrets, and containers — complementing enterprise tools like Qualys and Kenna that operate post-deploy.</p>
+
+      <div class="callout callout-info animate-in animate-in-delay-1">
+        <strong>ℹ️ Qualys &amp; Kenna have no VS Code extensions.</strong> Qualys VMDR/WAS operates via scanner appliances and CI/CD API hooks. Kenna (Cisco Vulnerability Management) is a risk-aggregation platform that ingests scanner results — developers interact with it through Jira tickets, not an IDE. The extensions below cover the shift-left gap during development.
+      </div>
+
+      <div class="card-grid animate-in animate-in-delay-2">
+
+        <div class="card">
+          <div class="card-title">Prisma Cloud (Checkov)</div>
+          <p><em>Publisher: PaloAltoNetworks — search "Prisma Cloud" in Extensions</em></p>
+          <p><span class="badge badge-yellow">⭐ Essential for IaC</span></p>
+          <p>Scans Terraform, Kubernetes, Helm, CloudFormation, ARM, Bicep, Dockerfiles, and Serverless configs for misconfigurations and exposed secrets using the open-source Checkov engine. Connect to a Prisma Cloud account to enforce your org's custom policies.</p>
+          <p><em>Note: The old <code>Bridgecrew.checkov</code> extension is <strong>archived and removed</strong> from the marketplace — do not use it. Install the Prisma Cloud extension by PaloAltoNetworks instead.</em></p>
+          <a href="https://marketplace.visualstudio.com/search?term=Prisma%20Cloud&target=VSCode" target="_blank" class="btn btn-sm btn-secondary">Find in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Snyk Security</div>
+          <p><code>snyk-security.snyk-vulnerability-scanner</code></p>
+          <p><span class="badge badge-yellow">⭐ Essential</span></p>
+          <p>Three-in-one: dependency vulnerability scanning (Open Source), custom code SAST analysis (Snyk Code, 30+ languages), and IaC misconfiguration detection. Free tier is genuinely useful — no license needed to start.</p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=snyk-security.snyk-vulnerability-scanner" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Trivy Vulnerability Scanner</div>
+          <p><code>aquasecurity.trivy-vulnerability-scanner</code></p>
+          <p><span class="badge badge-green">Nice-to-have</span></p>
+          <p>Open-source scanner from Aqua Security covering container images, filesystems, IaC, secrets, and SBOM generation. Also ships a Trivy MCP server for AI-assisted security workflows.</p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=aquasecurity.trivy-vulnerability-scanner" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════ -->
+      <!-- 🟠 Atlassian & Collaboration                       -->
+      <!-- ═══════════════════════════════════════════════════ -->
+      <h2 id="atlassian" class="animate-in animate-in-delay-1">🟠 Atlassian &amp; Collaboration</h2>
+      <p>Jira issue management, Bitbucket PR review, and Sonatype dependency scanning without leaving VS Code.</p>
+
+      <div class="card-grid animate-in animate-in-delay-2">
+
+        <div class="card">
+          <div class="card-title">Atlassian: Jira &amp; Bitbucket</div>
+          <p><code>atlassian.atlascode</code></p>
+          <p><span class="badge badge-yellow">⭐ Essential</span></p>
+          <p>Official Atlassian extension (open-source, Apache 2.0) covering Jira issue browsing/creation/transitions, Bitbucket pull request review, and the Rovo Dev AI coding agent. Supports Jira Cloud, Jira Data Center, Bitbucket Cloud, and Bitbucket Data Center.</p>
+          <p><em>Config: Use an Atlassian API token (not your account password) — generate one at <a href="https://id.atlassian.com/manage-profile/security/api-tokens" target="_blank">id.atlassian.com</a>. For Jira Data Center, use a Personal Access Token from your Jira profile.</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=atlassian.atlascode" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Sonatype Nexus IQ</div>
+          <p><code>SonatypeCommunity.vscode-iq-plugin</code></p>
+          <p><span class="badge badge-blue">Install if needed</span></p>
+          <p>Scans project dependencies for known vulnerabilities using the free Sonatype OSS Index or a commercial Nexus IQ Server (Lifecycle) instance. Supports Maven, npm, Gradle, Python, Go, Rust, and more.</p>
+          <p><em>Note: This is a dependency vulnerability scanner, not a Nexus Repository browser. Most Nexus Repository config lives in <code>settings.xml</code>, <code>.npmrc</code>, and build files.</em></p>
+          <a href="https://marketplace.visualstudio.com/items?itemName=SonatypeCommunity.vscode-iq-plugin" target="_blank" class="btn btn-sm btn-secondary">View in Marketplace ↗</a>
+        </div>
+
+      </div>
+
+      <div class="callout callout-warning animate-in animate-in-delay-2">
+        <strong>⛔ Crucible &amp; FishEye reached End of Life in February 2024.</strong> Atlassian discontinued both products — no VS Code extensions ever existed for them. Migrate code review workflows to Bitbucket Pull Requests (via <code>atlassian.atlascode</code>) or GitHub Pull Requests (<code>GitHub.vscode-pull-request-github</code>). Use GitLens for git history and blame as a partial FishEye replacement.
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════ -->
+      <!-- Quick Install Script                               -->
+      <!-- ═══════════════════════════════════════════════════ -->
+      <h2 id="quick-install" class="animate-in animate-in-delay-1">Quick Install Script</h2>
+      <p>Install all essential extensions at once from your terminal:</p>
+
+      <div class="code-block animate-in animate-in-delay-2">
+        <div class="code-block-header"><span class="lang-badge">bash</span> All essentials<button class="copy-btn">Copy</button></div>
+        <pre><code><span class="token-comment"># Install all essential extensions at once</span>
+code --install-extension GitHub.copilot
+code --install-extension GitHub.copilot-chat
+code --install-extension GitHub.vscode-pull-request-github
+code --install-extension eamodio.gitlens
+code --install-extension ms-python.python
+code --install-extension ms-python.vscode-pylance
+code --install-extension charliermarsh.ruff
+code --install-extension ms-python.debugpy
+code --install-extension vscjava.vscode-java-pack
+code --install-extension vmware.vscode-boot-dev-pack
+code --install-extension runem.lit-plugin
+code --install-extension dbaeumer.vscode-eslint
+code --install-extension ms-vscode-remote.remote-containers
+code --install-extension ms-azuretools.vscode-containers
+code --install-extension usernamehw.errorlens
+code --install-extension esbenp.prettier-vscode
+code --install-extension EditorConfig.EditorConfig
+code --install-extension humao.rest-client
+code --install-extension mtxr.sqltools
+code --install-extension redhat.vscode-yaml
+code --install-extension tamasfe.even-better-toml</code></pre>
+      </div>
+
+      <!-- Stack-Specific Bundles -->
+      <h2 id="stack-bundles" class="animate-in animate-in-delay-1">Stack-Specific Bundles</h2>
+      <p>Just need a focused set? Install only what your stack requires:</p>
+
+      <div class="tab-group animate-in animate-in-delay-2">
+        <div class="tab-btns">
+          <button class="tab-btn active" data-tab="stack-python">Python</button>
+          <button class="tab-btn" data-tab="stack-java">Java / Spring</button>
+          <button class="tab-btn" data-tab="stack-vaadin">Vaadin Hilla</button>
+        </div>
+
+        <div class="tab-panel active" id="tab-stack-python">
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">bash</span><button class="copy-btn">Copy</button></div>
+            <pre><code>code --install-extension ms-python.python
+code --install-extension ms-python.vscode-pylance
+code --install-extension charliermarsh.ruff
+code --install-extension ms-python.debugpy</code></pre>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-stack-java">
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">bash</span><button class="copy-btn">Copy</button></div>
+            <pre><code>code --install-extension vscjava.vscode-java-pack
+code --install-extension vmware.vscode-boot-dev-pack
+code --install-extension vscjava.vscode-lombok</code></pre>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-stack-vaadin">
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang-badge">bash</span><button class="copy-btn">Copy</button></div>
+            <pre><code>code --install-extension runem.lit-plugin
+code --install-extension dbaeumer.vscode-eslint
+code --install-extension bradlc.vscode-tailwindcss</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Page Nav ────────────────────────────────────────── -->
+      <nav class="page-nav">
+        <a href="vscode-setup.html" class="page-nav-link">
+          <span class="page-nav-label">← Previous</span>
+          <span class="page-nav-title">Install &amp; Configure</span>
+        </a>
+        <a href="index.html" class="page-nav-link page-nav-link--next">
+          <span class="page-nav-label">Next →</span>
+          <span class="page-nav-title">Home</span>
+        </a>
+      </nav>
+
+    </div><!-- /content -->
+
+    <footer class="footer">
+      <span>GitHub Copilot CLI Training Guide</span>
+      <span>Not affiliated with GitHub · <a href="https://docs.github.com/copilot" target="_blank">Official Docs</a></span>
+    </footer>
+  </main>
+
+</div><!-- /layout -->
+
+<!-- Mermaid.js -->
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  window.mermaid = mermaid;
+  window.dispatchEvent(new Event('mermaid-ready'));
+</script>
+<script src="js/site.js"></script>
+
+</body>
+</html>

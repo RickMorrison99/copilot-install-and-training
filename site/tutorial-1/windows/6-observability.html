@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Observability — Windows · Tutorial 1 · GitHub Copilot CLI Training</title>
+  <script>/* Inline theme init — runs before first paint to prevent flash */
+  (function(){var t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.classList.add(t);})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/style.css" />
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to content</a>
+<div class="reading-progress" id="reading-progress"></div>
+
+<header class="nav">
+  <button class="nav-menu-btn" id="menu-btn" aria-label="Toggle menu">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  <a href="../../index.html" class="nav-logo">
+    <img src="../../images/Rogers_logo-OG.png" alt="Rogers" />
+    <span class="nav-logo-divider" aria-hidden="true"></span>
+    <span class="nav-logo-title">Copilot CLI Guide</span>
+  </a>
+  <div class="nav-spacer"></div>
+  <ul class="nav-links">
+    <li><a href="../../index.html">Home</a></li>
+    <li><a href="../../getting-started.html">Get Started</a></li>
+    <li><a href="../../mapping.html">Claude → Copilot</a></li>
+    <li><a href="../../cheatsheet.html">Cheatsheet</a></li>
+    <li><a href="https://docs.github.com/copilot" target="_blank" rel="noopener">Docs ↗</a></li>
+  </ul>
+  <button id="theme-btn" onclick="toggleTheme()" aria-label="Switch to light mode" title="Toggle light/dark mode">
+    <span class="theme-toggle-track" aria-hidden="true">
+      <span class="theme-toggle-thumb"></span>
+    </span>
+  </button>
+</header>
+
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+
+<div class="layout">
+
+  <aside class="sidebar" id="sidebar">
+    <nav>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Home</div>
+        <ul class="sidebar-nav">
+          <li><a href="../../index.html">← Main Site</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Tutorial 1</div>
+        <ul class="sidebar-nav">
+          <li><a href="../index.html">Overview</a></li>
+          <li><a href="../architecture.html">Architecture</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">🪟 Windows Guide</div>
+        <ul class="sidebar-nav">
+          <li><a href="../windows/index.html">Hub</a></li>
+          <li><a href="../windows/1-prerequisites.html">1. Prerequisites</a></li>
+          <li><a href="../windows/2-minikube.html">2. Minikube Setup</a></li>
+          <li><a href="../windows/3-database.html">3. Database Layer</a></li>
+          <li><a href="../windows/4-logic.html">4. Logic Layer</a></li>
+          <li><a href="../windows/5-ui.html">5. UI Layer</a></li>
+          <li><a href="../windows/6-observability.html" class="active">6. Observability</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">🍎 macOS Guide</div>
+        <ul class="sidebar-nav">
+          <li><a href="../mac/index.html">Hub</a></li>
+          <li><a href="../mac/1-prerequisites.html">1. Prerequisites</a></li>
+          <li><a href="../mac/2-minikube.html">2. Minikube Setup</a></li>
+          <li><a href="../mac/3-database.html">3. Database Layer</a></li>
+          <li><a href="../mac/4-logic.html">4. Logic Layer</a></li>
+          <li><a href="../mac/5-ui.html">5. UI Layer</a></li>
+          <li><a href="../mac/6-observability.html">6. Observability</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">🐧 Linux Guide</div>
+        <ul class="sidebar-nav">
+          <li><a href="../linux/index.html">Hub</a></li>
+          <li><a href="../linux/1-prerequisites.html">1. Prerequisites</a></li>
+          <li><a href="../linux/2-minikube.html">2. Minikube Setup</a></li>
+          <li><a href="../linux/3-database.html">3. Database Layer</a></li>
+          <li><a href="../linux/4-logic.html">4. Logic Layer</a></li>
+          <li><a href="../linux/5-ui.html">5. UI Layer</a></li>
+          <li><a href="../linux/6-observability.html">6. Observability</a></li>
+        </ul>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="main" id="main-content">
+    <div class="content">
+
+      <nav class="breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="breadcrumb-sep">›</span>
+        <a href="../index.html">Tutorial 1</a>
+        <span class="breadcrumb-sep">›</span>
+        <span>Windows</span>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-current">Observability</span>
+      </nav>
+
+      <header class="page-header animate-in">
+        <div class="page-eyebrow">Tutorial 1 · Windows · Step 6</div>
+        <h1 class="page-title">Observability: Jaeger + Kiali</h1>
+        <p class="page-subtitle">
+          Deploy Jaeger and Kiali, then trace your first request from browser to database
+        </p>
+        <div class="badge-row">
+          <span class="badge badge-purple">Step 6 of 6</span>
+          <span class="badge badge-cyan">Jaeger</span>
+          <span class="badge badge-green">Kiali</span>
+          <span class="badge badge-orange">OpenTelemetry</span>
+        </div>
+      </header>
+
+      <!-- Deploy Jaeger -->
+      <h2 id="deploy-jaeger">Deploy Jaeger</h2>
+      <p>
+        We use Jaeger's all-in-one image for development — it includes the collector, query service,
+        and UI in a single container. Save as <code>jaeger.yaml</code>:
+      </p>
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">yaml</span><button class="copy-btn">Copy</button></div>
+        <pre><code>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jaeger
+  namespace: tutorial-1
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: jaeger}
+  template:
+    metadata:
+      labels: {app: jaeger}
+    spec:
+      containers:
+      - name: jaeger
+        image: jaegertracing/all-in-one:1.55
+        ports:
+        - containerPort: 16686  # UI
+        - containerPort: 14250  # Jaeger gRPC (from OTel Collector)
+        - containerPort: 14268  # Jaeger HTTP
+        env:
+        - name: COLLECTOR_OTLP_ENABLED
+          value: "true"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: jaeger-collector
+  namespace: tutorial-1
+spec:
+  selector: {app: jaeger}
+  ports:
+  - name: ui
+    port: 16686
+  - name: grpc
+    port: 14250
+  - name: http
+    port: 14268</code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">powershell</span><button class="copy-btn">Copy</button></div>
+        <pre><code>kubectl apply -f jaeger.yaml
+kubectl wait --for=condition=available deployment/jaeger --timeout=120s -n tutorial-1</code></pre>
+      </div>
+
+      <!-- Deploy Kiali -->
+      <h2 id="deploy-kiali">Deploy Kiali</h2>
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">powershell</span><button class="copy-btn">Copy</button></div>
+        <pre><code>helm repo add kiali https://kiali.org/helm-charts
+helm repo update
+
+helm install kiali-server kiali/kiali-server `
+  --namespace tutorial-1 `
+  --set auth.strategy=anonymous `
+  --set external_services.jaeger.url=http://jaeger-collector:16686 `
+  --set external_services.prometheus.url=http://prometheus:9090
+
+kubectl wait --for=condition=available deployment/kiali-server --timeout=180s -n tutorial-1</code></pre>
+      </div>
+
+      <div class="callout callout-info">
+        <span class="callout-icon">ℹ️</span>
+        <div class="callout-body">
+          <div class="callout-title">Kiali Without Full Prometheus</div>
+          <p class="callout-text">
+            Kiali works best with Prometheus for metrics. For this tutorial, it will show the service
+            topology even without Prometheus — the service graph is based on traffic patterns observed
+            directly from the cluster.
+          </p>
+        </div>
+      </div>
+
+      <!-- OTel Pipeline Now Complete -->
+      <h2 id="pipeline-complete">OTel Pipeline: Now Complete</h2>
+      <p>With Jaeger deployed, the OTel Collector can successfully export spans. The full pipeline is now active:</p>
+      <div class="diagram-wrap animate-in animate-in-delay-1">
+        <div class="diagram-title">Complete Span Pipeline</div>
+        <div class="diagram-box">
+          <div class="mermaid">
+flowchart LR
+    FA[fastapi pod] -->|OTLP gRPC :4317| OC[otelcollector pod]
+    OC -->|batch processor| JE[Jaeger Exporter]
+    JE -->|Jaeger gRPC :14250| JA[jaeger pod]
+    JA --> JUI[Jaeger UI :16686]
+    style FA fill:#f59e0b,color:#111
+    style JA fill:#60a5fa,color:#111
+    style JUI fill:#34d399,color:#111
+          </div>
+        </div>
+        <p class="diagram-caption">Spans flow: FastAPI → OTel Collector → Batch Processor → Jaeger → Jaeger UI at port 16686.</p>
+      </div>
+
+      <!-- Open the Dashboards -->
+      <h2 id="open-dashboards">Open the Dashboards</h2>
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">powershell</span><button class="copy-btn">Copy</button></div>
+        <pre><code># Open Jaeger UI (run in PowerShell window 1)
+kubectl port-forward svc/jaeger-collector 16686:16686 -n tutorial-1
+
+# Open Kiali UI (in a new PowerShell window)
+kubectl port-forward svc/kiali-server 20001:20001 -n tutorial-1
+
+# Access in browser:
+# Jaeger: http://localhost:16686
+# Kiali:  http://localhost:20001</code></pre>
+      </div>
+
+      <!-- Tracing Your First Request -->
+      <h2 id="trace-first-request">Tracing Your First Request</h2>
+      <ol class="steps">
+        <li>Make sure Jaeger and Kiali port-forwards are running in separate PowerShell windows</li>
+        <li>Open your browser and navigate to <code>http://tutorial.local</code> (or use <code>minikube service react-svc -n tutorial-1</code>)</li>
+        <li>Click the page or submit a new greeting via the form</li>
+        <li>Open <code>http://localhost:16686</code> (Jaeger UI)</li>
+        <li>In the <strong>Service</strong> dropdown, select <code>fastapi-greetings</code></li>
+        <li>Click <strong>"Find Traces"</strong> — your trace appears in the results</li>
+        <li>Click on the trace to expand — see spans: HTTP request, DB query, response</li>
+      </ol>
+
+      <!-- Jaeger UI Mockup -->
+      <h2 id="jaeger-ui">Jaeger UI — What to Expect</h2>
+      <div style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:12px;padding:1.5rem;font-family:var(--font-mono);font-size:0.8rem;margin-bottom:0.5rem">
+        <div style="color:var(--color-text-secondary);margin-bottom:1rem;font-family:var(--font-sans)">Jaeger UI — Trace Detail</div>
+        <div style="margin-bottom:0.5rem"><span style="color:#da291c;font-weight:600">fastapi-greetings</span> <span style="color:var(--color-text-secondary)">GET /api/greetings</span> <span style="float:right;color:var(--color-success)">42ms</span></div>
+        <div style="border-left:2px solid var(--color-border);margin-left:1rem;padding-left:1rem">
+          <div style="margin-bottom:0.4rem"><span style="color:#6366f1">fastapi-greetings</span> <span style="color:var(--color-text-muted)">sqlalchemy.execute</span> <span style="float:right;color:var(--color-text-secondary)">18ms</span></div>
+          <div style="margin-bottom:0.4rem;margin-left:1rem"><span style="color:#0ea5e9">postgresql</span> <span style="color:var(--color-text-muted)">SELECT greetings</span> <span style="float:right;color:var(--color-text-secondary)">12ms</span></div>
+        </div>
+      </div>
+      <p class="diagram-caption">Each span shows the service name, operation, and duration. Nested spans reveal the DB query executed by SQLAlchemy.</p>
+
+      <!-- Kiali Service Graph Mockup -->
+      <h2 id="kiali-graph">Kiali Service Graph</h2>
+      <div style="border:1px solid var(--color-border);border-radius:12px;padding:1.5rem;background:var(--color-surface);font-family:var(--font-mono);font-size:0.8rem;margin-bottom:0.5rem">
+        <div style="color:var(--color-text-secondary);margin-bottom:1rem;font-family:var(--font-sans)">Kiali Service Graph — tutorial-1 namespace</div>
+        <div style="display:flex;gap:2rem;align-items:center;flex-wrap:wrap">
+          <div style="text-align:center"><div style="background:#da291c;color:#fff;border-radius:50%;width:60px;height:60px;display:flex;align-items:center;justify-content:center;margin:0 auto 0.5rem">react</div><div style="color:var(--color-success)">● healthy</div></div>
+          <div style="font-size:1.5rem;color:var(--color-text-secondary)">→</div>
+          <div style="text-align:center"><div style="background:#6366f1;color:#fff;border-radius:50%;width:60px;height:60px;display:flex;align-items:center;justify-content:center;margin:0 auto 0.5rem">fastapi</div><div style="color:var(--color-success)">● healthy</div></div>
+          <div style="font-size:1.5rem;color:var(--color-text-secondary)">→</div>
+          <div style="text-align:center"><div style="background:#0ea5e9;color:#fff;border-radius:50%;width:60px;height:60px;display:flex;align-items:center;justify-content:center;margin:0 auto 0.5rem">postgres</div><div style="color:var(--color-success)">● healthy</div></div>
+        </div>
+        <div style="margin-top:1rem;color:var(--color-text-secondary);font-size:0.75rem">Request rate: 2.3 rps · Error rate: 0% · P99 latency: 42ms</div>
+      </div>
+      <p class="diagram-caption">Kiali's service graph updates in real-time. Navigate to <code>http://localhost:20001</code> and select the <code>tutorial-1</code> namespace.</p>
+
+      <!-- Troubleshooting -->
+      <h2 id="troubleshooting">Troubleshooting</h2>
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Issue</th>
+              <th>Likely Cause</th>
+              <th>Solution</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>No traces in Jaeger</td>
+              <td>OTel Collector can't reach Jaeger</td>
+              <td><code>kubectl logs deployment/otelcollector -n tutorial-1</code></td>
+            </tr>
+            <tr>
+              <td>Jaeger exporter errors</td>
+              <td>Service name mismatch</td>
+              <td>Verify <code>jaeger-collector</code> Service exists in tutorial-1 namespace</td>
+            </tr>
+            <tr>
+              <td>Kiali shows no services</td>
+              <td>Namespace mismatch</td>
+              <td>Ensure all pods are in <code>tutorial-1</code> namespace</td>
+            </tr>
+            <tr>
+              <td>Port-forward drops</td>
+              <td>Background process killed</td>
+              <td>Re-run the <code>kubectl port-forward</code> command</td>
+            </tr>
+            <tr>
+              <td>FastAPI not traced</td>
+              <td>OTel env vars missing</td>
+              <td>Check <code>OTEL_EXPORTER_OTLP_ENDPOINT</code> is set in FastAPI Deployment</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Clean Up -->
+      <h2 id="clean-up">Clean Up</h2>
+      <div class="code-block">
+        <div class="code-block-header"><span class="lang-badge">powershell</span><button class="copy-btn">Copy</button></div>
+        <pre><code># Delete everything in the tutorial namespace
+kubectl delete namespace tutorial-1
+
+# Stop minikube when done
+minikube stop</code></pre>
+      </div>
+
+      <div class="callout callout-copilot">
+        <span class="callout-icon">🎉</span>
+        <div class="callout-body">
+          <div class="callout-title">Congratulations!</div>
+          <p class="callout-text">
+            You've built and observed a full 3-tier app on Kubernetes — React, FastAPI, PostgreSQL,
+            with end-to-end tracing in Jaeger and a live service mesh graph in Kiali. Try switching
+            to the macOS or Linux guide if you're working on another platform.
+          </p>
+        </div>
+      </div>
+
+      <!-- Page Nav -->
+      <nav class="page-nav">
+        <a href="5-ui.html" class="page-nav-link">
+          <span class="page-nav-label">← Previous</span>
+          <span class="page-nav-title">UI Layer</span>
+        </a>
+        <a href="../mac/index.html" class="page-nav-link page-nav-link--next">
+          <span class="page-nav-label">Next →</span>
+          <span class="page-nav-title">macOS Guide</span>
+        </a>
+      </nav>
+
+    </div><!-- /content -->
+
+    <footer class="footer">
+      <span>GitHub Copilot CLI Training Guide</span>
+      <span>Not affiliated with GitHub · <a href="https://docs.github.com/copilot" target="_blank">Official Docs</a></span>
+    </footer>
+  </main>
+
+</div><!-- /layout -->
+
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  window.mermaid = mermaid;
+  window.dispatchEvent(new Event('mermaid-ready'));
+</script>
+<script src="../../js/site.js"></script>
+
+</body>
+</html>

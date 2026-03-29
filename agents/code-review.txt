@@ -1,0 +1,44 @@
+Here are the details for each of the four layers of AI code review mentioned in the video:
+
+Layer 1: Automate the Obvious (2:11 - 3:44)
+
+    Goal: Immediately handle trivial issues like formatting and style disagreements so developers don't have to.
+    Method: Use automated hooks that run on every commit.
+    Actions:
+        Run type checking and linting to catch syntax errors.
+        Execute code formatting rules.
+        Run fundamental unit tests.
+        Perform automated security scanning (e.g., checking for secrets) (2:38).
+    Outcome: The AI agent can immediately receive this feedback and self-correct the code (2:51).
+
+Layer 2: Local Review (5:20 - 11:17)
+
+    Goal: Have an AI agent review the code produced by another agent before it is pushed to the main repository.
+    Preparation: Always run the code locally first to ensure the application actually starts and the UI isn't broken (5:28).
+    Method: Use custom prompt engineering or tools like CodeRabbit to scan the current staged changes (6:11, 8:24).
+    Key Focus Areas:
+        Correctness: Does it actually do what it is supposed to do?
+        Security: Checking for vulnerabilities like SQL injection (8:34, 10:23).
+        Simplicity: Refactoring verbose AI code to make it cleaner and easier to understand (8:40).
+    Organization: Group findings into must-fix (critical) and minor suggestions (9:07).
+Layer 3: Automated CI Checks (11:18 - 12:43)
+
+    Goal: Create a continuous safety net on the repository platform (e.g., GitHub) that triggers automatically on every Pull Request.
+    Method: Integrate tools directly into the CI pipeline (e.g., using CodeRabbit or Codex integration) (11:28, 12:42).
+    Advantage: Acts as a safety net when developers are tired or forget to run local reviews (12:23).
+
+Layer 4: Human Review (12:44 - 14:21)
+
+    Goal: Provide ultimate oversight on complex aspects that AI cannot understand.
+    Focus Areas:
+        Business logic: Ensuring the code matches specific company needs or product requirements (12:55).
+        High-level architecture: Judging if the change fits the long-term vision of the system.
+        Contextual awareness: Understanding the human and environmental factors surrounding the code (13:17).
+    Tailoring: The level of human review should scale with the risk of the change (e.g., more review for database migrations vs. less for documentation updates) (13:02).
+
+
+Blueprint plugin (code review skill): https://github.com/owainlewis/blueprint
+Codex review prompt (reference): https://github.com/openai/codex/blob/main/codex-rs/core/review_prompt.md
+CodeRabbit CLI: https://docs.coderabbit.ai/cli/claude-code-integration
+Codex GitHub integration: https://developers.openai.com/codex/integrations/github
+Anthropic security review action: https://github.com/anthropics/claude-code-security-review

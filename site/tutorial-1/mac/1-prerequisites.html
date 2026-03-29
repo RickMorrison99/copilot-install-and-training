@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prerequisites — macOS — Tutorial 1 — GitHub Copilot CLI Training</title>
+  <script>(function(){var t=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.classList.add(t);})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/style.css" />
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to content</a>
+<div class="reading-progress" id="reading-progress"></div>
+<header class="nav">
+  <button class="nav-menu-btn" id="menu-btn" aria-label="Toggle menu">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  <a href="../../index.html" class="nav-logo">
+    <img src="../../images/Rogers_logo-OG.png" alt="Rogers" />
+    <span class="nav-logo-divider" aria-hidden="true"></span>
+    <span class="nav-logo-title">Copilot CLI Guide</span>
+  </a>
+  <div class="nav-spacer"></div>
+  <ul class="nav-links">
+    <li><a href="../../index.html">Home</a></li>
+    <li><a href="../../getting-started.html">Get Started</a></li>
+    <li><a href="../../mapping.html">Claude → Copilot</a></li>
+    <li><a href="../../cheatsheet.html">Cheatsheet</a></li>
+    <li><a href="https://docs.github.com/copilot" target="_blank" rel="noopener">Docs ↗</a></li>
+  </ul>
+  <button id="theme-btn" onclick="toggleTheme()" aria-label="Switch to light mode" title="Toggle light/dark mode">
+    <span class="theme-toggle-track" aria-hidden="true">
+      <span class="theme-toggle-thumb"></span>
+    </span>
+  </button>
+</header>
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <nav>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Home</div>
+        <ul class="sidebar-nav">
+          <li><a href="../../index.html">← Main Site</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Tutorial 1</div>
+        <ul class="sidebar-nav">
+          <li><a href="../index.html">Overview</a></li>
+          <li><a href="../architecture.html">Architecture</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">🪟 Windows Guide</div>
+        <ul class="sidebar-nav">
+          <li><a href="../windows/index.html">Hub</a></li>
+          <li><a href="../windows/1-prerequisites.html">1. Prerequisites</a></li>
+          <li><a href="../windows/2-minikube.html">2. Minikube Setup</a></li>
+          <li><a href="../windows/3-database.html">3. Database Layer</a></li>
+          <li><a href="../windows/4-logic.html">4. Logic Layer</a></li>
+          <li><a href="../windows/5-ui.html">5. UI Layer</a></li>
+          <li><a href="../windows/6-observability.html">6. Observability</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">🍎 macOS Guide</div>
+        <ul class="sidebar-nav">
+          <li><a href="../mac/index.html">Hub</a></li>
+          <li><a href="../mac/1-prerequisites.html" class="active">1. Prerequisites</a></li>
+          <li><a href="../mac/2-minikube.html">2. Minikube Setup</a></li>
+          <li><a href="../mac/3-database.html">3. Database Layer</a></li>
+          <li><a href="../mac/4-logic.html">4. Logic Layer</a></li>
+          <li><a href="../mac/5-ui.html">5. UI Layer</a></li>
+          <li><a href="../mac/6-observability.html">6. Observability</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">🐧 Linux Guide</div>
+        <ul class="sidebar-nav">
+          <li><a href="../linux/index.html">Hub</a></li>
+          <li><a href="../linux/1-prerequisites.html">1. Prerequisites</a></li>
+          <li><a href="../linux/2-minikube.html">2. Minikube Setup</a></li>
+          <li><a href="../linux/3-database.html">3. Database Layer</a></li>
+          <li><a href="../linux/4-logic.html">4. Logic Layer</a></li>
+          <li><a href="../linux/5-ui.html">5. UI Layer</a></li>
+          <li><a href="../linux/6-observability.html">6. Observability</a></li>
+        </ul>
+      </div>
+    </nav>
+  </aside>
+  <main class="main" id="main-content">
+    <div class="content">
+
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <a href="../index.html">Tutorial 1</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <a href="index.html">macOS</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span class="breadcrumb-current">Prerequisites</span>
+      </nav>
+
+      <div class="page-header animate-in">
+        <div class="page-eyebrow">Tutorial 1 · macOS · Step 1</div>
+        <h1 class="page-title">Prerequisites</h1>
+        <p class="page-subtitle">Install all required tools on macOS before starting the tutorial</p>
+        <div class="badge-row">
+          <span class="badge badge-purple">Step 1 of 6</span>
+          <span class="badge badge-cyan">Homebrew</span>
+          <span class="badge badge-green">~15 min</span>
+        </div>
+      </div>
+
+      <div class="callout callout-info animate-in">
+        <span class="callout-icon">ℹ️</span>
+        <div class="callout-body">
+          <div class="callout-title">Install Homebrew First</div>
+          <p class="callout-text">If you don&apos;t have Homebrew, install it with: <code>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</code></p>
+        </div>
+      </div>
+
+      <h2 class="animate-in">Required Software</h2>
+      <div class="compare-table-wrap animate-in">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Tool</th>
+              <th>Install Command</th>
+              <th>Version</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>VS Code</td>
+              <td><code>brew install --cask visual-studio-code</code></td>
+              <td>Latest</td>
+            </tr>
+            <tr>
+              <td>minikube</td>
+              <td><code>brew install minikube</code></td>
+              <td>1.32+</td>
+            </tr>
+            <tr>
+              <td>kubectl</td>
+              <td><code>brew install kubectl</code></td>
+              <td>1.28+</td>
+            </tr>
+            <tr>
+              <td>Helm</td>
+              <td><code>brew install helm</code></td>
+              <td>3.13+</td>
+            </tr>
+            <tr>
+              <td>Python 3.11</td>
+              <td><code>brew install python@3.11</code></td>
+              <td>3.11+</td>
+            </tr>
+            <tr>
+              <td>Node.js 20</td>
+              <td><code>brew install node@20</code></td>
+              <td>20 LTS</td>
+            </tr>
+            <tr>
+              <td>Podman Desktop</td>
+              <td><code>brew install --cask podman-desktop</code></td>
+              <td>1.6+</td>
+            </tr>
+            <tr>
+              <td>Git</td>
+              <td>Already installed (Xcode CLT)</td>
+              <td>2.39+</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="animate-in">Install Everything at Once</h2>
+      <div class="code-block animate-in">
+        <div class="code-block-header">
+          <span class="lang-badge">bash</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code>brew install minikube kubectl helm python@3.11 node@20 && \
+  brew install --cask visual-studio-code podman-desktop</code></pre>
+      </div>
+
+      <div class="callout callout-tip animate-in">
+        <span class="callout-icon">⚡</span>
+        <div class="callout-body">
+          <div class="callout-title">Apple Silicon Performance</div>
+          <p class="callout-text">On Apple Silicon, Podman Desktop provides a native ARM64 container runtime — no Rosetta emulation needed. Much faster than Docker Desktop on M-series Macs.</p>
+        </div>
+      </div>
+
+      <h2 class="animate-in">VS Code Extensions</h2>
+      <p class="animate-in">Install these extensions for the best experience:</p>
+
+      <div class="code-block animate-in">
+        <div class="code-block-header">
+          <span class="lang-badge">bash</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code># Kubernetes
+code --install-extension ms-kubernetes-tools.vscode-kubernetes-tools
+
+# Python
+code --install-extension ms-python.python
+
+# Pylance
+code --install-extension ms-python.vscode-pylance
+
+# ES7+ React/Redux
+code --install-extension dsznajder.es7-react-js-snippets
+
+# Docker
+code --install-extension ms-azuretools.vscode-docker
+
+# GitHub Copilot
+code --install-extension GitHub.copilot</code></pre>
+      </div>
+
+      <p class="animate-in">Or install all extensions at once:</p>
+      <div class="code-block animate-in">
+        <div class="code-block-header">
+          <span class="lang-badge">bash</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code>code --install-extension ms-kubernetes-tools.vscode-kubernetes-tools \
+  ms-python.python ms-python.vscode-pylance \
+  dsznajder.es7-react-js-snippets \
+  ms-azuretools.vscode-docker \
+  GitHub.copilot</code></pre>
+      </div>
+
+      <h2 class="animate-in">Verify Installation</h2>
+      <div class="code-block animate-in">
+        <div class="code-block-header">
+          <span class="lang-badge">bash</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><code>minikube version
+kubectl version --client
+helm version
+python3 --version
+node --version
+podman --version</code></pre>
+      </div>
+
+      <div class="callout callout-tip animate-in">
+        <span class="callout-icon">✅</span>
+        <div class="callout-body">
+          <div class="callout-title">Expected Output</div>
+          <p class="callout-text">Each command should print a version number. If any command fails, re-run the corresponding brew install command.</p>
+        </div>
+      </div>
+
+      <nav class="page-nav animate-in" aria-label="Page navigation">
+        <a href="index.html" class="page-nav-link">← macOS Hub</a>
+        <a href="2-minikube.html" class="page-nav-link page-nav-link--next">Minikube Setup →</a>
+      </nav>
+
+    </div>
+    <footer class="footer">
+      <span>GitHub Copilot CLI Training Guide</span>
+      <span>Not affiliated with GitHub · <a href="https://docs.github.com/copilot" target="_blank">Official Docs</a></span>
+    </footer>
+  </main>
+</div>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  window.mermaid = mermaid;
+  window.dispatchEvent(new Event('mermaid-ready'));
+</script>
+<script src="../../js/site.js"></script>
+</body>
+</html>

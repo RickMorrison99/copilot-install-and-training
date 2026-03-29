@@ -1,0 +1,870 @@
+{
+  "meta": {
+    "title": "GitHub Copilot CLI Training Guide",
+    "audience": "Rogers Communications Engineering Teams",
+    "version": "1.0",
+    "generated": "2025",
+    "description": "Comprehensive guide to GitHub Copilot CLI skills, MCP servers, and custom development for enterprise telecom engineers"
+  },
+
+  "overview": {
+    "what_is_copilot_cli": "GitHub Copilot CLI is an AI-powered terminal assistant that brings agentic coding capabilities directly to your command line. It can read, write, and execute code with explicit user approval.",
+    "key_concepts": {
+      "skills": "Installable specialist agent plugins that enhance Copilot's abilities for specific tasks (e.g., PDF generation, presentations, testing)",
+      "mcp_servers": "Model Context Protocol servers that give Copilot tools to interact with external services (GitHub, Jira, Kubernetes, databases)",
+      "custom_skills": "Team-built skills using the skill-creator skill for domain-specific workflows",
+      "custom_agents": "Markdown-based agent profiles for specialized expertise and workflows"
+    },
+    "skill_triggers": [
+      "Explicit: 'Use the /pdf skill to...'",
+      "Implicit: Copilot auto-detects from context (e.g., 'create a PowerPoint presentation' triggers pptx)",
+      "File-based: Working with .xlsx, .docx, .pptx files auto-triggers relevant skills"
+    ]
+  },
+
+  "skills_by_category": {
+    "frontend_design": {
+      "category_description": "Skills for building web interfaces, visual designs, and component libraries",
+      "skills": [
+        {
+          "name": "frontend-design",
+          "trigger": "/frontend-design or 'build a web interface', 'create a landing page', 'design a dashboard'",
+          "description": "Creates distinctive, production-grade frontend interfaces with high design quality. Generates creative, polished code and UI design that avoids generic AI aesthetics. Best for single-page components, landing pages, and standalone React/HTML components.",
+          "produces": "React components, HTML/CSS, Tailwind CSS layouts, styled web UIs",
+          "example_prompts": [
+            "Use /frontend-design to create a Rogers-branded customer portal dashboard",
+            "Design a network status monitoring page with real-time indicators",
+            "Build a responsive pricing comparison table for wireless plans"
+          ],
+          "badge": "Essential",
+          "rogers_use_cases": [
+            "Customer-facing portal components",
+            "Internal admin dashboards",
+            "Marketing landing pages"
+          ]
+        },
+        {
+          "name": "web-artifacts-builder",
+          "trigger": "/web-artifacts-builder or requests for 'multi-page app', 'complex artifact', 'shadcn components'",
+          "description": "Suite of tools for creating elaborate, multi-component artifacts using React, Tailwind CSS, and shadcn/ui. Use for complex artifacts requiring state management, routing, or multiple interconnected components. NOT for simple single-file HTML/JSX.",
+          "produces": "Multi-component React applications, complex state-managed UIs, shadcn/ui component systems",
+          "difference_from_frontend_design": "frontend-design is for single components/pages; web-artifacts-builder is for complex multi-component applications with routing and state management",
+          "example_prompts": [
+            "Use /web-artifacts-builder to create a multi-step customer onboarding wizard",
+            "Build a complete network diagnostics dashboard with multiple views and real-time data",
+            "Create an interactive service configuration tool with form validation and preview"
+          ],
+          "badge": "Recommended",
+          "rogers_use_cases": [
+            "Complex internal tools",
+            "Multi-step configuration wizards",
+            "Full application prototypes"
+          ]
+        },
+        {
+          "name": "canvas-design",
+          "trigger": "/canvas-design or 'create a poster', 'design visual art', 'static design'",
+          "description": "Creates beautiful visual art in .png and .pdf documents using design philosophy. Best for static visual pieces like posters, infographics, visual diagrams, and branded materials. Does not create interactive components.",
+          "produces": ".png images, .pdf documents, static visual designs",
+          "example_prompts": [
+            "Use /canvas-design to create a network architecture poster for the NOC",
+            "Design an infographic showing 5G coverage expansion milestones",
+            "Create a visual one-pager for the new fiber rollout announcement"
+          ],
+          "badge": "Recommended",
+          "rogers_use_cases": [
+            "Architecture diagrams",
+            "Promotional materials",
+            "Visual documentation",
+            "Data center floor plans"
+          ]
+        },
+        {
+          "name": "theme-factory",
+          "trigger": "/theme-factory or 'apply a theme', 'style this artifact', 'brand colors'",
+          "description": "Toolkit for styling artifacts with a theme. Includes 10 pre-set themes with colors/fonts, or can generate custom themes on-the-fly. Apply to slides, docs, reports, HTML pages, and other artifacts.",
+          "produces": "Themed/styled versions of existing artifacts",
+          "example_prompts": [
+            "Use /theme-factory to apply Rogers brand colors to this dashboard",
+            "Create a professional dark theme for the monitoring interface",
+            "Generate a theme that matches our corporate style guide"
+          ],
+          "badge": "Specialized",
+          "rogers_use_cases": [
+            "Brand consistency",
+            "Corporate presentations",
+            "Internal tool styling"
+          ]
+        }
+      ]
+    },
+
+    "sdlc_documentation": {
+      "category_description": "Skills for documentation, technical writing, and communication artifacts",
+      "skills": [
+        {
+          "name": "doc-coauthoring",
+          "trigger": "/doc-coauthoring or 'write documentation', 'create a proposal', 'draft a spec', 'decision doc'",
+          "description": "Guides users through a structured workflow for co-authoring documentation. Helps efficiently transfer context, refine content through iteration, and verify the doc works for readers. Best for technical specs, proposals, decision docs, and structured content.",
+          "produces": "Technical specifications, proposals, decision documents, structured documentation",
+          "workflow": [
+            "1. Context gathering - Claude asks clarifying questions",
+            "2. Outline creation - Structured document skeleton",
+            "3. Section drafting - Iterative content development",
+            "4. Review and refinement - Polish and verify"
+          ],
+          "example_prompts": [
+            "Use /doc-coauthoring to create a technical specification for the new billing API",
+            "Help me write a decision document for migrating to Kubernetes",
+            "Draft a proposal for the network modernization project"
+          ],
+          "badge": "Essential",
+          "rogers_use_cases": [
+            "Architecture Decision Records (ADRs)",
+            "RFC documents",
+            "Project proposals",
+            "Technical specifications"
+          ]
+        },
+        {
+          "name": "internal-comms",
+          "trigger": "/internal-comms or 'write a status report', 'leadership update', 'incident report', 'newsletter'",
+          "description": "Resources for writing internal communications using standard corporate formats. Includes templates for status reports, leadership updates, incident reports, project updates, FAQs, and newsletters.",
+          "produces": "Status reports, leadership updates, 3P updates, newsletters, FAQs, incident reports, project updates",
+          "example_prompts": [
+            "Use /internal-comms to write a leadership update on the Q3 platform migration",
+            "Create an incident report for last night's network outage",
+            "Draft a project status update for the 5G rollout team"
+          ],
+          "badge": "Essential",
+          "rogers_use_cases": [
+            "Weekly status reports",
+            "Post-incident reports (PIRs)",
+            "Executive communications",
+            "Team newsletters"
+          ]
+        },
+        {
+          "name": "pptx",
+          "trigger": "/pptx or any mention of 'deck', 'slides', 'presentation', '.pptx', 'PowerPoint'",
+          "description": "Use for ANY task involving .pptx files - creating, reading, editing, parsing, or manipulating PowerPoint presentations. Handles templates, layouts, speaker notes, and comments. Triggers automatically when .pptx files are mentioned or requested.",
+          "produces": ".pptx PowerPoint files",
+          "example_prompts": [
+            "Use /pptx to create a 10-slide deck on our cloud migration strategy",
+            "Read this presentation and summarize the key points",
+            "Add speaker notes to all slides in this deck"
+          ],
+          "badge": "Essential",
+          "rogers_use_cases": [
+            "Executive presentations",
+            "Technical review decks",
+            "Training materials",
+            "Project kickoffs"
+          ]
+        },
+        {
+          "name": "docx",
+          "trigger": "/docx or 'Word document', '.docx', 'professional document', 'report', 'memo', 'letter'",
+          "description": "Use for creating, reading, editing, or manipulating Word documents. Handles professional formatting including tables of contents, headings, page numbers, letterheads, tracked changes, and comments. Triggers for any .docx file interaction.",
+          "produces": ".docx Word documents",
+          "example_prompts": [
+            "Use /docx to create a network design document with proper headings and TOC",
+            "Extract all comments from this Word document for review",
+            "Create a formal proposal document with Rogers letterhead formatting"
+          ],
+          "badge": "Essential",
+          "rogers_use_cases": [
+            "Formal documentation",
+            "Contract reviews",
+            "Policy documents",
+            "Technical reports"
+          ]
+        }
+      ]
+    },
+
+    "architecture_diagramming": {
+      "category_description": "Tools and techniques for creating architecture diagrams, C4 models, and technical visualizations",
+      "approaches": [
+        {
+          "name": "Mermaid C4 Diagrams",
+          "trigger": "Ask Copilot CLI to generate C4 diagrams using Mermaid syntax",
+          "description": "Copilot CLI can generate C4 architecture diagrams using Mermaid's C4 extension syntax. Supports Context, Container, Component, and Code diagrams. Best for quick, text-based diagrams that live in markdown documentation.",
+          "syntax_example": "```mermaid\nC4Context\n  title System Context diagram for Rogers Network Management\n  \n  Person(customer, \"Customer\", \"A Rogers wireless customer\")\n  System(nms, \"Network Management System\", \"Core network monitoring and control\")\n  System_Ext(billing, \"Billing System\", \"External billing provider\")\n  \n  Rel(customer, nms, \"Uses\")\n  Rel(nms, billing, \"Sends usage data\")\n```",
+          "diagram_types": {
+            "C4Context": "System Context - shows system boundaries and external actors",
+            "C4Container": "Container - shows high-level technology choices",
+            "C4Component": "Component - shows internal component structure",
+            "C4Deployment": "Deployment - shows infrastructure mapping"
+          },
+          "example_prompts": [
+            "Generate a C4 Context diagram for our customer-facing APIs using Mermaid syntax",
+            "Create a C4 Container diagram showing the microservices architecture",
+            "Build a C4 Component diagram for the authentication service"
+          ],
+          "badge": "Essential",
+          "rogers_use_cases": [
+            "Architecture documentation",
+            "System design reviews",
+            "Technical specifications"
+          ]
+        },
+        {
+          "name": "PlantUML Integration",
+          "trigger": "Ask Copilot CLI to generate PlantUML diagrams",
+          "description": "Copilot CLI can generate PlantUML code for various diagram types including sequence diagrams, class diagrams, component diagrams, and C4 models using PlantUML's C4 library. Requires PlantUML to be installed for rendering.",
+          "installation": "npm install -g plantuml (or use Docker: docker pull plantuml/plantuml)",
+          "syntax_example": "@startuml\n!include <C4/C4_Container>\n\nPerson(customer, \"Customer\")\nSystem_Boundary(c1, \"Rogers Network\") {\n  Container(api, \"API Gateway\", \"Kong\", \"API routing\")\n  Container(nms, \"NMS Core\", \"Java\", \"Network management\")\n}\nRel(customer, api, \"Uses\", \"HTTPS\")\nRel(api, nms, \"Routes to\")\n@enduml",
+          "example_prompts": [
+            "Generate a PlantUML sequence diagram for the authentication flow",
+            "Create a PlantUML C4 Container diagram for the billing system",
+            "Build a PlantUML component diagram showing service dependencies"
+          ],
+          "badge": "Recommended"
+        },
+        {
+          "name": "Structurizr DSL",
+          "trigger": "Ask Copilot CLI to generate Structurizr DSL for C4 models",
+          "description": "Copilot CLI can generate Structurizr DSL code for comprehensive C4 architecture models. Structurizr provides a code-first approach to C4 modeling with support for multiple views, automatic diagram generation, and model validation.",
+          "advantages": [
+            "Single model, multiple views (Context, Container, Component, Deployment)",
+            "Model validation and consistency checking",
+            "Export to multiple formats",
+            "Integration with CI/CD pipelines"
+          ],
+          "syntax_example": "workspace {\n  model {\n    customer = person \"Customer\" \"Rogers wireless customer\"\n    nms = softwareSystem \"Network Management System\" {\n      api = container \"API Gateway\" \"Kong\" \"API routing and auth\"\n      core = container \"NMS Core\" \"Java/Spring\" \"Business logic\"\n    }\n    customer -> nms.api \"Uses\" \"HTTPS\"\n    nms.api -> nms.core \"Routes to\"\n  }\n  views {\n    systemContext nms \"SystemContext\" {\n      include *\n      autoLayout\n    }\n  }\n}",
+          "example_prompts": [
+            "Generate a Structurizr DSL model for our microservices architecture",
+            "Create a complete C4 workspace with Context, Container, and Component views",
+            "Build a Structurizr deployment view showing our Kubernetes clusters"
+          ],
+          "badge": "Specialized",
+          "rogers_use_cases": [
+            "Enterprise architecture documentation",
+            "Architecture-as-code repositories",
+            "Architecture review boards"
+          ]
+        },
+        {
+          "name": "canvas-design for Architecture",
+          "trigger": "/canvas-design for visual architecture diagrams",
+          "description": "Use the canvas-design skill when you need polished, presentation-ready architecture diagrams as images. Best for diagrams that will be included in slides, printed materials, or where visual polish matters more than editability.",
+          "example_prompts": [
+            "Use /canvas-design to create a visual network topology diagram",
+            "Design a data center architecture poster with rack layouts",
+            "Create a polished microservices architecture diagram for the executive presentation"
+          ],
+          "badge": "Recommended"
+        }
+      ]
+    },
+
+    "testing_tdd": {
+      "category_description": "Skills and workflows for test-driven development, automated testing, and quality assurance",
+      "skills": [
+        {
+          "name": "webapp-testing",
+          "trigger": "/webapp-testing or 'test the web app', 'verify frontend', 'Playwright testing'",
+          "description": "Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs. Essential for end-to-end testing.",
+          "capabilities": [
+            "Browser automation with Playwright",
+            "Screenshot capture for visual verification",
+            "Browser console log viewing",
+            "Interactive debugging of UI behavior",
+            "Multi-browser testing (Chromium, Firefox, WebKit)"
+          ],
+          "example_prompts": [
+            "Use /webapp-testing to verify the login flow works correctly",
+            "Test the checkout process and capture screenshots at each step",
+            "Debug why the form validation isn't working in the signup page"
+          ],
+          "badge": "Essential",
+          "rogers_use_cases": [
+            "Customer portal testing",
+            "Internal tool verification",
+            "Regression testing",
+            "Visual regression checks"
+          ]
+        },
+        {
+          "name": "TDD Workflow with Copilot CLI",
+          "description": "Copilot CLI supports test-first development through its agentic capabilities. The workflow involves describing the behavior you want, having Copilot write failing tests, then implementing code to make them pass.",
+          "workflow": [
+            "1. Describe the feature/behavior you want to implement",
+            "2. Ask Copilot to write tests first that verify the expected behavior",
+            "3. Run tests to confirm they fail (red)",
+            "4. Ask Copilot to implement the code to make tests pass",
+            "5. Run tests to confirm they pass (green)",
+            "6. Ask Copilot to refactor while keeping tests green"
+          ],
+          "example_prompts": [
+            "Write unit tests for a NetworkDevice class that should have methods for getStatus, reboot, and updateFirmware",
+            "Create integration tests for the billing API before implementing the endpoints",
+            "Write test cases for the rate limiting middleware, then implement it"
+          ],
+          "tips": [
+            "Use plan mode (Shift+Tab) to discuss the test approach before writing",
+            "Include @path/to/test/file.spec.ts to show existing test patterns",
+            "Ask Copilot to explain what each test verifies",
+            "Request edge case tests explicitly"
+          ],
+          "badge": "Essential",
+          "rogers_use_cases": [
+            "API development",
+            "Microservice development",
+            "Critical business logic",
+            "Refactoring legacy code"
+          ]
+        }
+      ]
+    },
+
+    "data_spreadsheets": {
+      "category_description": "Skills for working with spreadsheets, data analysis, and tabular data",
+      "skills": [
+        {
+          "name": "xlsx",
+          "trigger": "/xlsx or any mention of '.xlsx', '.csv', 'spreadsheet', 'Excel'",
+          "description": "Use for ANY task where a spreadsheet file is the primary input or output. Handles opening, reading, editing, creating .xlsx, .xlsm, .csv, and .tsv files. Supports formulas, formatting, charting, and data cleaning. Also handles cleaning messy tabular data.",
+          "produces": ".xlsx, .xlsm, .csv, .tsv spreadsheet files",
+          "capabilities": [
+            "Create spreadsheets with formulas and formatting",
+            "Read and extract data from existing files",
+            "Add charts and visualizations",
+            "Clean and restructure messy data",
+            "Convert between tabular formats"
+          ],
+          "example_prompts": [
+            "Use /xlsx to analyze this network performance CSV and create a summary report",
+            "Create an Excel spreadsheet tracking 5G tower deployment status with formulas",
+            "Clean up this messy customer data export and format it properly"
+          ],
+          "badge": "Essential",
+          "rogers_use_cases": [
+            "Network performance reports",
+            "Capacity planning spreadsheets",
+            "Data exports and analysis",
+            "Budget tracking"
+          ]
+        },
+        {
+          "name": "pdf",
+          "trigger": "/pdf or any mention of '.pdf', 'PDF files'",
+          "description": "Use for ANY task involving PDF files: reading, extracting text/tables, combining/merging PDFs, splitting, rotating, adding watermarks, creating new PDFs, filling forms, encrypting/decrypting, extracting images, and OCR on scanned documents.",
+          "produces": ".pdf files, extracted text, tables, images",
+          "example_prompts": [
+            "Use /pdf to extract all tables from this network specification document",
+            "Combine these three SOW PDFs into a single document",
+            "OCR this scanned contract and extract the key terms"
+          ],
+          "badge": "Essential",
+          "rogers_use_cases": [
+            "Contract review and extraction",
+            "Technical documentation",
+            "Report generation",
+            "Compliance documentation"
+          ]
+        }
+      ]
+    },
+
+    "specialized_creative": {
+      "category_description": "Specialized skills for creative and visual outputs",
+      "skills": [
+        {
+          "name": "algorithmic-art",
+          "trigger": "/algorithmic-art or 'generative art', 'flow fields', 'particle systems', 'p5.js'",
+          "description": "Creates algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use for generative art, flow fields, particle systems, and code-based visual art.",
+          "badge": "Specialized"
+        },
+        {
+          "name": "slack-gif-creator",
+          "trigger": "/slack-gif-creator or 'create a GIF for Slack', 'animated GIF'",
+          "description": "Knowledge and utilities for creating animated GIFs optimized for Slack. Provides constraints, validation tools, and animation concepts for Slack-compatible GIFs.",
+          "badge": "Specialized"
+        },
+        {
+          "name": "brand-guidelines",
+          "trigger": "/brand-guidelines when needing Anthropic brand colors/typography",
+          "description": "Applies Anthropic's official brand colors and typography to artifacts. Note: For Rogers branding, consider creating a custom skill with Rogers brand guidelines.",
+          "badge": "Specialized"
+        }
+      ]
+    },
+
+    "developer_tools": {
+      "category_description": "Skills for building tools, integrations, and developer productivity",
+      "skills": [
+        {
+          "name": "mcp-builder",
+          "trigger": "/mcp-builder or 'create an MCP server', 'build MCP integration'",
+          "description": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Supports both Python (FastMCP) and Node/TypeScript (MCP SDK).",
+          "produces": "MCP server implementations",
+          "example_prompts": [
+            "Use /mcp-builder to create an MCP server for our internal ticketing system",
+            "Build an MCP server that integrates with our network monitoring API",
+            "Create a read-only MCP server for accessing our configuration database"
+          ],
+          "badge": "Essential",
+          "rogers_use_cases": [
+            "Internal tool integration",
+            "Custom API access for Copilot",
+            "Network management system integration"
+          ]
+        },
+        {
+          "name": "skill-creator",
+          "trigger": "/skill-creator or 'create a skill', 'build a custom skill'",
+          "description": "Create new skills, modify existing skills, and measure skill performance. Use for creating domain-specific skills, running evals to test skills, benchmarking performance, and optimizing skill descriptions for better triggering.",
+          "capabilities": [
+            "Create skills from scratch",
+            "Edit and optimize existing skills",
+            "Run evals to test skill performance",
+            "Benchmark with variance analysis",
+            "Optimize descriptions for triggering accuracy"
+          ],
+          "example_prompts": [
+            "Use /skill-creator to create a skill for generating network topology diagrams",
+            "Build a skill that applies Rogers branding to all documents",
+            "Create a skill for our standard incident response runbooks"
+          ],
+          "badge": "Essential",
+          "rogers_use_cases": [
+            "Custom workflow automation",
+            "Team-specific tools",
+            "Domain expertise encoding"
+          ]
+        },
+        {
+          "name": "claude-api",
+          "trigger": "/claude-api or when code imports 'anthropic', '@anthropic-ai/sdk', 'claude_agent_sdk'",
+          "description": "Build apps with the Claude API or Anthropic SDK. Triggers when code imports Anthropic-related packages or when explicitly asked about Claude API, Anthropic SDKs, or Agent SDK.",
+          "badge": "Specialized"
+        }
+      ]
+    }
+  },
+
+  "mcp_servers": {
+    "category_description": "Model Context Protocol servers extend Copilot CLI with tools to interact with external services. MCP servers can be added via /mcp add command.",
+    "built_in": [
+      {
+        "name": "GitHub MCP Server",
+        "repo": "github/github-mcp-server",
+        "stars": "28k+",
+        "description": "GitHub's official MCP server, pre-configured in Copilot CLI. Provides tools for interacting with repositories, pull requests, issues, actions, and more directly from the CLI.",
+        "capabilities": [
+          "List and manage repositories",
+          "Create and review pull requests",
+          "Manage issues and comments",
+          "Trigger and monitor GitHub Actions",
+          "Search code, issues, and PRs",
+          "Access file contents"
+        ],
+        "example_usage": [
+          "List my open PRs that need review",
+          "Create a PR for these changes with a description",
+          "Show me failed GitHub Actions runs for this repo"
+        ],
+        "badge": "Essential",
+        "installation": "Pre-installed - no configuration needed"
+      }
+    ],
+    "enterprise_recommended": [
+      {
+        "name": "Jira MCP Server",
+        "repo": "aashari/mcp-server-atlassian-jira",
+        "stars": "60+",
+        "language": "TypeScript",
+        "description": "Node.js/TypeScript MCP server for Atlassian Jira. Equips AI systems with tools to list/get projects, search/get issues using JQL, and view development info (commits, PRs). Connects Copilot directly to Jira project management.",
+        "capabilities": [
+          "List and search projects",
+          "Search issues with JQL",
+          "Get issue details and comments",
+          "View linked commits and PRs",
+          "Create and update issues"
+        ],
+        "example_prompts": [
+          "Show me all critical bugs assigned to me in the NETWORK project",
+          "Create a Jira ticket for this bug I just found",
+          "What issues are blocking the current sprint?"
+        ],
+        "badge": "Essential",
+        "installation": {
+          "command": "/mcp add",
+          "config_example": {
+            "mcpServers": {
+              "jira": {
+                "command": "npx",
+                "args": ["-y", "@anthropic/mcp-server-atlassian-jira"],
+                "env": {
+                  "JIRA_URL": "https://your-company.atlassian.net",
+                  "JIRA_EMAIL": "your-email@company.com",
+                  "JIRA_API_TOKEN": "your-api-token"
+                }
+              }
+            }
+          }
+        },
+        "rogers_use_cases": [
+          "Sprint planning assistance",
+          "Bug triage and assignment",
+          "Development workflow integration",
+          "Status updates from terminal"
+        ]
+      },
+      {
+        "name": "Kubernetes MCP Server",
+        "repo": "containers/kubernetes-mcp-server",
+        "stars": "1.3k+",
+        "language": "Go",
+        "description": "Official MCP server for Kubernetes and OpenShift from Red Hat. Enables AI-assisted cluster management, pod operations, deployment troubleshooting, and resource inspection directly from Copilot CLI.",
+        "capabilities": [
+          "List and describe pods, deployments, services",
+          "View pod logs and events",
+          "Describe resource configurations",
+          "Check cluster health",
+          "OpenShift-specific operations"
+        ],
+        "example_prompts": [
+          "Show me all pods in CrashLoopBackOff state",
+          "What's the resource usage of the billing namespace?",
+          "Describe the deployment config for the API gateway"
+        ],
+        "badge": "Essential",
+        "installation": {
+          "command": "/mcp add",
+          "config_example": {
+            "mcpServers": {
+              "kubernetes": {
+                "command": "kubernetes-mcp-server",
+                "args": ["--kubeconfig", "~/.kube/config"]
+              }
+            }
+          }
+        },
+        "rogers_use_cases": [
+          "Platform troubleshooting",
+          "Deployment verification",
+          "Resource monitoring",
+          "Incident response"
+        ]
+      },
+      {
+        "name": "Slack MCP Server",
+        "repo": "korotovsky/slack-mcp-server",
+        "stars": "1.4k+",
+        "language": "Go",
+        "description": "Powerful MCP Slack Server with no permission requirements. Supports Apps, GovSlack, DMs, Group DMs, and smart history fetch logic. Connect Copilot to your Slack workspace for communication automation.",
+        "capabilities": [
+          "Read channel messages and history",
+          "Send messages and replies",
+          "Access DMs and group DMs",
+          "Search across workspace",
+          "GovSlack support for compliance"
+        ],
+        "example_prompts": [
+          "Summarize the discussion in #incident-response from the last hour",
+          "Send a status update to #platform-team about the deployment",
+          "Find all messages mentioning the API outage"
+        ],
+        "badge": "Recommended",
+        "rogers_use_cases": [
+          "Incident communication",
+          "Team coordination",
+          "Status updates",
+          "Meeting summaries"
+        ]
+      },
+      {
+        "name": "PostgreSQL MCP Server",
+        "repo": "ahmedmustahid/postgres-mcp-server",
+        "stars": "30+",
+        "language": "TypeScript",
+        "description": "MCP server for PostgreSQL database access. Enables AI-assisted database querying, schema exploration, and data analysis directly from Copilot CLI.",
+        "capabilities": [
+          "Execute SQL queries",
+          "Explore database schema",
+          "List tables and columns",
+          "Analyze query results",
+          "Safe read-only mode option"
+        ],
+        "example_prompts": [
+          "Show me the schema for the customers table",
+          "Query the last 100 failed transactions",
+          "What indexes exist on the orders table?"
+        ],
+        "badge": "Recommended",
+        "installation": {
+          "config_example": {
+            "mcpServers": {
+              "postgres": {
+                "command": "npx",
+                "args": ["-y", "postgres-mcp-server"],
+                "env": {
+                  "DATABASE_URL": "postgresql://user:pass@host:5432/db"
+                }
+              }
+            }
+          }
+        },
+        "rogers_use_cases": [
+          "Database troubleshooting",
+          "Data analysis",
+          "Schema documentation",
+          "Query optimization"
+        ]
+      },
+      {
+        "name": "Google Cloud Database Toolbox",
+        "repo": "googleapis/genai-toolbox",
+        "stars": "13k+",
+        "language": "Go",
+        "description": "MCP Toolbox for Databases from Google. Open source MCP server supporting multiple databases including PostgreSQL, MySQL, BigQuery, MongoDB, Oracle, Elasticsearch, Redis, Spanner, and more.",
+        "supported_databases": [
+          "PostgreSQL",
+          "MySQL",
+          "BigQuery",
+          "MongoDB",
+          "Oracle",
+          "Elasticsearch",
+          "Redis",
+          "Spanner",
+          "TiDB",
+          "CockroachDB",
+          "ClickHouse",
+          "Firestore"
+        ],
+        "badge": "Recommended",
+        "rogers_use_cases": [
+          "Multi-database environments",
+          "Cloud database access",
+          "Data warehouse queries"
+        ]
+      },
+      {
+        "name": "Playwright MCP Server",
+        "repo": "microsoft/playwright-mcp",
+        "stars": "29k+",
+        "language": "TypeScript",
+        "description": "Microsoft's official Playwright MCP server. Enables browser automation, web testing, and web scraping capabilities through Copilot CLI.",
+        "capabilities": [
+          "Browser automation",
+          "Web testing",
+          "Screenshot capture",
+          "Form filling",
+          "Page navigation"
+        ],
+        "badge": "Recommended"
+      },
+      {
+        "name": "AWS MCP Servers",
+        "repo": "awslabs/mcp",
+        "stars": "8.5k+",
+        "language": "Python",
+        "description": "Official MCP servers from AWS. Collection of servers for AWS service integration including S3, Lambda, CloudWatch, and more.",
+        "badge": "Recommended",
+        "rogers_use_cases": [
+          "AWS resource management",
+          "CloudWatch monitoring",
+          "S3 operations",
+          "Lambda deployment"
+        ]
+      },
+      {
+        "name": "Figma Context MCP",
+        "repo": "GLips/Figma-Context-MCP",
+        "stars": "14k+",
+        "language": "TypeScript",
+        "description": "MCP server to provide Figma layout information to AI coding agents. Enables design-to-code workflows by exposing Figma designs as context.",
+        "badge": "Specialized",
+        "rogers_use_cases": [
+          "Design system implementation",
+          "Design-to-code workflows",
+          "Component development"
+        ]
+      }
+    ],
+    "telecom_relevant": [
+      {
+        "name": "Custom Network Monitoring MCP",
+        "description": "Build a custom MCP server to integrate with your Network Management System (NMS), allowing Copilot to query device status, view alerts, and troubleshoot issues.",
+        "build_with": "/mcp-builder skill",
+        "example_capabilities": [
+          "Query device status by region/type",
+          "View active network alerts",
+          "Get interface utilization metrics",
+          "Check BGP/OSPF neighbor states"
+        ],
+        "badge": "Specialized"
+      },
+      {
+        "name": "Custom CMDB MCP",
+        "description": "Build a custom MCP server for your Configuration Management Database to enable Copilot to query inventory, dependencies, and change history.",
+        "build_with": "/mcp-builder skill",
+        "badge": "Specialized"
+      },
+      {
+        "name": "Custom ServiceNow MCP",
+        "description": "Build a custom MCP server for ServiceNow integration for incident management, change requests, and ITSM workflows.",
+        "build_with": "/mcp-builder skill",
+        "badge": "Recommended"
+      }
+    ],
+    "installation_guide": {
+      "steps": [
+        "1. Run /mcp add in Copilot CLI",
+        "2. Fill in the MCP server details (command, args, env vars)",
+        "3. Press Ctrl+S to save",
+        "4. Server config saved to ~/.copilot/mcp-config.json",
+        "5. Restart session or run /mcp reload to activate"
+      ],
+      "config_file_location": "~/.copilot/mcp-config.json",
+      "security_notes": [
+        "Use environment variables for secrets, not hardcoded values",
+        "Consider read-only modes for database MCP servers",
+        "Review MCP server permissions before enabling",
+        "Use service accounts with minimal required permissions"
+      ]
+    }
+  },
+
+  "custom_skills_development": {
+    "description": "Teams can build domain-specific skills to encode organizational knowledge, workflows, and best practices into Copilot CLI.",
+    "creation_process": {
+      "steps": [
+        "1. Create a skills directory: .github/skills/ (repo) or ~/.copilot/skills/ (personal)",
+        "2. Create a subdirectory for your skill (lowercase, hyphenated)",
+        "3. Create SKILL.md with YAML frontmatter and instructions",
+        "4. Optionally add scripts, templates, or other resources",
+        "5. Use /skills reload to load the new skill"
+      ],
+      "skill_md_structure": {
+        "frontmatter": {
+          "name": "skill-name (required, lowercase with hyphens)",
+          "description": "When to use this skill and what it does (required)",
+          "license": "License information (optional)"
+        },
+        "body": "Markdown instructions, examples, and guidelines for Copilot to follow"
+      }
+    },
+    "example_skills": [
+      {
+        "name": "rogers-network-topology",
+        "description": "Custom skill for generating Rogers network topology diagrams following corporate standards",
+        "skill_md_example": "---\nname: rogers-network-topology\ndescription: Generate network topology diagrams following Rogers corporate standards. Use when asked to create network diagrams, topology maps, or infrastructure visualizations.\n---\n\n# Rogers Network Topology Diagrams\n\nWhen creating network topology diagrams:\n\n## Visual Standards\n- Use Rogers brand colors: #DA291C (red), #000000 (black), #FFFFFF (white)\n- Network device icons should follow ISO/IEC 14977 standards\n- Include legend for all device types\n\n## Required Elements\n- Data center locations (Toronto DC, Montreal DC, Calgary DC)\n- WAN/LAN boundaries clearly marked\n- Redundancy paths shown with dashed lines\n- Bandwidth annotations on key links\n\n## Diagram Types\n1. L3 Topology - Show routing domains and subnets\n2. L2 Topology - Show VLANs and switching\n3. Physical - Show rack locations and cabling\n\n## Output Format\nGenerate using Mermaid or PlantUML syntax for version control compatibility.",
+        "badge": "Example"
+      },
+      {
+        "name": "rogers-document-template",
+        "description": "Custom skill for applying Rogers branding and document standards to all generated documents",
+        "skill_md_example": "---\nname: rogers-document-template\ndescription: Apply Rogers Communications branding and formatting standards to documents. Use when creating any official documentation, reports, or presentations.\n---\n\n# Rogers Document Standards\n\n## Branding\n- Primary Color: #DA291C (Rogers Red)\n- Secondary Color: #000000 (Black)\n- Accent Color: #6E6E6E (Gray)\n- Font: Arial or Helvetica\n\n## Document Structure\n- Include Rogers logo in header\n- Document classification footer (Internal/Confidential/Public)\n- Page numbers in footer\n- Version history table on page 2\n\n## Required Sections\n1. Executive Summary (max 1 page)\n2. Table of Contents (for docs > 5 pages)\n3. Document History\n4. Approval signatures (for decision docs)\n\n## Technical Documents\n- Include architecture diagram\n- Reference related Jira tickets\n- Link to Confluence documentation\n- Include rollback procedures for changes",
+        "badge": "Example"
+      },
+      {
+        "name": "rogers-incident-response",
+        "description": "Custom skill for guiding incident response following Rogers ITIL processes",
+        "skill_md_example": "---\nname: rogers-incident-response\ndescription: Guide incident response following Rogers ITIL processes. Use during outages, incidents, or when creating incident documentation.\n---\n\n# Rogers Incident Response Procedures\n\n## Severity Classification\n- SEV1: Customer-impacting, >10k users, revenue impact\n- SEV2: Partial service degradation, <10k users\n- SEV3: Internal systems, no customer impact\n- SEV4: Minor issues, workaround available\n\n## Response Steps\n\n### 1. Detection & Triage\n- Check monitoring dashboards (Datadog, Splunk)\n- Verify scope and impact\n- Classify severity\n\n### 2. Communication\n- SEV1/2: Page on-call immediately\n- Create incident Slack channel: #inc-YYYYMMDD-description\n- Post initial status to #noc-alerts\n\n### 3. Mitigation\n- Document all actions in incident channel\n- Use timestamps for all updates\n- Escalate to next tier after 15min without progress\n\n### 4. Resolution\n- Confirm service restoration\n- Notify stakeholders\n- Schedule PIR within 48 hours\n\n### 5. Post-Incident\n- Complete PIR template\n- Create follow-up Jira tickets\n- Update runbooks as needed",
+        "badge": "Example"
+      }
+    ],
+    "skill_locations": {
+      "project_skills": [
+        ".github/skills/",
+        ".claude/skills/",
+        ".agents/skills/"
+      ],
+      "personal_skills": [
+        "~/.copilot/skills/",
+        "~/.claude/skills/",
+        "~/.agents/skills/"
+      ],
+      "organization_skills": "/agents/ directory in .github-private repository"
+    },
+    "commands": {
+      "list": "/skills list or 'What skills do you have?'",
+      "toggle": "/skills (interactive toggle with space bar)",
+      "info": "/skills info",
+      "add_location": "/skills add",
+      "reload": "/skills reload",
+      "remove": "/skills remove SKILL-DIRECTORY"
+    },
+    "best_practices": [
+      "Include specific examples in skill instructions",
+      "Reference external scripts for complex operations",
+      "Keep descriptions clear and specific for accurate triggering",
+      "Test with /skill-creator eval functionality",
+      "Version control skills in repository for team sharing",
+      "Include error handling guidance"
+    ]
+  },
+
+  "quick_reference": {
+    "essential_skills": [
+      {"name": "pptx", "trigger": "PowerPoint, slides, deck, presentation"},
+      {"name": "docx", "trigger": "Word document, .docx, report"},
+      {"name": "xlsx", "trigger": "Excel, spreadsheet, .xlsx, .csv"},
+      {"name": "pdf", "trigger": "PDF, .pdf"},
+      {"name": "frontend-design", "trigger": "Web UI, landing page, dashboard"},
+      {"name": "doc-coauthoring", "trigger": "Technical spec, proposal, RFC"},
+      {"name": "internal-comms", "trigger": "Status report, incident report"},
+      {"name": "webapp-testing", "trigger": "Test web app, Playwright"},
+      {"name": "mcp-builder", "trigger": "Create MCP server, integration"},
+      {"name": "skill-creator", "trigger": "Create custom skill"}
+    ],
+    "essential_mcp_servers": [
+      {"name": "GitHub", "status": "Built-in", "use": "PRs, issues, Actions"},
+      {"name": "Jira", "install": "npm", "use": "Issue tracking"},
+      {"name": "Kubernetes", "install": "binary", "use": "Cluster management"},
+      {"name": "Slack", "install": "npm", "use": "Team communication"},
+      {"name": "PostgreSQL", "install": "npm", "use": "Database access"}
+    ],
+    "key_commands": {
+      "skills": "/skills",
+      "mcp_add": "/mcp add",
+      "mcp_list": "/mcp",
+      "plan_mode": "Shift+Tab",
+      "include_file": "@path/to/file",
+      "help": "/help or ?"
+    }
+  },
+
+  "adoption_recommendations": {
+    "phase_1_foundation": {
+      "duration": "Week 1-2",
+      "focus": "Core productivity skills",
+      "skills_to_enable": ["pptx", "docx", "xlsx", "pdf", "doc-coauthoring", "internal-comms"],
+      "mcp_servers": ["GitHub (built-in)"],
+      "training": "Basic Copilot CLI usage, file operations, documentation generation"
+    },
+    "phase_2_development": {
+      "duration": "Week 3-4",
+      "focus": "Development workflows",
+      "skills_to_enable": ["frontend-design", "webapp-testing", "mcp-builder"],
+      "mcp_servers": ["Jira", "Kubernetes"],
+      "training": "TDD workflows, MCP server usage, deployment verification"
+    },
+    "phase_3_customization": {
+      "duration": "Week 5-6",
+      "focus": "Team-specific customizations",
+      "skills_to_enable": ["skill-creator"],
+      "activities": [
+        "Build Rogers-branded document skill",
+        "Create network topology skill",
+        "Build incident response skill",
+        "Create custom MCP servers for internal tools"
+      ],
+      "training": "Custom skill development, MCP server development"
+    },
+    "phase_4_advanced": {
+      "duration": "Ongoing",
+      "focus": "Advanced integrations",
+      "activities": [
+        "Build CMDB MCP server",
+        "Create ServiceNow MCP server",
+        "Develop team-specific skills library",
+        "Share skills across organization via .github-private repo"
+      ]
+    }
+  }
+}
