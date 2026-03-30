@@ -1,0 +1,107 @@
+{
+  "last_logged_in_user": {
+    "host": "https://github.com",
+    "login": "RickMorrison99"
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "/home/rick/.copilot/statusline.sh"
+  },
+  "logged_in_users": [
+    {
+      "host": "https://github.com",
+      "login": "RickMorrison99"
+    }
+  ],
+  "banner": "always",
+  "trusted_folders": [
+    "/home/rick"
+  ],
+  "firstLaunchAt": "2026-03-11T00:00:00.000Z",
+  "allowed_urls": [
+    "https://docs.github.com",
+    "https://www.gartner.com",
+    "https://www.telegeography.com",
+    "https://www.att.com",
+    "https://www.lumen.com",
+    "https://enterprise.verizon.com",
+    "https://www.t1rex.com",
+    "https://www.cbtnuggets.com",
+    "https://www.spectrumenterprise.net",
+    "https://business.comcast.com",
+    "https://www.google.com",
+    "https://html.duckduckgo.com",
+    "https://www.netify.com",
+    "https://www.globalinforesearch.com",
+    "https://ir.lumen.com",
+    "https://www.gtt.net",
+    "https://www.telus.com",
+    "https://business.bell.ca",
+    "https://www.orange-business.com",
+    "https://www.nttltd.global",
+    "https://enterprise.ntt",
+    "https://www.singtel.com",
+    "https://www.deutschetelekom.com",
+    "https://www.pcmag.com",
+    "https://en.wikipedia.org",
+    "https://www.rogers.com",
+    "https://business.rogers.com",
+    "https://search.maven.org",
+    "https://pypi.org",
+    "https://proxy.golang.org",
+    "https://crates.io",
+    "https://registry.npmjs.org",
+    "https://raw.githubusercontent.com",
+    "https://nvd.nist.gov",
+    "https://services.nvd.nist.gov",
+    "https://central.sonatype.com",
+    "https://docs.rs",
+    "https://go.dev",
+    "https://repo1.maven.org",
+    "https://api.github.com",
+    "http://localhost:8000",
+    "http://localhost:8001",
+    "https://github.com"
+  ],
+  "marketplaces": {
+    "anthropic-agent-skills": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/skills"
+      }
+    },
+    "understand-anything": {
+      "source": {
+        "source": "github",
+        "repo": "Lum1104/Understand-Anything"
+      }
+    }
+  },
+  "installed_plugins": [
+    {
+      "name": "document-skills",
+      "marketplace": "anthropic-agent-skills",
+      "installed_at": "2026-03-20T01:16:43.663Z",
+      "enabled": true,
+      "cache_path": "/home/rick/.copilot/installed-plugins/anthropic-agent-skills/document-skills"
+    },
+    {
+      "name": "understand-anything",
+      "marketplace": "understand-anything",
+      "version": "1.1.1",
+      "installed_at": "2026-03-22T22:17:15.613Z",
+      "enabled": true,
+      "cache_path": "/home/rick/.copilot/installed-plugins/understand-anything/understand-anything"
+    }
+  ],
+  "disabled_skills": [
+    "understand",
+    "understand-chat",
+    "understand-dashboard",
+    "understand-diff",
+    "understand-explain",
+    "understand-onboard"
+  ],
+  "experimental": true,
+  "model": "gpt-5.4"
+}
